@@ -1,0 +1,20 @@
+{
+  "name": "sssi-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sea Sunshine Shipping, Inc. (seasunshineshipping.com.ph) — cPanel-native static Astro + PHP 8.1+ Dual-Engine Maritime Platform",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "astro": "ASTRO_TELEMETRY_DISABLED=1 astro",
+    "release:cpanel": "bash scripts/build-cpanel-zip.sh"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.7.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

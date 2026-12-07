@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandLogos from '../components/BrandLogos.astro';
+import Icon from '../components/Icon.astro';
+import credentials from '../data/credentials.json';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'About Sea Sunshine Shipping', path: '/about/' },
+];
+
+const valueCards = [
+  {
+    num: '01',
+    name: 'Sacrifice',
+    detail:
+      'We stand behind Filipino seafarers and their families with dependable Manila support, 24/7 principal emergency response, and honest contracts.',
+  },
+  {
+    num: '02',
+    name: 'Nurture',
+    detail:
+      'We build careers from Deck and Engine Cadetship to senior officer rank through tenured Manila mentors, family welfare, and full RA 12021 protection.',
+  },
+  {
+    num: '03',
+    name: 'Enthusiasm',
+    detail:
+      'We bring focus, speed, and ISO 9001 discipline to every crew change for shipowners and ship managers.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Sea Sunshine Shipping, Inc. — 21+ Years Manila Maritime Manning"
+  description="Over 21 years of ISO 9001 maritime manning in Port Area, Manila. Guided by Sacrifice, Nurture, and Enthusiasm with pioneer crewing staff and verified DMW standing."
+  canonicalPath="/about/"
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Editorial Hero -->
+  <section class="pt-12 pb-14 bg-offwhite border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-subtle flex items-center gap-2">
+        <a href="/" class="hover:text-sssiRed">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink font-semibold">About Us</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+            <span>{credentials.operatingHeritage} Operating in Manila &bull; {credentials.registrations.dmwPoeaLicense.code}</span>
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
+            Crewing Global Fleets From Manila for Over 21 Years.
+          </h1>
+          <blockquote class="mt-5 pl-4 border-l-2 border-sssiRed text-base sm:text-lg italic font-medium text-ink">
+            &ldquo;{credentials.tagline}&rdquo;
+          </blockquote>
+          <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed">
+            From our Port Area, Manila office, <strong class="text-ink">{credentials.legalName} ({credentials.shortName})</strong> supplies audited Filipino crews for Dry Cargo, Car Carrier, Offshore Drilling, and Cruise/Yacht fleets. Tenured pioneer staff run our ISO 9001:2015 vetting and crew support desk directly.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 shadow-xs flex flex-col items-center text-center">
+            <BrandLogos variant="footer" class="h-24 w-auto mb-4" />
+            <div class="w-full pt-4 border-t border-hairline grid grid-cols-2 gap-3 text-left">
+              <div class="p-3 rounded-xl bg-offwhite border border-hairline">
+                <div class="font-mono text-[10px] uppercase text-subtle">Years Operating</div>
+                <div class="font-display font-extrabold text-lg text-ink mt-0.5">{credentials.operatingHeritage}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-offwhite border border-hairline">
+                <div class="font-mono text-[10px] uppercase text-subtle">ISO 9001 Reg.</div>
+                <div class="font-mono font-bold text-sm text-sssiRed mt-1">{credentials.registrations.iso9001.regNo}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-offwhite border border-hairline">
+                <div class="font-mono text-[10px] uppercase text-subtle">UKAS Body</div>
+                <div class="font-mono font-bold text-sm text-ink mt-1">UKAS {credentials.registrations.iso9001.ukasCode}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-offwhite border border-hairline">
+                <div class="font-mono text-[10px] uppercase text-subtle">MARINA Code</div>
+                <div class="font-mono font-bold text-xs text-ink mt-1">{credentials.registrations.marina.code}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="py-16 bg-stone border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+          Core Values
+        </div>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+          Work by Three Standards: Sacrifice, Nurture &amp; Enthusiasm
+        </h2>
+        <p class="mt-2 text-sm text-muted leading-relaxed">
+          Strong crew retention starts with direct accountability to both fleet managers and seafaring families.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {valueCards.map((val, idx) => (
+          <article
+            class:list={[
+              'bg-white rounded-2xl border border-hairline p-6 sm:p-7 shadow-2xs',
+              idx === 0 ? 'border-t-2 border-t-sssiRed' : 'border-t-2 border-t-ink',
+            ]}
+          >
+            <div class="font-mono text-xs font-bold text-sssiRed mb-3">{val.num} &bull; CORE VALUE</div>
+            <h3 class="font-display font-bold text-xl text-ink">{val.name}</h3>
+            <p class="text-xs sm:text-sm text-muted mt-2.5 leading-relaxed">{val.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pioneer Staff & Manila Headquarters -->
+  <section class="py-16 bg-offwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Pioneer Staff -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-hairline p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+              Manila Operations Team
+            </div>
+            <h2 class="font-display font-bold text-2xl text-ink">
+              Work With Tenured Manila Crewing Pioneers
+            </h2>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Our Port Area team handles MARINA license verification, officer interviews, medical clearances, and pre-departure inspection briefings in-house. Every officer is known to our desk before joining your vessel.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-xs text-muted">
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="w-3.5 h-3.5 text-sssiRed shrink-0 mt-0.5" />
+                <span>Dedicated Principal Operations Desk separate from seafarer intake</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="w-3.5 h-3.5 text-sssiRed shrink-0 mt-0.5" />
+                <span>In-house MARINA MC DS-2020-02 license and training verification</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="w-3.5 h-3.5 text-sssiRed shrink-0 mt-0.5" />
+                <span>Audited ISO 9001:2015 recruitment, training, and deployment system</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-5 border-t border-hairline flex flex-wrap gap-3">
+            <a
+              href="/vetting-and-iso/"
+              class="min-h-[42px] px-4 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center gap-2"
+            >
+              <Icon name="shield-check" class="w-4 h-4" />
+              <span>Review ISO 9001 Process</span>
+            </a>
+            <button
+              type="button"
+              data-open-dossier
+              class="min-h-[42px] px-4 py-2.5 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Icon name="file-text" class="w-4 h-4 text-sssiRed" />
+              <span>Open Audit Dossier</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Manila HQ -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 sm:p-8 space-y-5">
+          <div>
+            <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+              Port Area, Manila
+            </div>
+            <h2 class="font-display font-bold text-2xl text-ink">
+              Contact Our Manila Headquarters
+            </h2>
+          </div>
+
+          <div class="p-4 rounded-xl bg-offwhite border border-hairline text-xs space-y-1">
+            <div class="font-mono text-[10px] font-bold uppercase text-subtle">Office Address</div>
+            <p class="font-semibold text-ink leading-relaxed">
+              {credentials.headquarters.fullAddress}
+            </p>
+            <p class="font-mono text-[11px] text-muted pt-1">
+              {credentials.headquarters.officeHours} &bull; {credentials.headquarters.emergencyDesk}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-offwhite border border-hairline space-y-1.5">
+              <div class="font-mono text-[10px] font-bold uppercase text-sssiRed">Ship Principals</div>
+              <div class="font-mono text-[11px] text-ink font-semibold">
+                {credentials.contacts.b2bMobile.display} ({credentials.contacts.b2bMobile.carrier})
+              </div>
+              <a href={`mailto:${credentials.contacts.emails.manning}`} class="font-mono text-[11px] text-sssiRed hover:underline block break-all">
+                {credentials.contacts.emails.manning}
+              </a>
+            </div>
+
+            <div class="p-4 rounded-xl bg-offwhite border border-hairline space-y-1.5">
+              <div class="font-mono text-[10px] font-bold uppercase text-ink">Seafarer Recruitment</div>
+              <div class="font-mono text-[11px] text-ink font-semibold">
+                {credentials.contacts.b2cMobile.display} ({credentials.contacts.b2cMobile.carrier})
+              </div>
+              <a href={`mailto:${credentials.contacts.emails.apply}`} class="font-mono text-[11px] text-ink hover:text-sssiRed hover:underline block break-all">
+                {credentials.contacts.emails.apply}
+              </a>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-offwhite border border-hairline text-xs space-y-1">
+            <div class="font-mono text-[10px] font-bold uppercase text-subtle">Manila Office Landlines</div>
+            <div class="font-mono text-[11px] font-semibold text-ink">
+              {credentials.contacts.landlines.join(' / ')}
+            </div>
+            <div class="pt-1 font-mono text-[11px] text-muted">
+              Data Protection Officer:{' '}
+              <a href={`mailto:${credentials.contacts.emails.dpo}`} class="text-sssiRed hover:underline">
+                {credentials.contacts.emails.dpo}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

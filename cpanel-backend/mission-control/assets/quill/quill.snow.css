@@ -1,0 +1,97 @@
+/* Local Zero-CDN Snow Theme Stylesheet for SSSI Light CMS */
+.ql-toolbar.ql-snow {
+  border: 1px solid #E5E2DC;
+  border-bottom: none;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  background: #F2F0EC;
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ql-snow .ql-formats {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ql-snow .ql-toolbar-btn {
+  border: 1px solid #E5E2DC;
+  background: #FFFFFF;
+  color: #0F1C26;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.25;
+  transition: all 0.12s ease;
+}
+.ql-snow .ql-toolbar-btn:hover {
+  border-color: #A80000;
+  color: #A80000;
+}
+.ql-snow .ql-toolbar-btn.ql-active {
+  background: #FDF2F2;
+  border-color: #F0D4D4;
+  color: #A80000;
+}
+.ql-container.ql-snow {
+  border: 1px solid #E5E2DC;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  background: #FFFFFF;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+}
+.ql-editor {
+  min-height: 220px;
+  padding: 14px 16px;
+  outline: none;
+  color: #0F1C26;
+  line-height: 1.65;
+}
+.ql-editor:empty::before {
+  content: attr(data-placeholder);
+  color: #64748B;
+  pointer-events: none;
+}
+.ql-editor h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0.75rem 0 0.4rem;
+  color: #0F1C26;
+}
+.ql-editor h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0.6rem 0 0.3rem;
+  color: #0F1C26;
+}
+.ql-editor p {
+  margin: 0 0 0.55rem;
+}
+.ql-editor ul,
+.ql-editor ol {
+  margin: 0 0 0.6rem;
+  padding-left: 1.4rem;
+}
+.ql-editor a {
+  color: #A80000;
+  text-decoration: underline;
+}
+.ql-link-bar {
+  display: none;
+  padding: 8px 10px;
+  background: #FAF9F6;
+  border: 1px solid #E5E2DC;
+  border-bottom: none;
+  gap: 8px;
+  align-items: center;
+}
+.ql-link-bar.is-open {
+  display: flex;
+}

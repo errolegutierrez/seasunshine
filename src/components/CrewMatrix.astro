@@ -1,0 +1,961 @@
+---
+import BrandLogos from './BrandLogos.astro';
+import Icon from './Icon.astro';
+import crewSeed from '../data/crew-matrix-seed.json';
+import credentials from '../data/credentials.json';
+
+export interface Props {
+  defaultVesselFilter?: string;
+  quickToggleVessels?: string[];
+  sectionId?: string;
+  eyebrow?: string;
+  heading?: string;
+  subheading?: string;
+  bgTone?: 'stone' | 'offwhite';
+}
+
+const {
+  defaultVesselFilter = 'All',
+  quickToggleVessels = [],
+  sectionId = 'crew-matrix',
+  eyebrow = 'Live Standby Pool • Zero Personal Data Shown',
+  heading = 'Browse Ready Filipino Officers & Ratings',
+  subheading = 'Filter vetted crew by ship type, department, or join window across Dry Cargo, Offshore Rigs, and Cruise/Yacht fleets.',
+  bgTone = 'stone',
+} = Astro.props;
+
+const vesselClasses = [
+  'Bulk / Capesize',
+  'Wood Chip',
+  'Container',
+  'Car Carrier',
+  'General Cargo',
+  'Offshore Rigs',
+  'Cruise & Yacht',
+];
+
+const initialRows =
+  defaultVesselFilter === 'All'
+    ? crewSeed
+    : crewSeed.filter((c) => c.vessel === defaultVesselFilter);
+
+const initialOfficers = initialRows.filter((c) => c.senior).length;
+const initialReady = initialRows.filter(
+  (c) => c.avail === 'Immediate' || c.avail === '< 14 Days',
+).length;
+const initialAvgScore = initialRows.length
+  ? `${(initialRows.reduce((sum, c) => sum + c.score, 0) / initialRows.length).toFixed(1)}%`
+  : '—';
+
+const sectionClass =
+  bgTone === 'stone'
+    ? 'py-16 bg-stone border-y border-hairline'
+    : 'py-16 bg-offwhite';
+
+const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
+---
+
+<section
+  id={sectionId}
+  class={sectionClass}
+  data-crew-matrix-root
+  data-default-vessel={defaultVesselFilter}
+  data-b2b-wa={b2bWaBase}
+  data-b2b-email={credentials.contacts.emails.manning}
+>
+  <script type="application/json" data-crew-seed set:html={JSON.stringify(crewSeed)} />
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+          <span>{eyebrow}</span>
+        </div>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+          {heading}
+        </h2>
+        <p class="mt-1.5 text-sm text-muted max-w-2xl leading-relaxed">
+          {subheading}
+        </p>
+      </div>
+      <button
+        type="button"
+        data-open-rfq
+        data-rfq-id="Full Vessel Crew Package"
+        data-rfq-rank="Multi-Rank Fleet Inquiry"
+        class="self-start md:self-auto min-h-[42px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-offwhite border border-hairline text-ink font-semibold text-xs transition-all shadow-2xs cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-sssiRed shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+          <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+          <path d="M10 9H8" />
+          <path d="M16 13H8" />
+          <path d="M16 17H8" />
+        </svg>
+        <span>Request Custom Crew Matrix</span>
+      </button>
+    </div>
+
+    {quickToggleVessels.length > 0 && (
+      <div class="flex flex-wrap items-center gap-2 mb-6" aria-label="Quick Vessel Class Filter">
+        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mr-1">
+          Quick Toggle:
+        </span>
+        {quickToggleVessels.map((v) => {
+          const isActive = v === defaultVesselFilter;
+          return (
+            <button
+              type="button"
+              data-quick-vessel={v}
+              aria-pressed={isActive ? 'true' : 'false'}
+              class:list={[
+                'min-h-[38px] px-3.5 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer',
+                isActive
+                  ? 'bg-sssiRed text-white border-sssiRed shadow-2xs'
+                  : 'bg-white text-ink border-hairline hover:border-sssiRed hover:text-sssiRed',
+              ]}
+            >
+              {v}
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          data-quick-vessel="All"
+          aria-pressed={defaultVesselFilter === 'All' ? 'true' : 'false'}
+          class="min-h-[38px] px-3.5 py-1.5 rounded-xl border border-hairline bg-white text-muted hover:text-ink hover:border-ink text-xs font-semibold transition-all cursor-pointer"
+        >
+          All Vessel Classes
+        </button>
+      </div>
+    )}
+
+    <!-- 4 Dynamic KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white rounded-xl border border-hairline p-4 sm:p-5">
+        <div class="font-mono text-[10px] uppercase tracking-wider text-subtle font-semibold">
+          Standby Crew Shown
+        </div>
+        <div data-kpi-total class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-1">
+          {initialRows.length}
+        </div>
+        <div class="text-[11px] text-muted mt-1">Pre-vetted &amp; CRM verified</div>
+      </div>
+      <div class="bg-white rounded-xl border border-hairline p-4 sm:p-5">
+        <div class="font-mono text-[10px] uppercase tracking-wider text-subtle font-semibold">
+          Senior Officers
+        </div>
+        <div data-kpi-officers class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-1">
+          {initialOfficers}
+        </div>
+        <div class="text-[11px] text-muted mt-1">Masters, C/O, C/E, 2/E</div>
+      </div>
+      <div class="bg-white rounded-xl border border-hairline p-4 sm:p-5">
+        <div class="font-mono text-[10px] uppercase tracking-wider text-subtle font-semibold">
+          Ready &lt; 14 Days
+        </div>
+        <div data-kpi-ready class="font-display font-extrabold text-2xl sm:text-3xl text-emeraldLive mt-1">
+          {initialReady}
+        </div>
+        <div class="text-[11px] text-muted mt-1">Docs &amp; medicals current</div>
+      </div>
+      <div class="bg-white rounded-xl border border-hairline p-4 sm:p-5">
+        <div class="font-mono text-[10px] uppercase tracking-wider text-subtle font-semibold">
+          Avg. Vetting Score
+        </div>
+        <div data-kpi-score class="font-display font-extrabold text-2xl sm:text-3xl text-sssiRed mt-1">
+          {initialAvgScore}
+        </div>
+        <div class="text-[11px] text-muted mt-1">ISO 9001 due diligence</div>
+      </div>
+    </div>
+
+    <!-- Filter Bar (<search> semantic landmark) -->
+    <search class="block bg-white rounded-2xl border border-hairline p-4 mb-6 shadow-2xs" aria-label="Filter Standby Crew Matrix">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- Vessel Class -->
+        <div>
+          <label for={`${sectionId}-filter-vessel`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+            Vessel Class
+          </label>
+          <select
+            id={`${sectionId}-filter-vessel`}
+            data-filter-vessel
+            class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-offwhite border border-hairline text-xs font-medium text-ink focus:outline-none focus:border-sssiRed"
+          >
+            <option value="All" selected={defaultVesselFilter === 'All'}>All Vessel Classes</option>
+            {vesselClasses.map((v) => (
+              <option value={v} selected={defaultVesselFilter === v}>{v}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Department -->
+        <div>
+          <label for={`${sectionId}-filter-dept`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+            Department
+          </label>
+          <select
+            id={`${sectionId}-filter-dept`}
+            data-filter-dept
+            class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-offwhite border border-hairline text-xs font-medium text-ink focus:outline-none focus:border-sssiRed"
+          >
+            <option value="All">All Departments</option>
+            <option value="Deck Officers">Deck Officers</option>
+            <option value="Engine Officers">Engine Officers</option>
+            <option value="Ratings">Ratings</option>
+            <option value="Hotel / Catering">Hotel / Catering</option>
+          </select>
+        </div>
+
+        <!-- Availability -->
+        <div>
+          <label for={`${sectionId}-filter-avail`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+            Availability
+          </label>
+          <select
+            id={`${sectionId}-filter-avail`}
+            data-filter-avail
+            class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-offwhite border border-hairline text-xs font-medium text-ink focus:outline-none focus:border-sssiRed"
+          >
+            <option value="All">Any Availability</option>
+            <option value="Immediate">Immediate</option>
+            <option value="< 14 Days">&lt; 14 Days</option>
+            <option value="30 Days">30 Days</option>
+          </select>
+        </div>
+
+        <!-- Keyword Search -->
+        <div>
+          <label for={`${sectionId}-filter-search`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+            Keyword Search
+          </label>
+          <div class="relative">
+            <input
+              id={`${sectionId}-filter-search`}
+              data-filter-search
+              type="search"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="Try OPITO, US C1/D, Capesize..."
+              class="w-full min-h-[42px] pl-8 pr-3 py-2 rounded-xl bg-offwhite border border-hairline text-xs text-ink placeholder:text-subtle focus:outline-none focus:border-sssiRed"
+            />
+            <svg class="w-3.5 h-3.5 text-subtle absolute left-2.5 top-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Reset Button -->
+        <div class="flex items-end">
+          <button
+            type="button"
+            data-reset-filters
+            class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-stone hover:bg-hairline text-ink font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+      </div>
+    </search>
+
+    <!-- Matrix Table -->
+    <div class="bg-white rounded-2xl border border-hairline shadow-xs overflow-hidden">
+      <div class="overflow-x-auto custom-scroll">
+        <table class="w-full text-left border-collapse min-w-[820px]">
+          <thead>
+            <tr class="bg-offwhite border-b border-hairline font-mono text-[10px] uppercase tracking-wider text-subtle">
+              <th scope="col" class="py-3.5 px-4 font-bold">Crew ID</th>
+              <th scope="col" class="py-3.5 px-4 font-bold">Rank &amp; Dept</th>
+              <th scope="col" class="py-3.5 px-4 font-bold">Vessel Experience</th>
+              <th scope="col" class="py-3.5 px-4 font-bold">Certifications &amp; Visas</th>
+              <th scope="col" class="py-3.5 px-4 font-bold">Vetting Score</th>
+              <th scope="col" class="py-3.5 px-4 font-bold">Availability</th>
+              <th scope="col" class="py-3.5 px-4 font-bold text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody data-crew-body class="divide-y divide-hairline text-xs">
+            {initialRows.map((c) => {
+              const availClass =
+                c.avail === 'Immediate'
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                  : c.avail === '< 14 Days'
+                    ? 'bg-offwhite text-ink border-hairline'
+                    : 'bg-stone text-muted border-hairline';
+              return (
+                <tr class="hover:bg-offwhite/70 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-ink whitespace-nowrap">{c.id}</td>
+                  <td class="py-3.5 px-4">
+                    <div class="font-display font-bold text-ink">{c.rank}</div>
+                    <div class="text-[11px] text-subtle">{c.dept}</div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="font-semibold text-ink">{c.vessel}</div>
+                    <div class="text-[11px] text-muted">{c.exp}</div>
+                  </td>
+                  <td class="py-3.5 px-4 text-muted max-w-[240px]">{c.certs}</td>
+                  <td class="py-3.5 px-4 font-mono font-bold text-sssiRed">{c.score}%</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">
+                    <span class:list={['inline-flex items-center px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-bold', availClass]}>
+                      {c.avail}
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                    <button
+                      type="button"
+                      data-open-rfq
+                      data-rfq-id={c.id}
+                      data-rfq-rank={c.rank}
+                      data-rfq-vessel={c.vessel}
+                      class="min-h-[36px] px-3 py-1.5 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline hover:border-sssiRed text-ink font-semibold text-[11px] transition-all cursor-pointer"
+                    >
+                      Request Anonymized CVs
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div data-crew-empty class="hidden py-12 px-4 text-center">
+        <p class="font-display font-bold text-sm text-ink">No crew match these filters.</p>
+        <p class="text-xs text-muted mt-1">
+          Reset your filters or send a custom request to our Manila Operations Desk.
+        </p>
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            type="button"
+            data-reset-filters
+            class="min-h-[40px] px-4 py-2 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Icon name="rotate-ccw" class="w-3.5 h-3.5" />
+            <span>Reset Filters</span>
+          </button>
+          <button
+            type="button"
+            data-open-rfq
+            data-rfq-id="Custom Headhunt Request"
+            data-rfq-rank="Principal Custom Requirement"
+            class="min-h-[40px] px-4 py-2 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Icon name="file-text" class="w-3.5 h-3.5 text-sssiRed" />
+            <span>Send Custom Request</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Privacy & Source Footnote -->
+      <div class="px-4 py-3 bg-offwhite border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[10px] text-subtle">
+        <span>Anonymized Standby Pool &bull; Zero Seafarer PII Exposed (RA 10173 / GDPR)</span>
+        <span data-sync-badge>Verified Standby Snapshot &bull; ISO 9001: 53Q19771</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- B2B RFQ Modal (Native <dialog> with CSRF, Honeypot & Unchecked RA 10173/GDPR Consent) -->
+  <dialog
+    data-rfq-dialog
+    closedby="any"
+    aria-labelledby={`${sectionId}-rfq-title`}
+    class="w-[92vw] md:w-[50vw] md:max-w-[50vw]"
+  >
+    <div class="bg-white rounded-2xl border border-hairline shadow-2xl overflow-hidden text-left max-h-[85dvh] flex flex-col">
+      <div class="px-5 py-4 bg-offwhite border-b border-hairline flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <BrandLogos variant="modal" />
+          <div class="min-w-0">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-sssiRed">
+              B2B Principal Desk
+            </div>
+            <h3 id={`${sectionId}-rfq-title`} class="font-display font-bold text-base text-ink truncate">
+              Request Anonymized CVs
+            </h3>
+          </div>
+        </div>
+        <form method="dialog">
+          <button
+            type="submit"
+            class="min-w-[38px] min-h-[38px] rounded-xl text-muted hover:text-ink hover:bg-stone flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Close RFQ Modal"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <form
+        data-rfq-form
+        action="/api/rfq.php"
+        method="POST"
+        class="p-5 space-y-4 text-xs overflow-y-auto custom-scroll"
+      >
+        <input type="hidden" name="csrf_token" data-rfq-csrf value="" />
+        <input type="hidden" name="crew_id" data-rfq-crew-id value="Full Vessel Crew Package" />
+        <input type="hidden" name="rank" data-rfq-rank-input value="Multi-Rank Fleet Inquiry" />
+        <input type="hidden" name="vessel_class" data-rfq-vessel-input value={defaultVesselFilter} />
+
+        <!-- Honeypot field hidden from assistive tech -->
+        <div class="sr-only" aria-hidden="true">
+          <label for={`${sectionId}-rfq-website`}>Website URL</label>
+          <input
+            id={`${sectionId}-rfq-website`}
+            type="text"
+            name="website_url"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="p-3 rounded-xl bg-sssiRedTint border border-sssiRedBorder flex items-center justify-between gap-2">
+          <span class="text-muted font-medium">Selected Crew:</span>
+          <span data-rfq-selected class="font-mono font-bold text-sssiRed text-right">
+            Full Vessel Crew Package
+          </span>
+        </div>
+
+        <div>
+          <label for={`${sectionId}-rfq-name`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+            Your Full Name <span aria-hidden="true" class="text-sssiRed">*</span>
+          </label>
+          <input
+            id={`${sectionId}-rfq-name`}
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            enterkeyhint="next"
+            placeholder="e.g., Fleet Manager / Crew Superintendent"
+            class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+          />
+        </div>
+
+        <div>
+          <label for={`${sectionId}-rfq-company`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+            Company &amp; Fleet Size <span aria-hidden="true" class="text-sssiRed">*</span>
+          </label>
+          <input
+            id={`${sectionId}-rfq-company`}
+            name="company"
+            type="text"
+            required
+            autocomplete="organization"
+            enterkeyhint="next"
+            placeholder="e.g., Ship Management Co. (12 Dry Bulk Vessels)"
+            class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+          />
+        </div>
+
+        <div>
+          <label for={`${sectionId}-rfq-email`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+            Corporate Email <span aria-hidden="true" class="text-sssiRed">*</span>
+          </label>
+          <input
+            id={`${sectionId}-rfq-email`}
+            name="email"
+            type="email"
+            inputmode="email"
+            required
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            placeholder="crewing@shipmanagement.com"
+            class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+          />
+        </div>
+
+        <div>
+          <label for={`${sectionId}-rfq-channel`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+            Preferred Delivery Channel
+          </label>
+          <select
+            id={`${sectionId}-rfq-channel`}
+            name="delivery_channel"
+            class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs font-semibold text-ink focus:outline-none focus:border-sssiRed"
+          >
+            <option value="WhatsApp (EU / UK / Greece)">WhatsApp Business (EU / UK / Greece)</option>
+            <option value="WeChat (China / Singapore)">WeChat (China / Singapore)</option>
+            <option value="Email (PDF Dossier)">Direct Email (PDF Dossier)</option>
+          </select>
+        </div>
+
+        <!-- Mandatory UNCHECKED-by-default RA 10173 / EU-UK GDPR Consent Checkbox -->
+        <div class="p-3.5 rounded-xl bg-sssiRedTint/50 border border-sssiRedBorder flex items-start gap-3">
+          <input
+            id={`${sectionId}-rfq-consent`}
+            data-rfq-consent
+            name="dpa_consent"
+            type="checkbox"
+            value="true"
+            required
+            class="mt-0.5 w-4 h-4 accent-sssiRed shrink-0 cursor-pointer"
+          />
+          <label for={`${sectionId}-rfq-consent`} class="text-[11px] text-ink leading-relaxed cursor-pointer">
+            I consent to Sea Sunshine Shipping, Inc. processing my business inquiry under the
+            <a href="/legal/#privacy-policy" class="text-sssiRed font-semibold underline">
+              RA 10173 &amp; GDPR Privacy Policy
+            </a>
+            to deliver anonymized crew CVs and principal onboarding details. DPO:
+            <span class="font-mono text-[10px]">{credentials.contacts.emails.dpo}</span>.
+          </label>
+        </div>
+
+        <div
+          data-rfq-status
+          role="status"
+          aria-live="polite"
+          class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium"
+        ></div>
+
+        <button
+          type="submit"
+          data-rfq-submit
+          class="w-full min-h-[46px] py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer"
+        >
+          <Icon name="send" class="w-4 h-4" />
+          <span>Request Anonymized CVs</span>
+        </button>
+      </form>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  interface CrewRow {
+    id: string;
+    rank: string;
+    dept: string;
+    senior: boolean;
+    vessel: string;
+    exp: string;
+    certs: string;
+    score: number;
+    avail: string;
+  }
+
+  const ALLOWED_KEYS: Array<keyof CrewRow> = [
+    'id',
+    'rank',
+    'dept',
+    'senior',
+    'vessel',
+    'exp',
+    'certs',
+    'score',
+    'avail',
+  ];
+
+  function sanitizeRows(raw: unknown): CrewRow[] {
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
+      .map((item) => {
+        const clean: Partial<CrewRow> = {};
+        for (const key of ALLOWED_KEYS) {
+          if (key in item) {
+            (clean as Record<string, unknown>)[key] = item[key];
+          }
+        }
+        return {
+          id: String(clean.id ?? ''),
+          rank: String(clean.rank ?? ''),
+          dept: String(clean.dept ?? ''),
+          senior: Boolean(clean.senior),
+          vessel: String(clean.vessel ?? ''),
+          exp: String(clean.exp ?? ''),
+          certs: String(clean.certs ?? ''),
+          score: Number(clean.score ?? 0),
+          avail: String(clean.avail ?? ''),
+        };
+      })
+      .filter((row) => row.id && row.rank && row.vessel);
+  }
+
+  function initCrewMatrix(root: HTMLElement) {
+    const seedEl = root.querySelector<HTMLScriptElement>('[data-crew-seed]');
+    let crewData: CrewRow[] = [];
+    try {
+      crewData = sanitizeRows(JSON.parse(seedEl?.textContent ?? '[]'));
+    } catch {
+      crewData = [];
+    }
+
+    const defaultVessel = root.dataset.defaultVessel ?? 'All';
+    const b2bWaBase = root.dataset.b2bWa ?? 'https://wa.me/639608407698';
+    const b2bEmail = root.dataset.b2bEmail ?? 'manning@seasunshineshipping.com.ph';
+
+    const vesselSelect = root.querySelector<HTMLSelectElement>('[data-filter-vessel]');
+    const deptSelect = root.querySelector<HTMLSelectElement>('[data-filter-dept]');
+    const availSelect = root.querySelector<HTMLSelectElement>('[data-filter-avail]');
+    const searchInput = root.querySelector<HTMLInputElement>('[data-filter-search]');
+    const quickButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-quick-vessel]'));
+    const tbody = root.querySelector<HTMLElement>('[data-crew-body]');
+    const emptyEl = root.querySelector<HTMLElement>('[data-crew-empty]');
+    const syncBadge = root.querySelector<HTMLElement>('[data-sync-badge]');
+
+    const kpiTotal = root.querySelector<HTMLElement>('[data-kpi-total]');
+    const kpiOfficers = root.querySelector<HTMLElement>('[data-kpi-officers]');
+    const kpiReady = root.querySelector<HTMLElement>('[data-kpi-ready]');
+    const kpiScore = root.querySelector<HTMLElement>('[data-kpi-score]');
+
+    const rfqDialog = root.querySelector<HTMLDialogElement>('[data-rfq-dialog]');
+    const rfqForm = root.querySelector<HTMLFormElement>('[data-rfq-form]');
+    const rfqSelected = root.querySelector<HTMLElement>('[data-rfq-selected]');
+    const rfqCrewId = root.querySelector<HTMLInputElement>('[data-rfq-crew-id]');
+    const rfqRankInput = root.querySelector<HTMLInputElement>('[data-rfq-rank-input]');
+    const rfqVesselInput = root.querySelector<HTMLInputElement>('[data-rfq-vessel-input]');
+    const rfqCsrf = root.querySelector<HTMLInputElement>('[data-rfq-csrf]');
+    const rfqStatus = root.querySelector<HTMLElement>('[data-rfq-status]');
+    const rfqSubmit = root.querySelector<HTMLButtonElement>('[data-rfq-submit]');
+
+    if (!vesselSelect || !deptSelect || !availSelect || !searchInput || !tbody || !emptyEl) return;
+
+    const updateQuickPills = (selectedVessel: string) => {
+      quickButtons.forEach((btn) => {
+        const isActive = btn.dataset.quickVessel === selectedVessel;
+        btn.setAttribute('aria-pressed', String(isActive));
+        if (isActive) {
+          btn.classList.add('bg-sssiRed', 'text-white', 'border-sssiRed', 'shadow-2xs');
+          btn.classList.remove('bg-white', 'text-ink', 'text-muted', 'border-hairline');
+        } else {
+          btn.classList.remove('bg-sssiRed', 'text-white', 'border-sssiRed', 'shadow-2xs');
+          btn.classList.add('bg-white', 'text-ink', 'border-hairline');
+        }
+      });
+    };
+
+    const renderRows = (trackEvent = false) => {
+      const vessel = vesselSelect.value;
+      const dept = deptSelect.value;
+      const avail = availSelect.value;
+      const query = searchInput.value.trim().toLowerCase();
+
+      updateQuickPills(vessel);
+
+      const filtered = crewData.filter((c) => {
+        const matchVessel = vessel === 'All' || c.vessel === vessel;
+        const matchDept = dept === 'All' || c.dept === dept;
+        const matchAvail = avail === 'All' || c.avail === avail;
+        const matchQuery =
+          !query ||
+          [c.id, c.rank, c.dept, c.vessel, c.exp, c.certs]
+            .join(' ')
+            .toLowerCase()
+            .includes(query);
+        return matchVessel && matchDept && matchAvail && matchQuery;
+      });
+
+      if (kpiTotal) kpiTotal.textContent = String(filtered.length);
+      if (kpiOfficers) kpiOfficers.textContent = String(filtered.filter((c) => c.senior).length);
+      if (kpiReady) {
+        kpiReady.textContent = String(
+          filtered.filter((c) => c.avail === 'Immediate' || c.avail === '< 14 Days').length,
+        );
+      }
+      if (kpiScore) {
+        kpiScore.textContent = filtered.length
+          ? `${(filtered.reduce((sum, c) => sum + c.score, 0) / filtered.length).toFixed(1)}%`
+          : '—';
+      }
+
+      tbody.replaceChildren();
+
+      if (!filtered.length) {
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        const frag = document.createDocumentFragment();
+        filtered.forEach((c) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-offwhite/70 transition-colors';
+
+          const tdId = document.createElement('td');
+          tdId.className = 'py-3.5 px-4 font-mono font-bold text-ink whitespace-nowrap';
+          tdId.textContent = c.id;
+
+          const tdRank = document.createElement('td');
+          tdRank.className = 'py-3.5 px-4';
+          const rankDiv = document.createElement('div');
+          rankDiv.className = 'font-display font-bold text-ink';
+          rankDiv.textContent = c.rank;
+          const deptDiv = document.createElement('div');
+          deptDiv.className = 'text-[11px] text-subtle';
+          deptDiv.textContent = c.dept;
+          tdRank.append(rankDiv, deptDiv);
+
+          const tdVessel = document.createElement('td');
+          tdVessel.className = 'py-3.5 px-4';
+          const vesselDiv = document.createElement('div');
+          vesselDiv.className = 'font-semibold text-ink';
+          vesselDiv.textContent = c.vessel;
+          const expDiv = document.createElement('div');
+          expDiv.className = 'text-[11px] text-muted';
+          expDiv.textContent = c.exp;
+          tdVessel.append(vesselDiv, expDiv);
+
+          const tdCerts = document.createElement('td');
+          tdCerts.className = 'py-3.5 px-4 text-muted max-w-[240px]';
+          tdCerts.textContent = c.certs;
+
+          const tdScore = document.createElement('td');
+          tdScore.className = 'py-3.5 px-4 font-mono font-bold text-sssiRed';
+          tdScore.textContent = `${c.score}%`;
+
+          const tdAvail = document.createElement('td');
+          tdAvail.className = 'py-3.5 px-4 whitespace-nowrap';
+          const badge = document.createElement('span');
+          const availClass =
+            c.avail === 'Immediate'
+              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+              : c.avail === '< 14 Days'
+                ? 'bg-offwhite text-ink border-hairline'
+                : 'bg-stone text-muted border-hairline';
+          badge.className = `inline-flex items-center px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-bold ${availClass}`;
+          badge.textContent = c.avail;
+          tdAvail.appendChild(badge);
+
+          const tdAction = document.createElement('td');
+          tdAction.className = 'py-3.5 px-4 text-right whitespace-nowrap';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.openRfq = '';
+          btn.dataset.rfqId = c.id;
+          btn.dataset.rfqRank = c.rank;
+          btn.dataset.rfqVessel = c.vessel;
+          btn.className =
+            'min-h-[36px] px-3 py-1.5 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline hover:border-sssiRed text-ink font-semibold text-[11px] transition-all cursor-pointer';
+          btn.textContent = 'Request Anonymized CVs';
+          tdAction.appendChild(btn);
+
+          tr.append(tdId, tdRank, tdVessel, tdCerts, tdScore, tdAvail, tdAction);
+          frag.appendChild(tr);
+        });
+        tbody.appendChild(frag);
+      }
+
+      if (trackEvent) {
+        const w = window as unknown as {
+          sssiTrack?: (name: string, params?: Record<string, unknown>) => void;
+        };
+        w.sssiTrack?.('crew_matrix_filter', {
+          vessel_class: vessel,
+          department: dept,
+          availability: avail,
+          results_count: filtered.length,
+        });
+      }
+    };
+
+    const resetFilters = (targetVessel = 'All') => {
+      vesselSelect.value = targetVessel;
+      deptSelect.value = 'All';
+      availSelect.value = 'All';
+      searchInput.value = '';
+      renderRows(true);
+    };
+
+    vesselSelect.addEventListener('change', () => renderRows(true));
+    deptSelect.addEventListener('change', () => renderRows(true));
+    availSelect.addEventListener('change', () => renderRows(true));
+    searchInput.addEventListener('input', () => renderRows(false));
+
+    quickButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const v = btn.dataset.quickVessel ?? 'All';
+        vesselSelect.value = v;
+        renderRows(true);
+      });
+    });
+
+    root.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      if (target.closest('[data-reset-filters]')) {
+        resetFilters(defaultVessel === 'All' ? 'All' : 'All');
+        return;
+      }
+
+      const rfqBtn = target.closest<HTMLElement>('[data-open-rfq]');
+      if (rfqBtn && rfqDialog) {
+        const id = rfqBtn.dataset.rfqId ?? 'Full Vessel Crew Package';
+        const rank = rfqBtn.dataset.rfqRank ?? 'Multi-Rank Fleet Inquiry';
+        const vessel = rfqBtn.dataset.rfqVessel ?? vesselSelect.value;
+
+        if (rfqSelected) rfqSelected.textContent = `${id} • ${rank}`;
+        if (rfqCrewId) rfqCrewId.value = id;
+        if (rfqRankInput) rfqRankInput.value = rank;
+        if (rfqVesselInput) rfqVesselInput.value = vessel;
+        if (rfqStatus) {
+          rfqStatus.className = 'hidden rounded-xl px-3.5 py-2.5 text-xs font-medium';
+          rfqStatus.textContent = '';
+        }
+
+        // Fetch fresh CSRF token lazily before form submit
+        fetch('/api/csrf.php', { credentials: 'same-origin' })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (data && typeof data.csrf_token === 'string' && rfqCsrf) {
+              rfqCsrf.value = data.csrf_token;
+            }
+          })
+          .catch(() => {
+            // Static preview without PHP backend active
+          });
+
+        if (!rfqDialog.open) rfqDialog.showModal();
+      }
+    });
+
+    // External wave filter trigger support
+    document.addEventListener('click', (event) => {
+      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-filter-matrix-vessel]');
+      if (!target) return;
+      const vesselValue = target.dataset.filterMatrixVessel;
+      if (!vesselValue) return;
+      resetFilters(vesselValue);
+      root.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Light-dismiss fallback for browsers without <dialog closedby="any">
+    if (rfqDialog && !('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e: PointerEvent) => {
+        const r = rfqDialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      rfqDialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      rfqDialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) rfqDialog.close();
+      });
+    }
+
+    if (rfqForm && rfqDialog && rfqStatus && rfqSubmit) {
+      rfqForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(rfqForm);
+        const consentChecked = formData.get('dpa_consent') === 'true';
+        if (!consentChecked) {
+          rfqStatus.className =
+            'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-sssiRedTint border border-sssiRedBorder text-sssiRed';
+          rfqStatus.textContent = 'Please check the RA 10173 / GDPR privacy consent box to proceed.';
+          return;
+        }
+
+        const payload = {
+          csrf_token: String(formData.get('csrf_token') ?? ''),
+          website_url: String(formData.get('website_url') ?? ''),
+          crew_id: String(formData.get('crew_id') ?? ''),
+          rank: String(formData.get('rank') ?? ''),
+          vessel_class: String(formData.get('vessel_class') ?? ''),
+          name: String(formData.get('name') ?? '').trim(),
+          company: String(formData.get('company') ?? '').trim(),
+          email: String(formData.get('email') ?? '').trim(),
+          delivery_channel: String(formData.get('delivery_channel') ?? ''),
+          dpa_consent: 'true',
+        };
+
+        rfqSubmit.disabled = true;
+        const originalText = rfqSubmit.textContent;
+        rfqSubmit.textContent = 'Submitting Inquiry...';
+
+        try {
+          const response = await fetch('/api/rfq.php', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await response.json().catch(() => null);
+
+          if (response.ok && data?.ok) {
+            const w = window as unknown as {
+              sssiTrack?: (name: string, params?: Record<string, unknown>) => void;
+              sssiShowToast?: (msg: string) => void;
+            };
+            w.sssiTrack?.('b2b_rfq_submit', {
+              crew_id: payload.crew_id,
+              vessel_class: payload.vessel_class,
+              delivery_channel: payload.delivery_channel,
+            });
+            rfqForm.reset();
+            rfqDialog.close();
+            w.sssiShowToast?.(`RFQ received! Anonymized CVs queued via ${payload.delivery_channel}.`);
+          } else {
+            const errMsg =
+              data?.error ||
+              `Direct API unavailable in preview. Contact ${b2bEmail} or WhatsApp Business directly.`;
+            rfqStatus.className =
+              'rounded-xl px-3.5 py-2.5 text-xs font-medium bg-sssiRedTint border border-sssiRedBorder text-sssiRed';
+            rfqStatus.textContent = errMsg;
+          }
+        } catch {
+          const waText = encodeURIComponent(
+            `Hi SSSI Operations, I am requesting anonymized CVs for ${payload.crew_id} (${payload.rank}).`,
+          );
+          rfqStatus.className =
+            'rounded-xl px-3.5 py-2.5 text-xs font-medium bg-offwhite border border-hairline text-ink';
+          rfqStatus.textContent = '';
+          const p = document.createElement('p');
+          p.textContent = `Could not reach the live PHP endpoint. Send directly to ${b2bEmail} or `;
+          const a = document.createElement('a');
+          a.href = `${b2bWaBase}?text=${waText}`;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'text-sssiRed font-semibold underline';
+          a.textContent = 'open WhatsApp Business';
+          p.appendChild(a);
+          rfqStatus.appendChild(p);
+        } finally {
+          rfqSubmit.disabled = false;
+          rfqSubmit.textContent = originalText;
+        }
+      });
+    }
+
+    // Fetch live standby roster from /api/crew-matrix.php with automatic seed fallback
+    fetch('/api/crew-matrix.php', { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const list = Array.isArray(data) ? data : Array.isArray(data?.crew) ? data.crew : null;
+        const sanitized = sanitizeRows(list);
+        if (sanitized.length > 0) {
+          crewData = sanitized;
+          if (syncBadge) {
+            syncBadge.textContent = 'Live CRM Sync Active • ISO 9001: 53Q19771';
+          }
+          renderRows(false);
+        }
+      })
+      .catch(() => {
+        // Keep pre-rendered static seed data cleanly
+      });
+  }
+
+  function bootAllCrewMatrices() {
+    document.querySelectorAll<HTMLElement>('[data-crew-matrix-root]').forEach(initCrewMatrix);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootAllCrewMatrices, { once: true });
+  } else {
+    bootAllCrewMatrices();
+  }
+</script>

@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sea Sunshine Shipping, Inc. — Mission Control & Standby Pool</title>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAF9F6',
+            stoneSoft: '#F2F0EC',
+            surface: '#FFFFFF',
+            hairline: '#E5E2DC',
+            ink: '#0F1C26',
+            muted: '#4A5568',
+            crimson: '#A80000',
+            crimsonHover: '#850000',
+            crimsonTint: '#FDF2F2',
+            crimsonBorder: '#F0D4D4',
+            emeraldOk: '#10B981',
+            amberWarn: '#D97706',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #0F1C26;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-mono-data {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6D3CD;
+      border-radius: 9999px;
+    }
+    /* WYSIWYG Editor Surface Typography */
+    #cms-editor h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 0.75rem;
+      margin-bottom: 0.4rem;
+      color: #0F1C26;
+    }
+    #cms-editor h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-top: 0.6rem;
+      margin-bottom: 0.3rem;
+      color: #0F1C26;
+    }
+    #cms-editor p {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+    #cms-editor ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    #cms-editor ol {
+      list-style-type: decimal;
+      padding-left: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    #cms-editor a {
+      color: #A80000;
+      text-decoration: underline;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.18); }
+    }
+    .animate-live-pulse {
+      animation: livePulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-dossier-area, #printable-dossier-area * { visibility: visible; }
+      #printable-dossier-area { position: absolute; left: 0; top: 0; width: 100%; background: #fff; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex bg-canvas text-ink antialiased selection:bg-crimsonTint selection:text-crimson">
+
+  <!-- MOBILE SIDEBAR BACKDROP -->
+  <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-ink/30 z-40 hidden lg:hidden backdrop-blur-[1px]"></div>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-surface border-r border-hairline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+    <div>
+      <!-- Brand Header with Official Inline SVG Logo -->
+      <div class="px-5 py-4 border-b border-hairline flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <svg width="42" height="36" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sea Sunshine Shipping Inc. Logo" class="shrink-0">
+            <circle cx="32" cy="14" r="10.5" fill="#A80000" />
+            <path d="M12 31V21H18V25H22V31" stroke="#0F1C26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="25" y="25" width="6.5" height="6" rx="0.5" stroke="#0F1C26" stroke-width="2.2"/>
+            <rect x="33.5" y="25" width="6.5" height="6" rx="0.5" stroke="#0F1C26" stroke-width="2.2"/>
+            <rect x="42" y="25" width="6.5" height="6" rx="0.5" stroke="#0F1C26" stroke-width="2.2"/>
+            <rect x="29" y="19" width="6.5" height="6" rx="0.5" stroke="#0F1C26" stroke-width="2.2"/>
+            <path d="M7 31H56.5L51.5 41.5H12.5L7 31Z" stroke="#0F1C26" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M5 47H59" stroke="#0F1C26" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="leading-tight">
+            <div class="font-display font-extrabold text-[13px] tracking-wider text-ink">SEA SUNSHINE</div>
+            <div class="font-mono-data text-[10px] font-semibold tracking-widest text-crimson uppercase mt-0.5">MISSION CONTROL</div>
+          </div>
+        </div>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-muted hover:bg-stoneSoft" aria-label="Close navigation">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links (Rendered dynamically based on RBAC Role) -->
+      <nav id="sidebar-nav" class="p-3 space-y-1"></nav>
+    </div>
+
+    <!-- Sidebar Footer Statutory Accreditation Badge -->
+    <div class="p-4 border-t border-hairline bg-stoneSoft/60">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-muted">Verified Accreditations</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-emeraldOk"></span>
+      </div>
+      <div class="p-2.5 rounded-lg bg-surface border border-hairline font-mono-data text-[10px] text-ink leading-relaxed">
+        <div class="font-semibold">ISO 9001: 53Q19771 | UKAS 5965</div>
+        <div class="text-muted mt-0.5">POEA-043-SB-060221-R-MLC</div>
+      </div>
+      <div class="mt-2.5 flex items-center justify-between text-[10px] font-mono-data text-muted">
+        <span>/mission-control/</span>
+        <span class="px-1.5 py-0.5 rounded bg-surface border border-hairline text-ink">NOINDEX</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- WORLD MARITIME CLOCK STRIP -->
+    <div class="bg-stoneSoft/80 border-b border-hairline px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-data text-muted">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="inline-flex items-center gap-1.5 text-ink font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
+          MANILA HQ (PHT): <span id="clock-manila">--:--:--</span>
+        </span>
+        <span>PIRAEUS (EET): <span id="clock-piraeus" class="text-ink">--:--</span></span>
+        <span>LONDON (GMT): <span id="clock-london" class="text-ink">--:--</span></span>
+        <span>SINGAPORE (SGT): <span id="clock-singapore" class="text-ink">--:--</span></span>
+      </div>
+      <div class="hidden md:flex items-center gap-2 text-[10px]">
+        <span class="px-2 py-0.5 rounded bg-surface border border-hairline text-ink">100% TANKER PURGE ACTIVE</span>
+        <span class="px-2 py-0.5 rounded bg-surface border border-hairline text-emerald-800">RA 10173 / 2026 DMW LOCKED</span>
+      </div>
+    </div>
+
+    <!-- STICKY TOP COMMAND BAR -->
+    <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur border-b border-hairline px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg border border-hairline bg-canvas text-ink hover:bg-stoneSoft" aria-label="Open menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <h1 id="topbar-title" class="font-display font-bold text-lg text-ink leading-tight">Executive Overview</h1>
+          <div class="flex items-center gap-2 text-xs text-muted mt-0.5">
+            <span class="inline-flex items-center gap-1.5 font-medium text-ink">
+              <span class="w-2 h-2 rounded-full bg-emeraldOk animate-live-pulse"></span>
+              Public Site Bridge: Synced
+            </span>
+            <span class="text-hairline">|</span>
+            <span id="topbar-user-label" class="text-[11px]">Capt. R. Magsaysay</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Controls: Command Palette (⌘K), Public Site Bridge, RBAC Role Switcher -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openCommandPalette()" class="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-hairline bg-canvas text-muted hover:text-ink hover:bg-stoneSoft transition" title="Quick Command Palette (Cmd/Ctrl+K)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span class="hidden sm:inline">Quick Jump...</span>
+          <kbd class="font-mono-data text-[10px] px-1.5 py-0.5 rounded bg-surface border border-hairline text-ink">⌘K</kbd>
+        </button>
+
+        <button onclick="openPublicBridgeModal('matrix')" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-crimsonBorder bg-crimsonTint text-crimson hover:bg-crimson hover:text-white transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+          Live Public Site Bridge
+        </button>
+
+        <div class="flex items-center gap-2 bg-stoneSoft/80 border border-hairline rounded-lg px-2.5 py-1.5">
+          <span class="text-[10px] font-mono-data uppercase tracking-wider text-muted hidden xl:inline">RBAC:</span>
+          <select id="rbac-role-select" onchange="switchRole(this.value)" class="bg-transparent text-xs font-semibold text-ink focus:outline-none cursor-pointer pr-1">
+            <option value="admin">Head of Operations (Admin)</option>
+            <option value="crewing">Crewing Officer</option>
+            <option value="editor">Content Editor (Zero PII)</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- DYNAMIC VIEW CONTAINER -->
+    <main id="main-content" class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto"></main>
+  </div>
+
+  <!-- SLIDE-OVER SEAFARER DOSSIER DRAWER -->
+  <div id="dossier-backdrop" onclick="closeDossier()" class="fixed inset-0 bg-ink/35 z-50 hidden backdrop-blur-[1px]"></div>
+  <aside id="dossier-drawer" class="fixed top-0 right-0 z-50 h-screen w-full max-w-2xl bg-surface border-l border-hairline shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div id="dossier-content" class="flex-1 flex flex-col overflow-hidden"></div>
+  </aside>
+
+  <!-- GENERIC MODAL CONTAINER -->
+  <div id="modal-backdrop" onclick="closeModal()" class="fixed inset-0 bg-ink/40 z-50 hidden items-center justify-center p-4 backdrop-blur-[1px]">
+    <div id="modal-box" onclick="event.stopPropagation()" class="bg-surface border border-hairline rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden"></div>
+  </div>
+
+  <!-- TOAST NOTIFICATION STACK -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, DATE MATH & HELPERS
+    // =========================================================================
+    const TODAY_STR = '2026-12-05';
+    const TODAY_MS = new Date(TODAY_STR + 'T00:00:00Z').getTime();
+
+    const VESSEL_CLASSES = [
+      'Bulk Carrier', 'Capesize', 'Wood Chip', 'Container', 'General Cargo', 'Car Carrier',
+      'Offshore Rig', 'Cruise Ship', 'Private Yacht'
+    ];
+    const WAVE_MAP = {
+      'Bulk Carrier': 1, 'Capesize': 1, 'Wood Chip': 1, 'Container': 1, 'General Cargo': 1, 'Car Carrier': 1,
+      'Offshore Rig': 2, 'Cruise Ship': 3, 'Private Yacht': 3
+    };
+    const VETTING_STAGES = [
+      'New Intake',
+      'Document Audit',
+      'Technical & English',
+      'Medical & RA 12021',
+      'Pre-Vetted Standby'
+    ];
+    const FORBIDDEN_TERMS = ['tanker', 'pumpman', 'oil/chem', 'vlcc', 'chemical tanker', 'oil tanker'];
+
+    const ROLE_PERMISSIONS = {
+      admin: {
+        label: 'Head of Operations (Admin)',
+        user: 'Capt. R. Magsaysay (Head of Ops)',
+        allowedViews: ['overview', 'pool', 'rfqs', 'cms', 'controls', 'compliance']
+      },
+      crewing: {
+        label: 'Crewing Officer',
+        user: 'M. Dela Cruz (Crewing Officer)',
+        allowedViews: ['overview', 'pool', 'rfqs']
+      },
+      editor: {
+        label: 'Content Editor (Zero PII)',
+        user: 'A. Santos (Content Editor)',
+        allowedViews: ['cms', 'controls']
+      }
+    };
+
+    const NAV_ITEMS = [
+      { id: 'overview', label: 'Executive Overview', sub: 'KPIs, Funnel & Alerts', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+      { id: 'pool', label: 'Standby Pool', sub: 'Table, Kanban & Radar', icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z' },
+      { id: 'rfqs', label: 'B2B Principal RFQs', sub: 'Zero-PII Crew Matcher', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4' },
+      { id: 'cms', label: 'Light CMS', sub: 'MARINA & DMW Hub', icon: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z' },
+      { id: 'controls', label: 'Site Controls', sub: 'Desk Status & Assets', icon: 'M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4' },
+      { id: 'compliance', label: 'RA 10173 & Audit', sub: 'DPO Queue & Vault', icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z' }
+    ];
+
+    function daysUntil(dateStr) {
+      if (!dateStr || dateStr === 'N/A') return 9999;
+      const target = new Date(dateStr + 'T00:00:00Z').getTime();
+      return Math.round((target - TODAY_MS) / (1000 * 60 * 60 * 24));
+    }
+
+    function getExpiryStatus(dateStr) {
+      if (!dateStr || dateStr === 'N/A') return 'none';
+      const d = daysUntil(dateStr);
+      if (d < 30) return 'red';
+      if (d <= 90) return 'amber';
+      return 'green';
+    }
+
+    function getSeafarerWorstExpiry(sf) {
+      const labels = {
+        passport: 'Passport', sirb: 'SIRB', coc: 'MARINA COC/COP',
+        usVisa: 'US C1/D Visa', schengen: 'Schengen Visa',
+        medical: 'Medical (RA 12021)', opito: 'OPITO/BOSIET'
+      };
+      let worst = 'green', minDays = 9999, worstDocName = '';
+      for (const [k, val] of Object.entries(sf.docs)) {
+        if (!val || val === 'N/A') continue;
+        const d = daysUntil(val);
+        if (d < minDays) { minDays = d; worstDocName = labels[k] || k; }
+        if (d < 30) worst = 'red';
+        else if (d <= 90 && worst !== 'red') worst = 'amber';
+      }
+      return { status: worst, minDays, worstDocName };
+    }
+
+    function isPublicMatrixEligible(sf) {
+      if (sf.purged) return false;
+      if (sf.vettingStage !== 'Pre-Vetted Standby') return false;
+      return getSeafarerWorstExpiry(sf).status !== 'red';
+    }
+
+    function isSeniorOfficer(rank) {
+      return ['Master', 'Chief Officer', 'Chief Engineer', '2nd Engineer', 'OIM / Barge Master', 'Staff Captain'].includes(rank);
+    }
+
+    function generateAnonCode(vesselClass, numSeed) {
+      const map = {
+        'Bulk Carrier': 'BLK', 'Capesize': 'CAP', 'Wood Chip': 'WDC', 'Container': 'CNT',
+        'General Cargo': 'GEN', 'Car Carrier': 'CAR', 'Offshore Rig': 'OFF',
+        'Cruise Ship': 'CRU', 'Private Yacht': 'YCT'
+      };
+      return `SSSI-${map[vesselClass] || 'MAR'}-${String(numSeed).padStart(3, '0')}`;
+    }
+
+    function formatSlaClock(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+    }
+
+    // =========================================================================
+    // 2. APPLICATION STATE (16 ZERO-TANKER SEAFARERS, 4 RFQS, 4 CMS, 3 DPO)
+    // =========================================================================
+    const state = {
+      role: 'admin',
+      activeView: 'overview',
+      poolViewMode: 'table', // 'table' | 'kanban'
+      selectedSeafarerId: null,
+      selectedRfqId: 'rfq-1',
+      selectedMatchIds: [],
+      publicBridgeTab: 'matrix', // 'matrix' | 'insights' | 'widget'
+      publicBridgeRawJson: false,
+      poolFilters: { search: '', vessel: 'All', department: 'All', stage: 'All', expiry: 'All' },
+      cmsState: { selectedPostId: 'cms-1', previewMode: false },
+      auditFilter: { search: '', action: 'All' },
+      seafarers: [
+        {
+          id: 'sf-1', refId: 'SSSI-2026-0412', anonCode: 'SSSI-CAP-042', fullName: 'Capt. Eduardo Villanueva',
+          rank: 'Master', department: 'Deck Officers', vesselClass: 'Capesize', availability: 'Immediate',
+          vettingStage: 'Pre-Vetted Standby', vettingScore: 4.9, phone: '+63 917 442 8810', email: 'e.villanueva@maritime-ph.com',
+          dpaConsent: '2026-11-18 09:14 PHT', cvFile: 'SSSI_0412_Villanueva_Master_CV.pdf',
+          notes: '14 yrs Capesize & Panamax command. Zero RightShip or Paris MoU deficiencies. Cleared for Piraeus principals.',
+          docs: { passport: '2029-08-14', sirb: '2028-11-20', coc: '2028-05-10', usVisa: '2028-03-19', schengen: '2027-09-01', medical: '2027-10-15', opito: 'N/A' }
+        },
+        {
+          id: 'sf-2', refId: 'SSSI-2026-0415', anonCode: 'SSSI-BLK-019', fullName: 'C/E Roberto Pangilinan',
+          rank: 'Chief Engineer', department: 'Engine Officers', vesselClass: 'Bulk Carrier', availability: '< 14 Days',
+          vettingStage: 'Pre-Vetted Standby', vettingScore: 4.8, phone: '+63 918 550 2311', email: 'r.pangilinan@maritime-ph.com',
+          dpaConsent: '2026-11-19 14:22 PHT', cvFile: 'SSSI_0415_Pangilinan_CE_CV.pdf',
+          notes: 'MAN B&W ME-C specialist. Passed Greek technical superintendent oral exam. US Visa in Amber window.',
+          docs: { passport: '2028-04-12', sirb: '2028-02-28', coc: '2027-07-15', usVisa: '2027-02-10', schengen: 'N/A', medical: '2027-08-30', opito: 'N/A' }
+        },
+        {
+          id: 'sf-3', refId: 'SSSI-2026-0419', anonCode: 'SSSI-CNT-027', fullName: 'C/O Danilo Bautista',
+          rank: 'Chief Officer', department: 'Deck Officers', vesselClass: 'Container', availability: 'Immediate',
+          vettingStage: 'Pre-Vetted Standby', vettingScore: 4.7, phone: '+63 927 891 4402', email: 'd.bautista@maritime-ph.com',
+          dpaConsent: '2026-11-21 11:05 PHT', cvFile: 'SSSI_0419_Bautista_CO_CV.pdf',
+          notes: '8,500 TEU geared & gearless container experience. Strong stowage/lashing compliance.',
+          docs: { passport: '2029-01-19', sirb: '2028-06-11', coc: '2028-09-22', usVisa: '2029-05-04', schengen: '2027-11-12', medical: '2027-09-18', opito: 'N/A' }
+        },
+        {
+          id: 'sf-4', refId: 'SSSI-2026-0422', anonCode: 'SSSI-CAR-014', fullName: '2/E Arnold Soriano',
+          rank: '2nd Engineer', department: 'Engine Officers', vesselClass: 'Car Carrier', availability: '< 14 Days',
+          vettingStage: 'Pre-Vetted Standby', vettingScore: 4.6, phone: '+63 917 603 7719', email: 'a.soriano@maritime-ph.com',
+          dpaConsent: '2026-11-22 16:40 PHT', cvFile: 'SSSI_0422_Soriano_2E_CV.pdf',
+          notes: 'PCTC ramp hydraulics and auxiliary boiler lead. Zero PSC deficiencies.',
+          docs: { passport: '2028-10-05', sirb: '2027-12-20', coc: '2028-01-30', usVisa: '2027-01-25', schengen: '2027-08-19', medical: '2027-06-14', opito: 'N/A' }
+        },
+        {
+          id: 'sf-5', refId: 'SSSI-2026-0426', anonCode: 'SSSI-OFF-008', fullName: 'C/E Ramonito Navarro',
+          rank: 'Chief Engineer', department: 'Engine Officers', vesselClass: 'Offshore Rig', availability: 'Immediate',
+          vettingStage: 'Pre-Vetted Standby', vettingScore: 4.9, phone: '+63 919 302 9981', email: 'r.navarro@offshore-ph.com',
+          dpaConsent: '2026-11-23 08:50 PHT', cvFile: 'SSSI_0426_Navarro_OffshoreCE_CV.pdf',
+          notes: 'Jack-up & semi-submersible rig power management. Full OPITO BOSIET + HUET + H2S.',
+          docs: { passport: '2029-03-11', sirb: '2028-07-19', coc: '2028-04-02', usVisa: '2028-11-01', schengen: '2027-08-15', medical: '2027-09-29', opito: '2028-06-15' }
+        },
+        {
+          id: 'sf-6', refId: 'SSSI-2026-0430', anonCode: 'SSSI-BLK-031', fullName: 'Capt. Noel Mendoza',
+          rank: 'Master', department: 'Deck Officers', vesselClass: 'Bulk Carrier', availability: '< 14 Days',
+          vettingStage: 'Pre-Vetted Standby', vettingScore: 4.5, phone: '+63 917 219 5530', email: 'n.mendoza@maritime-ph.com',
+          dpaConsent: '2026-11-24 10:12 PHT', cvFile: 'SSSI_0430_Mendoza_Master_CV.pdf',
+          notes: 'Supramax & Ultramax command. AUTO-HIDDEN from Public Matrix: Medical expiring in 18 days.',
+          docs: { passport: '2028-09-10', sirb: '2028-03-15', coc: '2027-11-28', usVisa: '2028-01-12', schengen: 'N/A', medical: '2026-12-23', opito: 'N/A' }
+        },
+        {
+          id: 'sf-7', refId: 'SSSI-2026-0433', anonCode: 'SSSI-OFF-011', fullName: '2/E Joel Macaraeg',
+          rank: '2nd Engineer', department: 'Engine Officers', vesselClass: 'Offshore Rig', availability: '< 14 Days',
+          vettingStage: 'Pre-Vetted Standby', vettingScore: 4.7, phone: '+63 920 778 1290', email: 'j.macaraeg@offshore-ph.com',
+          dpaConsent: '2026-11-25 13:45 PHT', cvFile: 'SSSI_0433_Macaraeg_2E_CV.pdf',
+          notes: 'North Sea & Singapore rig rotations. OPITO FOET & CA-EBS current.',
+          docs: { passport: '2028-12-01', sirb: '2028-08-22', coc: '2027-10-14', usVisa: 'N/A', schengen: '2027-07-30', medical: '2027-08-19', opito: '2027-11-10' }
+        },
+        {
+          id: 'sf-8', refId: 'SSSI-2026-0438', anonCode: 'SSSI-GEN-022', fullName: 'C/O Ferdinand Aquino',
+          rank: 'Chief Officer', department: 'Deck Officers', vesselClass: 'General Cargo', availability: 'Immediate',
+          vettingStage: 'Pre-Vetted Standby', vettingScore: 4.6, phone: '+63 917 884 3102', email: 'f.aquino@maritime-ph.com',
+          dpaConsent: '2026-11-26 15:08 PHT', cvFile: 'SSSI_0438_Aquino_CO_CV.pdf',
+          notes: 'Heavy-lift & project cargo lashing specialist for German/European principals.',
+          docs: { passport: '2029-02-14', sirb: '2028-09-09', coc: '2028-06-18', usVisa: 'N/A', schengen: '2027-10-05', medical: '2027-07-22', opito: 'N/A' }
+        },
+        {
+          id: 'sf-9', refId: 'SSSI-2026-0441', anonCode: 'SSSI-WDC-009', fullName: 'Bosun Virgilio Reyes',
+          rank: 'Bosun', department: 'Ratings', vesselClass: 'Wood Chip', availability: '< 14 Days',
+          vettingStage: 'Pre-Vetted Standby', vettingScore: 4.8, phone: '+63 928 411 6670', email: 'v.reyes@maritime-ph.com',
+          dpaConsent: '2026-11-27 09:30 PHT', cvFile: 'SSSI_0441_Reyes_Bosun_CV.pdf',
+          notes: '11 yrs Japanese/Singaporean wood chip carrier deck lead. High retention score.',
+          docs: { passport: '2028-06-30', sirb: '2027-02-18', coc: '2028-03-11', usVisa: 'N/A', schengen: 'N/A', medical: '2027-09-01', opito: 'N/A' }
+        },
+        {
+          id: 'sf-10', refId: 'SSSI-2026-0445', anonCode: 'SSSI-CRU-017', fullName: 'Marisol Dizon',
+          rank: 'Chief Steward / Hotel', department: 'Catering/Hotel', vesselClass: 'Cruise Ship', availability: '30 Days',
+          vettingStage: 'Pre-Vetted Standby', vettingScore: 4.9, phone: '+63 917 512 9084', email: 'm.dizon@cruise-ph.com',
+          dpaConsent: '2026-11-28 11:18 PHT', cvFile: 'SSSI_0445_Dizon_Cruise_CV.pdf',
+          notes: 'STCW Crowd & Crisis Management certified. Valid US C1/D and Schengen visas.',
+          docs: { passport: '2029-05-20', sirb: '2028-10-12', coc: '2028-07-04', usVisa: '2029-01-15', schengen: '2027-12-01', medical: '2027-08-11', opito: 'N/A' }
+        },
+        {
+          id: 'sf-11', refId: 'SSSI-2026-0449', anonCode: 'SSSI-YCT-005', fullName: '2/O Paolo Gutierrez',
+          rank: '2nd Officer', department: 'Deck Officers', vesselClass: 'Private Yacht', availability: 'Immediate',
+          vettingStage: 'Pre-Vetted Standby', vettingScore: 4.7, phone: '+63 917 309 4412', email: 'p.gutierrez@yacht-ph.com',
+          dpaConsent: '2026-11-29 14:05 PHT', cvFile: 'SSSI_0449_Gutierrez_2O_CV.pdf',
+          notes: '80m+ Mediterranean superyacht bridge watchkeeper. Immaculate English & guest protocol.',
+          docs: { passport: '2029-04-08', sirb: '2028-05-19', coc: '2028-08-25', usVisa: '2028-09-10', schengen: '2027-09-30', medical: '2027-11-05', opito: 'N/A' }
+        },
+        {
+          id: 'sf-12', refId: 'SSSI-2026-0451', anonCode: 'SSSI-CAR-029', fullName: 'Capt. Gerardo Tolentino',
+          rank: 'Master', department: 'Deck Officers', vesselClass: 'Car Carrier', availability: 'Immediate',
+          vettingStage: 'Pre-Vetted Standby', vettingScore: 4.8, phone: '+63 917 771 2044', email: 'g.tolentino@maritime-ph.com',
+          dpaConsent: '2026-11-30 16:00 PHT', cvFile: 'SSSI_0451_Tolentino_Master_CV.pdf',
+          notes: '6,500 CEU PCTC Master. Extensive Bremerhaven, Hamburg, and Antwerp port calls.',
+          docs: { passport: '2029-07-11', sirb: '2028-10-01', coc: '2028-04-15', usVisa: '2028-08-20', schengen: '2028-02-14', medical: '2027-10-30', opito: 'N/A' }
+        },
+        {
+          id: 'sf-13', refId: 'SSSI-2026-0452', anonCode: null, fullName: 'C/O Ernesto Lim',
+          rank: 'Chief Officer', department: 'Deck Officers', vesselClass: 'Capesize', availability: '< 14 Days',
+          vettingStage: 'Medical & RA 12021', vettingScore: 4.6, phone: '+63 918 902 1143', email: 'e.lim@maritime-ph.com',
+          dpaConsent: '2026-12-01 10:42 PHT', cvFile: 'SSSI_0452_Lim_CO_CV.pdf',
+          notes: 'Passed technical & English vetting. Awaiting final RA 12021 Sec. 57 clinic clearance.',
+          docs: { passport: '2028-07-15', sirb: '2028-04-20', coc: '2027-01-12', usVisa: '2028-06-01', schengen: 'N/A', medical: '2027-11-20', opito: 'N/A' }
+        },
+        {
+          id: 'sf-14', refId: 'SSSI-2026-0454', anonCode: null, fullName: '2/E Victoriano Perez',
+          rank: '2nd Engineer', department: 'Engine Officers', vesselClass: 'Container', availability: '< 14 Days',
+          vettingStage: 'Technical & English', vettingScore: 4.4, phone: '+63 917 490 8821', email: 'v.perez@maritime-ph.com',
+          dpaConsent: '2026-12-02 09:55 PHT', cvFile: 'SSSI_0454_Perez_2E_CV.pdf',
+          notes: 'Scheduled for Wartsila RT-flex technical oral assessment with Manila Port Engineer.',
+          docs: { passport: '2028-11-11', sirb: '2028-05-05', coc: '2028-02-19', usVisa: '2027-09-12', schengen: 'N/A', medical: '2027-08-08', opito: 'N/A' }
+        },
+        {
+          id: 'sf-15', refId: 'SSSI-2026-0456', anonCode: null, fullName: 'AB Mark Anthony Cruz',
+          rank: 'Able Seaman (AB)', department: 'Ratings', vesselClass: 'Container', availability: 'Immediate',
+          vettingStage: 'Document Audit', vettingScore: 4.2, phone: '+63 926 711 8832', email: 'm.cruz@maritime-ph.com',
+          dpaConsent: '2026-12-03 16:15 PHT', cvFile: 'SSSI_0456_Cruz_AB_CV.pdf',
+          notes: 'SIRB expiring in 12 days. Flagged for renewal before advancing to technical interview.',
+          docs: { passport: '2028-03-10', sirb: '2026-12-17', coc: '2027-08-14', usVisa: 'N/A', schengen: 'N/A', medical: '2027-05-30', opito: 'N/A' }
+        },
+        {
+          id: 'sf-16', refId: 'SSSI-2026-0460', anonCode: null, fullName: '3/E Lester Morales',
+          rank: '3rd Engineer', department: 'Engine Officers', vesselClass: 'Bulk Carrier', availability: '30 Days',
+          vettingStage: 'New Intake', vettingScore: 0, phone: '+63 915 620 4491', email: 'l.morales@maritime-ph.com',
+          dpaConsent: '2026-12-05 08:20 PHT', cvFile: 'SSSI_0460_Morales_3E_CV.pdf',
+          notes: 'Submitted via 2-Minute Mobile Intake (/seafarers/apply/). Pending initial recruiter screening.',
+          docs: { passport: '2029-01-22', sirb: '2028-02-14', coc: '2027-09-19', usVisa: 'N/A', schengen: 'N/A', medical: '2027-04-10', opito: 'N/A' }
+        }
+      ],
+      rfqs: [
+        {
+          id: 'rfq-1', code: 'RFQ-2026-089', principalName: 'Nikos Papadopoulos', company: 'Aegean Dry Bulk Management',
+          region: 'Piraeus, Greece (EU)', channel: 'WhatsApp Business', vesselClass: 'Capesize',
+          matchClasses: ['Capesize', 'Bulk Carrier'],
+          requestedRanks: '1x Master, 1x Chief Engineer (RightShip & Paris MoU ready)',
+          fleetSize: '14 Vessels', elapsedSeconds: 18 * 60 + 14, status: 'New',
+          notes: 'Immediate crew change in Singapore anchorage within 14 days. Must have clean PSC track record.'
+        },
+        {
+          id: 'rfq-2', code: 'RFQ-2026-088', principalName: 'Wei Lin Tan', company: 'Straits Pacific Maritime Pte Ltd',
+          region: 'Singapore (SG/CN)', channel: 'WeChat', vesselClass: 'Container',
+          matchClasses: ['Container', 'Wood Chip'],
+          requestedRanks: '1x Chief Officer (Container), 1x Bosun (Wood Chip)',
+          fleetSize: '9 Vessels', elapsedSeconds: 38 * 60 + 42, status: 'Shortlisted',
+          notes: 'Exploring 150-day DMW provisional accreditation for 2 trial vessels in Q1 2027. Prefers WeChat.'
+        },
+        {
+          id: 'rfq-3', code: 'RFQ-2026-087', principalName: 'Callum MacLeod', company: 'Caledonia Offshore Drilling UK',
+          region: 'Aberdeen, UK', channel: 'WhatsApp Business', vesselClass: 'Offshore Rig',
+          matchClasses: ['Offshore Rig'],
+          requestedRanks: '1x Chief Engineer, 1x 2nd Engineer (OPITO BOSIET / FOET mandatory)',
+          fleetSize: '4 Rigs', elapsedSeconds: 54 * 60 + 8, status: 'New',
+          notes: 'Urgent North Sea rotation relief. Require valid Schengen visa & OPITO certification > 90 days.'
+        },
+        {
+          id: 'rfq-4', code: 'RFQ-2026-086', principalName: 'Stefan Weber', company: 'Hanseatic RoRo & Car Carriers GmbH',
+          region: 'Hamburg, Germany (EU)', channel: 'WhatsApp Business', vesselClass: 'Car Carrier',
+          matchClasses: ['Car Carrier', 'General Cargo'],
+          requestedRanks: '1x Master (PCTC), 1x 2nd Engineer (Ramp Hydraulics)',
+          fleetSize: '11 Vessels', elapsedSeconds: 24 * 60 + 30, status: 'Contacted',
+          notes: 'Long-term manning partner evaluation. Requested anonymized officer matrix.'
+        }
+      ],
+      cmsPosts: [
+        {
+          id: 'cms-1', title: 'MARINA MC DS-2020-02: COC/COP Renewal Guide for Senior Officers',
+          audience: 'For Seafarers', circularCode: 'MC DS-2020-02', status: 'Published', updatedAt: '2026-12-03',
+          summary: 'Step-by-step documentary checklist for Masters and Chief Engineers renewing MARINA COC/COP ahead of 2027 dry-bulk deployments.',
+          videoUrl: 'https://www.youtube.com/@seasunshineshipping/watch?v=coc2026',
+          bodyHtml: '<h2>Key Revalidation Changes</h2><p>All deck and engine officers scheduled for Q1 2027 embarkation must verify sea-service continuity and updated STCW refresher certificates at least <strong>90 days prior to expiry</strong>.</p><ul><li>Valid Seafarer\'s Identification and Record Book (SIRB)</li><li>Authenticated Sea Service Certificate from SSSI Documentation Desk</li><li>Updated Medical Certificate from DOH-accredited clinic</li></ul>'
+        },
+        {
+          id: 'cms-2', title: '150-Day DMW Provisional Principal Accreditation: Fast-Track Guide',
+          audience: 'For Principals', circularCode: 'DMW-SB-2026-01', status: 'Published', updatedAt: '2026-12-01',
+          summary: 'How European, UK, and Singaporean ship managers deploy trial Filipino crews rapidly under the July 2026 DMW Seabased Rules.',
+          videoUrl: 'https://www.youtube.com/@seasunshineshipping/watch?v=dmw150',
+          bodyHtml: '<h2>Accelerating Manila Fleet Onboarding</h2><p>Under the 2026 DMW Seabased Rules, qualified international principals can utilize the <strong>150-day discretionary provisional accreditation</strong> to initiate immediate vessel manning while full documentary authentication completes.</p><ol><li>Submit Principal Capability & Vessel Registry Dossier</li><li>Execute ISO 9001 Manning Agreement with SSSI</li><li>Select pre-vetted officers from our Standby Crew Matrix</li></ol>'
+        },
+        {
+          id: 'cms-3', title: 'RA 12021 Sec. 31 Zero Placement Fee Advisory',
+          audience: 'For Seafarers', circularCode: 'RA-12021-S31', status: 'Published', updatedAt: '2026-11-28',
+          summary: 'Official SSSI statutory guarantee: zero placement fees for all Filipino seafarers applying across Dry Cargo, Offshore, and Cruise/Yachts.',
+          videoUrl: 'https://www.tiktok.com/@seasunshineshipping/video/744102',
+          bodyHtml: '<h2>Zero Placement Fee Guarantee</h2><p>In strict compliance with <em>Republic Act No. 12021 Section 31</em>, Sea Sunshine Shipping, Inc. charges <strong>zero placement or recruitment fees</strong> to any Filipino seafarer.</p><p>Report any unauthorized third-party solicitor immediately to our Manila HQ.</p>'
+        },
+        {
+          id: 'cms-4', title: 'RightShip Dry Bulk Officer Readiness Checklist (2027 Edition)',
+          audience: 'For Principals', circularCode: 'SSSI-OPS-2027', status: 'Draft', updatedAt: '2026-12-04',
+          summary: 'Pre-departure briefing checklist for Capesize, Panamax, and Wood Chip senior officers.',
+          videoUrl: '',
+          bodyHtml: '<h2>Zero-Detention Bridge & Engine Preparation</h2><p>Draft operational checklist covering ECDIS familiarity, hatch-cover watertight integrity, and ISM safety drill logs prior to crew changeover.</p>'
+        }
+      ],
+      siteControls: {
+        deskOnline: true,
+        activeWave: 'Wave 1: Dry Cargo & Car Carriers',
+        urgentRanks: ['Master (Capesize)', 'Chief Engineer (Bulk)', 'Chief Officer (Container)', '2nd Engineer (Car Carrier)', 'OPITO Chief Engineer (Offshore)'],
+        whatsappB2B: '+63 960 840 7698 (EU / UK / Greece)',
+        wechatB2B: 'SSSI_Manila_Ops',
+        whatsappSeafarer: '+63 906 358 1761 (Manila Recruitment)',
+        youtubeVettingId: 'SSSI_ISO9001_Vetting_2026',
+        deckVersion: 'v2.4 (2026-12-01)',
+        deckFilename: 'SSSI_Principal_Capability_Deck_v2.4.pdf'
+      },
+      privacyRequests: [
+        {
+          id: 'dpo-1', ref: 'DPO-2026-014', requesterName: 'AB Mark Anthony Cruz', requesterEmail: 'm.cruz@maritime-ph.com',
+          targetSeafarerId: 'sf-15', type: 'Deletion', receivedAt: '2026-12-05 09:10 PHT', status: 'Open',
+          details: 'Candidate requested full erasure of personal data and uploaded CV from SSSI Standby Pool under RA 10173.'
+        },
+        {
+          id: 'dpo-2', ref: 'DPO-2026-013', requesterName: 'C/E Roberto Pangilinan', requesterEmail: 'r.pangilinan@maritime-ph.com',
+          targetSeafarerId: 'sf-2', type: 'Correction', receivedAt: '2026-12-04 14:25 PHT', status: 'Open',
+          details: 'Requested update of US C1/D Visa expiry date following embassy renewal.'
+        },
+        {
+          id: 'dpo-3', ref: 'DPO-2026-012', requesterName: 'Marisol Dizon', requesterEmail: 'm.dizon@cruise-ph.com',
+          targetSeafarerId: 'sf-10', type: 'Access', receivedAt: '2026-12-02 11:40 PHT', status: 'Resolved',
+          details: 'Requested copy of stored RA 10173 consent timestamp and processed document list. Exported & emailed.'
+        }
+      ],
+      auditLogs: [
+        { id: 'log-5', time: '2026-12-05 14:52 PHT', user: 'Capt. R. Magsaysay (Head of Ops)', action: 'VETTING_UPDATE', target: 'SSSI-2026-0412 (Capt. E. Villanueva)', details: 'Confirmed Pre-Vetted Standby (Anon: SSSI-CAP-042)' },
+        { id: 'log-4', time: '2026-12-05 13:18 PHT', user: 'M. Dela Cruz (Crewing Officer)', action: 'CV_DOWNLOAD', target: 'SSSI-2026-0419 (SSSI_0419_Bautista_CO_CV.pdf)', details: 'Streamed via authenticated proxy outside public_html' },
+        { id: 'log-3', time: '2026-12-05 11:04 PHT', user: 'M. Dela Cruz (Crewing Officer)', action: 'RFQ_SHORTLIST_CSV', target: 'RFQ-2026-088 (Straits Pacific Maritime)', details: 'Exported 2 anonymized officer rows (Zero PII)' },
+        { id: 'log-2', time: '2026-12-04 16:30 PHT', user: 'A. Santos (Content Editor)', action: 'CMS_PUBLISH', target: 'MC DS-2020-02 COC/COP Brief', details: 'Published to /insights/ via sanitized WYSIWYG' },
+        { id: 'log-1', time: '2026-12-02 15:10 PHT', user: 'Capt. R. Magsaysay (Head of Ops)', action: 'DPO_RESOLVE', target: 'DPO-2026-012 (Access Request)', details: 'Dispatched RA 10173 data access summary' }
+      ]
+    };
+
+    // =========================================================================
+    // 3. LIVE WORLD MARITIME CLOCKS & LIVE SLA TICKER
+    // =========================================================================
+    function updateWorldClocks() {
+      const now = new Date();
+      const fmt = (tz, withSec = false) => new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz, hour: '2-digit', minute: '2-digit', ...(withSec ? { second: '2-digit' } : {}), hour12: false
+      }).format(now);
+      const m = document.getElementById('clock-manila');
+      if (m) m.textContent = fmt('Asia/Manila', true);
+      const p = document.getElementById('clock-piraeus');
+      if (p) p.textContent = fmt('Europe/Athens');
+      const l = document.getElementById('clock-london');
+      if (l) l.textContent = fmt('Europe/London');
+      const s = document.getElementById('clock-singapore');
+      if (s) s.textContent = fmt('Asia/Singapore');
+    }
+
+    setInterval(() => {
+      updateWorldClocks();
+      state.rfqs.forEach(r => { if (r.status !== 'Closed') r.elapsedSeconds += 1; });
+      // Update live SLA elements in DOM without full re-render
+      document.querySelectorAll('[data-sla-rfq]').forEach(el => {
+        const rfq = state.rfqs.find(r => r.id === el.getAttribute('data-sla-rfq'));
+        if (rfq) el.textContent = 'SLA ' + formatSlaClock(rfq.elapsedSeconds);
+      });
+    }, 1000);
+
+    // =========================================================================
+    // 4. TOASTS, AUDIT LOGGING, CLIPBOARD, MODALS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'error' ? 'border-crimsonBorder bg-crimsonTint text-crimson' :
+                  type === 'amber' ? 'border-amber-200 bg-amber-50 text-amber-900' :
+                  'border-emerald-200 bg-surface text-ink';
+      const dot = type === 'error' ? 'bg-crimson' : type === 'amber' ? 'bg-amberWarn' : 'bg-emeraldOk';
+      el.className = `pointer-events-auto flex items-start gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs font-medium transition-all duration-200 ${cls}`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full mt-1 shrink-0 ${dot}"></span><span class="leading-snug">${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 200);
+      }, 3400);
+    }
+
+    function addAuditLog(action, target, details) {
+      const now = new Date();
+      const timeStr = `2026-12-05 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} PHT`;
+      state.auditLogs.unshift({
+        id: 'log-' + Date.now(),
+        time: timeStr,
+        user: ROLE_PERMISSIONS[state.role].user,
+        action,
+        target,
+        details
+      });
+    }
+
+    function copyTextToClipboard(text, successMsg = 'Copied to clipboard.') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Unable to copy automatically.', 'amber');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openModal(htmlContent, maxWidthClass = 'max-w-3xl') {
+      const backdrop = document.getElementById('modal-backdrop');
+      const box = document.getElementById('modal-box');
+      box.className = `bg-surface border border-hairline rounded-xl shadow-2xl w-full ${maxWidthClass} max-h-[90vh] flex flex-col overflow-hidden`;
+      box.innerHTML = htmlContent;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('mobile-sidebar-backdrop');
+      if (open) { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); }
+      else { sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+    }
+
+    // Keyboard shortcuts: Cmd/Ctrl+K for Command Palette, Esc to close modals/drawers
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCommandPalette();
+      } else if (e.key === 'Escape') {
+        closeModal();
+        closeDossier();
+      }
+    });
+
+    // =========================================================================
+    // 5. COMMAND PALETTE (⌘K)
+    // =========================================================================
+    function openCommandPalette() {
+      openModal(`
+        <div class="p-3 border-b border-hairline bg-canvas flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="cmd-palette-input" type="text" oninput="renderCommandPaletteResults(this.value)" placeholder="Jump to module, search seafarer by name/code/rank, or run quick action..." class="flex-1 bg-transparent text-sm text-ink focus:outline-none" />
+          <kbd class="font-mono-data text-[10px] px-1.5 py-0.5 rounded bg-surface border border-hairline text-muted">ESC</kbd>
+        </div>
+        <div id="cmd-palette-results" class="p-2 overflow-y-auto max-h-[60vh] divide-y divide-hairline/60 text-xs"></div>
+      `, 'max-w-xl');
+      setTimeout(() => {
+        const inp = document.getElementById('cmd-palette-input');
+        if (inp) inp.focus();
+        renderCommandPaletteResults('');
+      }, 20);
+    }
+
+    function renderCommandPaletteResults(query) {
+      const q = (query || '').toLowerCase().trim();
+      const allowed = ROLE_PERMISSIONS[state.role].allowedViews;
+      const box = document.getElementById('cmd-palette-results');
+      if (!box) return;
+
+      const modules = NAV_ITEMS.filter(n => allowed.includes(n.id) && (!q || n.label.toLowerCase().includes(q) || n.sub.toLowerCase().includes(q)));
+      const seafarers = allowed.includes('pool')
+        ? state.seafarers.filter(s => !s.purged && (!q || `${s.fullName} ${s.refId} ${s.anonCode || ''} ${s.rank} ${s.vesselClass}`.toLowerCase().includes(q))).slice(0, 5)
+        : [];
+
+      let html = '';
+      // Quick Actions
+      html += `<div class="p-2"><div class="text-[10px] font-semibold uppercase tracking-wider text-muted mb-1.5 px-2">Quick Actions</div>`;
+      if (allowed.includes('pool')) {
+        html += `<button onclick="closeModal(); openAddSeafarerModal()" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-stoneSoft flex items-center justify-between"><span class="font-semibold text-ink">+ Add Walk-In / WhatsApp Seafarer</span><span class="font-mono-data text-[10px] text-crimson">TANKER PURGE ON</span></button>`;
+      }
+      html += `<button onclick="closeModal(); openPublicBridgeModal('matrix')" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-stoneSoft flex items-center justify-between"><span class="font-semibold text-ink">Preview Live Public Website Bridge</span><span class="font-mono-data text-[10px] text-emerald-700">ZERO PII</span></button></div>`;
+
+      if (modules.length > 0) {
+        html += `<div class="p-2"><div class="text-[10px] font-semibold uppercase tracking-wider text-muted mb-1.5 px-2">Modules</div>`;
+        html += modules.map(m => `
+          <button onclick="closeModal(); navigateTo('${m.id}')" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-stoneSoft flex items-center justify-between">
+            <span class="font-semibold text-ink">${m.label}</span>
+            <span class="text-muted">${m.sub}</span>
+          </button>
+        `).join('') + `</div>`;
+      }
+
+      if (seafarers.length > 0) {
+        html += `<div class="p-2"><div class="text-[10px] font-semibold uppercase tracking-wider text-muted mb-1.5 px-2">Seafarer Dossiers</div>`;
+        html += seafarers.map(s => `
+          <button onclick="closeModal(); navigateTo('pool'); openDossier('${s.id}')" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-stoneSoft flex items-center justify-between">
+            <div><span class="font-semibold text-ink">${s.fullName}</span> <span class="text-muted">· ${s.rank} (${s.vesselClass})</span></div>
+            <span class="font-mono-data text-[10px] text-crimson">${s.anonCode || s.refId}</span>
+          </button>
+        `).join('') + `</div>`;
+      }
+
+      box.innerHTML = html || `<div class="p-6 text-center text-muted">No matching commands or records.</div>`;
+    }
+
+    // =========================================================================
+    // 6. LIVE PUBLIC WEBSITE BRIDGE MODAL (3 TABS: MATRIX, INSIGHTS, WIDGET)
+    // =========================================================================
+    function buildPublicMatrixPayload() {
+      const eligible = state.seafarers.filter(isPublicMatrixEligible).map(sf => ({
+        anon_code: sf.anonCode,
+        rank: sf.rank,
+        department: sf.department,
+        vessel_class: sf.vesselClass,
+        vetting_score: sf.vettingScore,
+        availability: sf.availability,
+        certifications: Object.entries(sf.docs).filter(([k, v]) => v && v !== 'N/A').map(([k]) => k.toUpperCase())
+      }));
+      return {
+        endpoint: '/api/crew-matrix.php',
+        synced_at: '2026-12-05T15:22:00+08:00',
+        pii_stripped: true,
+        tanker_purge_enforced: true,
+        total_deployable_standby: eligible.length,
+        crew: eligible
+      };
+    }
+
+    function openPublicBridgeModal(tab = 'matrix') {
+      state.publicBridgeTab = tab;
+      renderPublicBridgeModal();
+    }
+
+    function renderPublicBridgeModal() {
+      const tab = state.publicBridgeTab;
+      const payload = buildPublicMatrixPayload();
+      const publishedPosts = state.cmsPosts.filter(p => p.status === 'Published');
+      const sc = state.siteControls;
+
+      let tabBody = '';
+      if (tab === 'matrix') {
+        const jsonStr = JSON.stringify(payload, null, 2);
+        tabBody = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono-data">
+              <span class="px-2 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">ZERO PII EXPOSED</span>
+              <span class="px-2 py-1 rounded bg-stoneSoft text-ink border border-hairline">LIVE ROWS: ${payload.total_deployable_standby}</span>
+              <span class="px-2 py-1 rounded bg-crimsonTint text-crimson border border-crimsonBorder">EXPIRED &lt;30D AUTO-HIDDEN</span>
+            </div>
+            <button onclick="state.publicBridgeRawJson = !state.publicBridgeRawJson; renderPublicBridgeModal();" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-hairline bg-canvas hover:bg-stoneSoft text-ink">
+              ${state.publicBridgeRawJson ? 'View Public Table' : 'Inspect Raw JSON'}
+            </button>
+          </div>
+          ${state.publicBridgeRawJson ? `
+            <pre class="p-4 rounded-xl bg-stoneSoft/70 border border-hairline font-mono-data text-[11px] text-ink overflow-x-auto leading-relaxed">${jsonStr}</pre>
+          ` : `
+            <div class="border border-hairline rounded-xl overflow-hidden">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-stoneSoft/70 border-b border-hairline text-[10px] font-semibold uppercase tracking-wider text-muted">
+                    <th class="px-3 py-2.5">Anon Code</th>
+                    <th class="px-3 py-2.5">Rank</th>
+                    <th class="px-3 py-2.5">Vessel Class</th>
+                    <th class="px-3 py-2.5">Score</th>
+                    <th class="px-3 py-2.5">Availability</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-hairline">
+                  ${payload.crew.map(c => `
+                    <tr>
+                      <td class="px-3 py-2 font-mono-data font-semibold text-crimson">${c.anon_code}</td>
+                      <td class="px-3 py-2 font-semibold text-ink">${c.rank}</td>
+                      <td class="px-3 py-2 text-ink">${c.vessel_class}</td>
+                      <td class="px-3 py-2 font-mono-data text-emerald-800">${c.vetting_score}/5.0</td>
+                      <td class="px-3 py-2 font-mono-data text-ink">${c.availability}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        `;
+      } else if (tab === 'insights') {
+        tabBody = `
+          <div class="text-xs text-muted mb-3">Live published MARINA & DMW briefs currently served to <span class="font-mono-data text-ink">seasunshineshipping.com.ph/insights/</span> (${publishedPosts.length} published):</div>
+          <div class="space-y-3">
+            ${publishedPosts.map(p => `
+              <div class="p-4 rounded-xl border border-hairline bg-canvas">
+                <div class="flex items-center gap-2 text-[11px] mb-1">
+                  <span class="px-2 py-0.5 rounded bg-crimsonTint text-crimson font-semibold">${p.audience}</span>
+                  <span class="font-mono-data text-muted">${p.circularCode}</span>
+                  <span class="font-mono-data text-muted ml-auto">${p.updatedAt}</span>
+                </div>
+                <div class="font-display font-bold text-sm text-ink">${p.title}</div>
+                <p class="text-xs text-muted mt-1">${p.summary}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        tabBody = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl border border-hairline bg-canvas">
+              <div class="text-[10px] font-mono-data uppercase tracking-wider text-muted mb-2">Homepage Wave Priority Banner</div>
+              <div class="p-4 rounded-lg bg-surface border-t-2 border-crimson shadow-sm">
+                <div class="text-[11px] font-mono-data text-crimson font-semibold uppercase">Active Pooling Priority</div>
+                <div class="font-display font-bold text-base text-ink mt-0.5">${sc.activeWave}</div>
+                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                  ${sc.urgentRanks.map(r => `<span class="px-2.5 py-1 rounded-full bg-stoneSoft border border-hairline text-[11px] font-medium text-ink">${r}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl border border-hairline bg-canvas">
+              <div class="text-[10px] font-mono-data uppercase tracking-wider text-muted mb-2">Public Floating Crewing Desk Widget</div>
+              <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-surface border border-hairline shadow-md text-xs font-semibold text-ink">
+                <span class="w-2.5 h-2.5 rounded-full ${sc.deskOnline ? 'bg-emeraldOk animate-live-pulse' : 'bg-amberWarn'}"></span>
+                <span>Manila Crewing Desk: ${sc.deskOnline ? 'Online (Avg. Reply < 45m)' : 'After-Hours (Next-Morning Queue)'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      openModal(`
+        <div class="px-5 py-4 border-b border-hairline bg-canvas flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-base text-ink">Live Public Website Bridge (seasunshineshipping.com.ph)</h3>
+            <p class="text-xs text-muted mt-0.5">Real-time zero-PII output reflecting every change made in Mission Control.</p>
+          </div>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg text-muted hover:bg-stoneSoft">✕</button>
+        </div>
+        <div class="px-5 pt-3 border-b border-hairline bg-surface flex gap-2">
+          ${[
+            { k: 'matrix', l: '/api/crew-matrix.php' },
+            { k: 'insights', l: '/insights/ (CMS)' },
+            { k: 'widget', l: 'Crewing Desk & Banner' }
+          ].map(t => `
+            <button onclick="state.publicBridgeTab='${t.k}'; renderPublicBridgeModal();" class="px-3.5 py-2 text-xs font-semibold border-b-2 transition ${tab === t.k ? 'border-crimson text-crimson' : 'border-transparent text-muted hover:text-ink'}">
+              ${t.l}
+            </button>
+          `).join('')}
+        </div>
+        <div class="p-5 overflow-y-auto flex-1 bg-surface">${tabBody}</div>
+        <div class="px-5 py-3 border-t border-hairline bg-canvas flex justify-end">
+          <button onclick="closeModal()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-crimson hover:bg-crimsonHover text-white">Close Bridge</button>
+        </div>
+      `, 'max-w-3xl');
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION & RBAC
+    // =========================================================================
+    function switchRole(newRole) {
+      state.role = newRole;
+      const allowed = ROLE_PERMISSIONS[newRole].allowedViews;
+      if (!allowed.includes(state.activeView)) state.activeView = allowed[0];
+      document.getElementById('topbar-user-label').textContent = ROLE_PERMISSIONS[newRole].user;
+      closeDossier();
+      renderSidebar();
+      renderCurrentView();
+      showToast(`RBAC Active: ${ROLE_PERMISSIONS[newRole].label}`, 'amber');
+    }
+
+    function navigateTo(viewId) {
+      const allowed = ROLE_PERMISSIONS[state.role].allowedViews;
+      if (!allowed.includes(viewId)) {
+        showToast(`Access Blocked (403): ${ROLE_PERMISSIONS[state.role].label} cannot access this module.`, 'error');
+        return;
+      }
+      state.activeView = viewId;
+      toggleMobileSidebar(false);
+      renderSidebar();
+      renderCurrentView();
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      const allowed = ROLE_PERMISSIONS[state.role].allowedViews;
+      nav.innerHTML = NAV_ITEMS.map(item => {
+        const isAllowed = allowed.includes(item.id);
+        const isActive = state.activeView === item.id;
+        if (!isAllowed) {
+          return `
+            <button onclick="navigateTo('${item.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left opacity-45 cursor-not-allowed border border-transparent">
+              <div class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${item.icon}"/></svg>
+                <div>
+                  <div class="text-xs font-semibold text-muted">${item.label}</div>
+                  <div class="text-[10px] text-muted">RBAC Locked</div>
+                </div>
+              </div>
+              <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </button>
+          `;
+        }
+        return `
+          <button onclick="navigateTo('${item.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition border ${isActive ? 'bg-crimsonTint border-crimsonBorder text-crimson' : 'border-transparent text-ink hover:bg-stoneSoft'}">
+            <svg class="w-4 h-4 shrink-0 ${isActive ? 'text-crimson' : 'text-muted'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${item.icon}"/></svg>
+            <div>
+              <div class="text-xs font-semibold ${isActive ? 'text-crimson' : 'text-ink'}">${item.label}</div>
+              <div class="text-[10px] ${isActive ? 'text-crimson/80' : 'text-muted'}">${item.sub}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCurrentView() {
+      const titles = {
+        overview: 'Executive Overview',
+        pool: 'Seafarer Standby Pool Power Tool',
+        rfqs: 'B2B Principal RFQs & Zero-PII Crew Matcher',
+        cms: 'Light CMS — MARINA & DMW Hub',
+        controls: 'Website Controls & Assets',
+        compliance: 'RA 10173 DPO Queue & Audit Vault'
+      };
+      document.getElementById('topbar-title').textContent = titles[state.activeView] || 'Mission Control';
+      const main = document.getElementById('main-content');
+      if (state.activeView === 'overview') renderOverview(main);
+      else if (state.activeView === 'pool') renderPool(main);
+      else if (state.activeView === 'rfqs') renderRfqs(main);
+      else if (state.activeView === 'cms') renderCms(main);
+      else if (state.activeView === 'controls') renderSiteControls(main);
+      else if (state.activeView === 'compliance') renderCompliance(main);
+    }
+
+    // =========================================================================
+    // 8. MODULE 1: EXECUTIVE OVERVIEW
+    // =========================================================================
+    function renderOverview(container) {
+      const activePool = state.seafarers.filter(s => !s.purged);
+      const standbyEligible = activePool.filter(isPublicMatrixEligible);
+      const ready14 = standbyEligible.filter(s => s.availability === 'Immediate' || s.availability === '< 14 Days');
+      const seniorStandby = standbyEligible.filter(s => isSeniorOfficer(s.rank));
+      const redDocs = activePool.filter(s => getSeafarerWorstExpiry(s).status === 'red');
+      const amberDocs = activePool.filter(s => getSeafarerWorstExpiry(s).status === 'amber');
+      const openRfqs = state.rfqs.filter(r => r.status !== 'Closed');
+      const fastestRfq = [...openRfqs].sort((a, b) => a.elapsedSeconds - b.elapsedSeconds)[0];
+
+      const w1Count = activePool.filter(s => WAVE_MAP[s.vesselClass] === 1).length;
+      const w2Count = activePool.filter(s => WAVE_MAP[s.vesselClass] === 2).length;
+      const w3Count = activePool.filter(s => WAVE_MAP[s.vesselClass] === 3).length;
+
+      container.innerHTML = `
+        <!-- 5 KPI CARDS WITH PROGRESS BARS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 mb-6">
+          <div class="bg-surface border border-hairline rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-muted">Pre-Vetted Standby</div>
+            <div class="flex items-baseline justify-between mt-1.5">
+              <span class="font-display font-extrabold text-3xl text-ink">${standbyEligible.length}</span>
+              <span class="font-mono-data text-[10px] text-muted">Bench Goal: 300–500</span>
+            </div>
+            <div class="w-full h-1.5 bg-stoneSoft rounded-full mt-2.5 overflow-hidden">
+              <div class="h-full bg-emeraldOk rounded-full" style="width: ${Math.min(100, Math.round((standbyEligible.length / 16) * 100))}%"></div>
+            </div>
+            <div class="text-[11px] text-emerald-700 font-medium mt-1.5">Live on /api/crew-matrix.php</div>
+          </div>
+
+          <div class="bg-surface border border-hairline rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-muted">Ready &lt; 14 Days</div>
+            <div class="font-display font-extrabold text-3xl text-ink mt-1.5">${ready14.length}</div>
+            <div class="w-full h-1.5 bg-stoneSoft rounded-full mt-2.5 overflow-hidden">
+              <div class="h-full bg-ink rounded-full" style="width: ${Math.round((ready14.length / Math.max(1, standbyEligible.length)) * 100)}%"></div>
+            </div>
+            <div class="text-[11px] text-muted mt-1.5">Immediate deployment bench</div>
+          </div>
+
+          <div class="bg-surface border border-hairline rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-muted">Senior Officers</div>
+            <div class="font-display font-extrabold text-3xl text-ink mt-1.5">${seniorStandby.length}</div>
+            <div class="w-full h-1.5 bg-stoneSoft rounded-full mt-2.5 overflow-hidden">
+              <div class="h-full bg-crimson rounded-full" style="width: ${Math.round((seniorStandby.length / Math.max(1, standbyEligible.length)) * 100)}%"></div>
+            </div>
+            <div class="text-[11px] text-muted mt-1.5">Master, C/O, C/E, 2/E</div>
+          </div>
+
+          <div class="bg-surface border border-hairline rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-muted">Expiry Radar</div>
+            <div class="flex items-baseline gap-2 mt-1.5">
+              <span class="font-display font-extrabold text-3xl text-crimson">${redDocs.length}</span>
+              <span class="text-[11px] font-mono-data text-crimson">Red &lt;30d</span>
+              <span class="text-hairline">/</span>
+              <span class="font-display font-bold text-xl text-amberWarn">${amberDocs.length}</span>
+              <span class="text-[11px] font-mono-data text-amberWarn">Amber</span>
+            </div>
+            <div class="text-[11px] text-muted mt-3">Red auto-hidden from matrix</div>
+          </div>
+
+          <div class="bg-surface border border-hairline rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-muted">Open B2B RFQs</div>
+            <div class="font-display font-extrabold text-3xl text-ink mt-1.5">${openRfqs.length}</div>
+            <div class="text-[11px] font-mono-data text-crimson font-semibold mt-2.5">
+              Fastest: <span data-sla-rfq="${fastestRfq ? fastestRfq.id : ''}">${fastestRfq ? 'SLA ' + formatSlaClock(fastestRfq.elapsedSeconds) : 'None'}</span>
+            </div>
+            <div class="text-[11px] text-muted mt-0.5">Sub-1-Hour SLA active</div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE 5-STAGE ISO 9001 PIPELINE FUNNEL -->
+        <div class="bg-surface border border-hairline rounded-xl p-5 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display font-bold text-sm text-ink">ISO 9001 Vetting Pipeline Funnel (Click Any Stage to Filter Pool)</h2>
+              <p class="text-xs text-muted mt-0.5">End-to-end due diligence tracking aligned with ISO 9001 Reg. 53Q19771 & RA 12021 Sec. 57.</p>
+            </div>
+            <button onclick="navigateTo('pool')" class="text-xs font-semibold text-crimson hover:underline">Open Full Pool →</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            ${VETTING_STAGES.map((stage, idx) => {
+              const cnt = activePool.filter(s => s.vettingStage === stage).length;
+              const isFinal = idx === 4;
+              return `
+                <button onclick="jumpToPoolStage('${stage}')" class="p-3.5 rounded-xl border text-left transition hover:border-crimson ${isFinal ? 'bg-emerald-50/50 border-emerald-200' : 'bg-canvas border-hairline'}">
+                  <div class="font-mono-data text-[10px] font-semibold ${isFinal ? 'text-emerald-800' : 'text-muted'}">STAGE 0${idx + 1}</div>
+                  <div class="font-display font-bold text-xs text-ink mt-1 truncate">${stage}</div>
+                  <div class="font-display font-extrabold text-2xl ${isFinal ? 'text-emerald-800' : 'text-ink'} mt-2">${cnt}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- WAVE BREAKDOWN + PRIORITY ACTION QUEUE -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Wave Breakdown + Recent Audit Activity -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-surface border border-hairline rounded-xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-display font-bold text-sm text-ink">Fleet Wave Distribution</h2>
+                <span class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold bg-crimsonTint text-crimson border border-crimsonBorder">100% TANKER PURGE</span>
+              </div>
+              <div class="space-y-3.5 text-xs">
+                <div>
+                  <div class="flex justify-between mb-1"><span class="font-semibold text-ink">Wave 1: Dry Cargo & Car Carriers</span><span class="font-mono-data font-bold">${w1Count} crew</span></div>
+                  <div class="w-full h-2 bg-stoneSoft rounded-full overflow-hidden"><div class="h-full bg-ink rounded-full" style="width:${Math.round((w1Count/activePool.length)*100)}%"></div></div>
+                  <div class="text-[11px] text-muted mt-0.5">Bulk, Capesize, Wood Chip, Container, Gen Cargo, Car Carrier</div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span class="font-semibold text-ink">Wave 2: Offshore Drilling / Rigs</span><span class="font-mono-data font-bold">${w2Count} crew</span></div>
+                  <div class="w-full h-2 bg-stoneSoft rounded-full overflow-hidden"><div class="h-full bg-crimson rounded-full" style="width:${Math.round((w2Count/activePool.length)*100)}%"></div></div>
+                  <div class="text-[11px] text-muted mt-0.5">OPITO / BOSIET / FOET / HUET certified</div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span class="font-semibold text-ink">Wave 3: Cruise Ships & Private Yachts</span><span class="font-mono-data font-bold">${w3Count} crew</span></div>
+                  <div class="w-full h-2 bg-stoneSoft rounded-full overflow-hidden"><div class="h-full bg-emeraldOk rounded-full" style="width:${Math.round((w3Count/activePool.length)*100)}%"></div></div>
+                  <div class="text-[11px] text-muted mt-0.5">STCW Crowd/Crisis, US C1/D & Schengen</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-hairline rounded-xl overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-hairline flex items-center justify-between">
+                <h2 class="font-display font-bold text-sm text-ink">Recent Security & Ops Activity</h2>
+                <span class="font-mono-data text-[10px] text-muted">LIVE LOG</span>
+              </div>
+              <div class="divide-y divide-hairline text-xs">
+                ${state.auditLogs.slice(0, 4).map(l => `
+                  <div class="px-5 py-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-1.5 py-0.5 rounded font-mono-data text-[10px] font-semibold bg-stoneSoft text-ink">${l.action}</span>
+                      <span class="font-mono-data text-[10px] text-muted">${l.time}</span>
+                    </div>
+                    <div class="font-semibold text-ink mt-1 truncate">${l.target}</div>
+                    <div class="text-[11px] text-muted truncate">${l.details}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Priority Action Queue (Urgent RFQs + Expiring Docs) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-surface border border-hairline rounded-xl overflow-hidden">
+              <div class="px-5 py-4 border-b border-hairline flex items-center justify-between">
+                <div>
+                  <h2 class="font-display font-bold text-sm text-ink">Priority B2B RFQs (Sub-1-Hour SLA)</h2>
+                  <p class="text-xs text-muted mt-0.5">Click Match Crew to build and dispatch a zero-PII officer shortlist.</p>
+                </div>
+                <button onclick="navigateTo('rfqs')" class="text-xs font-semibold text-crimson hover:underline">Open RFQ Desk →</button>
+              </div>
+              <div class="divide-y divide-hairline">
+                ${state.rfqs.map(rfq => {
+                  const mins = Math.floor(rfq.elapsedSeconds / 60);
+                  const slaCls = mins >= 50 ? 'bg-crimsonTint text-crimson border-crimsonBorder'
+                               : mins >= 30 ? 'bg-amber-50 text-amberWarn border-amber-200'
+                               : 'bg-emerald-50 text-emerald-800 border-emerald-200';
+                  return `
+                    <div class="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-canvas/70 transition">
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="text-sm font-semibold text-ink truncate">${rfq.company}</span>
+                          <span data-sla-rfq="${rfq.id}" class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold border ${slaCls}">SLA ${formatSlaClock(rfq.elapsedSeconds)}</span>
+                        </div>
+                        <div class="text-xs text-muted mt-0.5 truncate">${rfq.region} · ${rfq.vesselClass} · ${rfq.requestedRanks}</div>
+                      </div>
+                      <button onclick="jumpToRfqMatch('${rfq.id}')" class="shrink-0 px-3 py-1.5 text-xs font-semibold rounded-lg bg-crimson hover:bg-crimsonHover text-white transition">
+                        Match Crew
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="bg-surface border border-hairline rounded-xl overflow-hidden">
+              <div class="px-5 py-4 border-b border-hairline flex items-center justify-between">
+                <div>
+                  <h2 class="font-display font-bold text-sm text-ink">Document Expiry Action Queue (&lt; 90 Days)</h2>
+                  <p class="text-xs text-muted mt-0.5">Send 1-click WhatsApp renewal reminders or inspect dossier.</p>
+                </div>
+              </div>
+              <div class="divide-y divide-hairline">
+                ${[...redDocs, ...amberDocs].map(sf => {
+                  const w = getSeafarerWorstExpiry(sf);
+                  const badge = w.status === 'red'
+                    ? `<span class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold bg-crimsonTint text-crimson border border-crimsonBorder">RED · ${w.minDays}d</span>`
+                    : `<span class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold bg-amber-50 text-amberWarn border border-amber-200">AMBER · ${w.minDays}d</span>`;
+                  return `
+                    <div class="px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs hover:bg-canvas/70">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="font-semibold text-ink">${sf.fullName}</span>
+                          ${badge}
+                        </div>
+                        <div class="text-muted mt-0.5">${sf.rank} (${sf.vesselClass}) · <strong class="text-ink">${w.worstDocName}</strong></div>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <button onclick="openWhatsappRenewalModal('${sf.id}')" class="px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-semibold">WhatsApp</button>
+                        <button onclick="openDossier('${sf.id}')" class="px-2.5 py-1.5 rounded-lg border border-hairline bg-canvas hover:bg-stoneSoft text-ink font-semibold">Dossier</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function jumpToPoolStage(stage) {
+      state.poolFilters.stage = stage;
+      navigateTo('pool');
+    }
+
+    function jumpToRfqMatch(rfqId) {
+      state.selectedRfqId = rfqId;
+      state.selectedMatchIds = [];
+      navigateTo('rfqs');
+    }
+
+    // =========================================================================
+    // 9. MODULE 2: SEAFARER STANDBY POOL POWER TOOL (TABLE + 5-COL KANBAN)
+    // =========================================================================
+    function renderPool(container) {
+      const f = state.poolFilters;
+      const filtered = state.seafarers.filter(sf => {
+        if (sf.purged) return false;
+        if (f.vessel !== 'All' && sf.vesselClass !== f.vessel) return false;
+        if (f.department !== 'All' && sf.department !== f.department) return false;
+        if (f.stage !== 'All' && sf.vettingStage !== f.stage) return false;
+        if (f.expiry !== 'All' && getSeafarerWorstExpiry(sf).status !== f.expiry) return false;
+        if (f.search.trim()) {
+          const q = f.search.toLowerCase();
+          if (!`${sf.fullName} ${sf.refId} ${sf.anonCode || ''} ${sf.rank} ${sf.vesselClass}`.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+
+      container.innerHTML = `
+        <!-- HEADER & VIEW SWITCHER -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="inline-flex rounded-lg border border-hairline bg-surface p-1">
+            <button onclick="state.poolViewMode='table'; renderPool(document.getElementById('main-content'));" class="px-3 py-1.5 text-xs font-semibold rounded-md transition ${state.poolViewMode === 'table' ? 'bg-ink text-white' : 'text-muted hover:text-ink'}">
+              Table View
+            </button>
+            <button onclick="state.poolViewMode='kanban'; renderPool(document.getElementById('main-content'));" class="px-3 py-1.5 text-xs font-semibold rounded-md transition ${state.poolViewMode === 'kanban' ? 'bg-ink text-white' : 'text-muted hover:text-ink'}">
+              5-Stage ISO Kanban
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openPublicBridgeModal('matrix')" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-hairline bg-surface hover:bg-stoneSoft text-ink">
+              Inspect Live Matrix
+            </button>
+            <button onclick="openAddSeafarerModal()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-crimson hover:bg-crimsonHover text-white">
+              + Add Seafarer
+            </button>
+          </div>
+        </div>
+
+        <!-- FILTER BAR -->
+        <div class="bg-surface border border-hairline rounded-xl p-4 mb-5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <input type="text" value="${f.search}" oninput="updatePoolFilter('search', this.value)" placeholder="Search Name, Ref ID, Anon Code, Rank..." class="w-full px-3 py-2 text-xs rounded-lg border border-hairline bg-canvas focus:outline-none focus:border-crimson" />
+            <select onchange="updatePoolFilter('vessel', this.value)" class="w-full px-3 py-2 text-xs rounded-lg border border-hairline bg-canvas focus:outline-none focus:border-crimson">
+              <option value="All">All Vessel Classes (Zero Tankers)</option>
+              ${VESSEL_CLASSES.map(v => `<option value="${v}" ${f.vessel === v ? 'selected' : ''}>${v}</option>`).join('')}
+            </select>
+            <select onchange="updatePoolFilter('department', this.value)" class="w-full px-3 py-2 text-xs rounded-lg border border-hairline bg-canvas focus:outline-none focus:border-crimson">
+              <option value="All">All Departments</option>
+              ${['Deck Officers', 'Engine Officers', 'Ratings', 'Catering/Hotel'].map(d => `<option value="${d}" ${f.department === d ? 'selected' : ''}>${d}</option>`).join('')}
+            </select>
+            <select onchange="updatePoolFilter('stage', this.value)" class="w-full px-3 py-2 text-xs rounded-lg border border-hairline bg-canvas focus:outline-none focus:border-crimson">
+              <option value="All">All 5 ISO Vetting Stages</option>
+              ${VETTING_STAGES.map(st => `<option value="${st}" ${f.stage === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-muted mr-1">Expiry Radar:</span>
+              ${[
+                { k: 'All', l: 'All' }, { k: 'red', l: 'Red <30d' }, { k: 'amber', l: 'Amber 31–90d' }, { k: 'green', l: 'Green >90d' }
+              ].map(p => `
+                <button onclick="updatePoolFilter('expiry', '${p.k}')" class="px-3 py-1 rounded-full text-xs font-medium border transition ${f.expiry === p.k ? 'bg-ink text-white border-ink' : 'bg-canvas text-ink border-hairline hover:bg-stoneSoft'}">${p.l}</button>
+              `).join('')}
+            </div>
+            <div class="font-mono-data text-[11px] text-muted">Showing ${filtered.length} of ${state.seafarers.filter(s => !s.purged).length} seafarers</div>
+          </div>
+        </div>
+
+        ${state.poolViewMode === 'table' ? renderPoolTable(filtered) : renderPoolKanban(filtered)}
+      `;
+    }
+
+    function renderPoolTable(filtered) {
+      return `
+        <div class="bg-surface border border-hairline rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-stoneSoft/70 border-b border-hairline text-[11px] font-semibold uppercase tracking-wider text-muted">
+                  <th class="px-4 py-3">Ref ID / Anon</th>
+                  <th class="px-4 py-3">Seafarer & Rank</th>
+                  <th class="px-4 py-3">Vessel Class</th>
+                  <th class="px-4 py-3">ISO 9001 Stage</th>
+                  <th class="px-4 py-3">Expiry Radar</th>
+                  <th class="px-4 py-3">Availability</th>
+                  <th class="px-4 py-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-xs">
+                ${filtered.length === 0 ? `<tr><td colspan="7" class="px-4 py-8 text-center text-muted">No seafarers match your current filters.</td></tr>` : filtered.map(sf => {
+                  const w = getSeafarerWorstExpiry(sf);
+                  const eligible = isPublicMatrixEligible(sf);
+                  const radarPill = w.status === 'red'
+                    ? `<span class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold bg-crimsonTint text-crimson border border-crimsonBorder">RED · ${w.worstDocName} (${w.minDays}d)</span>`
+                    : w.status === 'amber'
+                    ? `<span class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold bg-amber-50 text-amberWarn border border-amber-200">AMBER · ${w.worstDocName} (${w.minDays}d)</span>`
+                    : `<span class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">GREEN · All Valid</span>`;
+                  const stagePill = sf.vettingStage === 'Pre-Vetted Standby'
+                    ? `<span class="px-2 py-0.5 rounded font-medium text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200">Pre-Vetted Standby</span>`
+                    : `<span class="px-2 py-0.5 rounded font-medium text-[11px] bg-stoneSoft text-ink border border-hairline">${sf.vettingStage}</span>`;
+                  return `
+                    <tr onclick="openDossier('${sf.id}')" class="hover:bg-canvas cursor-pointer transition">
+                      <td class="px-4 py-3 font-mono-data">
+                        <div class="font-semibold text-ink">${sf.refId}</div>
+                        <div class="text-[10px] ${eligible ? 'text-emeraldOk' : 'text-muted'}">${sf.anonCode || 'Pending Standby'}</div>
+                      </td>
+                      <td class="px-4 py-3">
+                        <div class="font-semibold text-ink">${sf.fullName}</div>
+                        <div class="text-muted">${sf.rank} · ${sf.department}</div>
+                      </td>
+                      <td class="px-4 py-3 font-medium text-ink">${sf.vesselClass}</td>
+                      <td class="px-4 py-3">${stagePill}</td>
+                      <td class="px-4 py-3">${radarPill}</td>
+                      <td class="px-4 py-3 font-mono-data text-ink">${sf.availability}</td>
+                      <td class="px-4 py-3 text-right">
+                        <button onclick="event.stopPropagation(); openDossier('${sf.id}')" class="px-3 py-1.5 rounded-lg border border-hairline bg-canvas hover:bg-stoneSoft font-semibold text-ink">Dossier</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPoolKanban(filtered) {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-4">
+          ${VETTING_STAGES.map((stage, sIdx) => {
+            const items = filtered.filter(sf => sf.vettingStage === stage);
+            return `
+              <div class="bg-stoneSoft/70 border border-hairline rounded-xl p-3 flex flex-col min-h-[420px]">
+                <div class="flex items-center justify-between mb-3 px-1">
+                  <div class="font-display font-bold text-xs text-ink truncate">${stage}</div>
+                  <span class="px-2 py-0.5 rounded-full bg-surface border border-hairline font-mono-data text-[10px] font-bold text-ink">${items.length}</span>
+                </div>
+                <div class="space-y-2.5 flex-1">
+                  ${items.map(sf => {
+                    const w = getSeafarerWorstExpiry(sf);
+                    const dot = w.status === 'red' ? 'bg-crimson' : w.status === 'amber' ? 'bg-amberWarn' : 'bg-emeraldOk';
+                    return `
+                      <div onclick="openDossier('${sf.id}')" class="bg-surface border border-hairline rounded-lg p-3 cursor-pointer hover:border-crimson transition shadow-sm">
+                        <div class="flex items-center justify-between gap-1 mb-1">
+                          <span class="font-mono-data text-[10px] font-semibold text-muted">${sf.anonCode || sf.refId}</span>
+                          <span class="w-2 h-2 rounded-full ${dot}" title="Expiry: ${w.status}"></span>
+                        </div>
+                        <div class="text-xs font-bold text-ink leading-snug">${sf.fullName}</div>
+                        <div class="text-[11px] text-muted mt-0.5">${sf.rank} · ${sf.vesselClass}</div>
+                        ${sIdx < 4 ? `
+                          <button onclick="event.stopPropagation(); advanceSeafarerStage('${sf.id}')" class="mt-2.5 w-full py-1.5 text-[10px] font-semibold rounded bg-canvas border border-hairline hover:bg-crimsonTint hover:text-crimson hover:border-crimsonBorder transition">
+                            Advance to ${VETTING_STAGES[sIdx + 1].split(' ')[0]} →
+                          </button>
+                        ` : `
+                          <div class="mt-2.5 text-[10px] font-mono-data font-semibold ${isPublicMatrixEligible(sf) ? 'text-emerald-700' : 'text-crimson'}">
+                            ${isPublicMatrixEligible(sf) ? '✓ LIVE ON MATRIX' : '⚠ HIDDEN (RED DOC)'}
+                          </div>
+                        `}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function advanceSeafarerStage(sfId) {
+      const sf = state.seafarers.find(s => s.id === sfId);
+      if (!sf) return;
+      const idx = VETTING_STAGES.indexOf(sf.vettingStage);
+      if (idx < VETTING_STAGES.length - 1) {
+        sf.vettingStage = VETTING_STAGES[idx + 1];
+        if (sf.vettingStage === 'Pre-Vetted Standby' && !sf.anonCode) {
+          sf.anonCode = generateAnonCode(sf.vesselClass, 50 + state.seafarers.indexOf(sf));
+        }
+        addAuditLog('VETTING_ADVANCE', `${sf.refId} (${sf.fullName})`, `Promoted to ${sf.vettingStage}`);
+        renderCurrentView();
+        showToast(`Promoted ${sf.fullName} to ${sf.vettingStage}.`, 'success');
+      }
+    }
+
+    function updatePoolFilter(key, value) {
+      state.poolFilters[key] = value;
+      renderPool(document.getElementById('main-content'));
+    }
+
+    // =========================================================================
+    // 10. SLIDE-OVER SEAFARER DOSSIER DRAWER & SIMULATED CV VAULT PREVIEW
+    // =========================================================================
+    function openDossier(sfId) {
+      state.selectedSeafarerId = sfId;
+      const sf = state.seafarers.find(s => s.id === sfId);
+      if (!sf) return;
+      renderDossierContent(sf);
+      document.getElementById('dossier-backdrop').classList.remove('hidden');
+      document.getElementById('dossier-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeDossier() {
+      document.getElementById('dossier-backdrop').classList.add('hidden');
+      document.getElementById('dossier-drawer').classList.add('translate-x-full');
+      state.selectedSeafarerId = null;
+    }
+
+    function setDossierStageQuick(sfId, stage) {
+      const sf = state.seafarers.find(s => s.id === sfId);
+      if (!sf) return;
+      sf.vettingStage = stage;
+      if (stage === 'Pre-Vetted Standby' && !sf.anonCode) {
+        sf.anonCode = generateAnonCode(sf.vesselClass, 50 + state.seafarers.indexOf(sf));
+      }
+      addAuditLog('VETTING_UPDATE', `${sf.refId} (${sf.fullName})`, `Stage changed to ${stage}`);
+      renderDossierContent(sf);
+      renderCurrentView();
+      showToast(`Stage updated to ${stage}. Public Matrix synced.`, 'success');
+    }
+
+    function renderDossierContent(sf) {
+      const eligible = isPublicMatrixEligible(sf);
+      const currentIdx = VETTING_STAGES.indexOf(sf.vettingStage);
+      const docLabels = [
+        { k: 'passport', l: 'Passport' },
+        { k: 'sirb', l: 'Seaman\'s Book (SIRB)' },
+        { k: 'coc', l: 'MARINA COC / COP' },
+        { k: 'usVisa', l: 'US C1/D Visa' },
+        { k: 'schengen', l: 'Schengen Visa' },
+        { k: 'medical', l: 'Medical (RA 12021 Sec. 57)' },
+        { k: 'opito', l: 'OPITO / BOSIET' }
+      ];
+
+      document.getElementById('dossier-content').innerHTML = `
+        <div class="px-6 py-4 border-b border-hairline bg-canvas flex items-start justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-mono-data text-xs font-semibold text-crimson">${sf.refId}</span>
+              <span class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold ${eligible ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-stoneSoft text-muted border border-hairline'}">
+                ${sf.anonCode ? sf.anonCode + (eligible ? ' · LIVE ON MATRIX' : ' · AUTO-HIDDEN (RED DOC)') : 'PENDING STANDBY'}
+              </span>
+            </div>
+            <h2 class="font-display font-bold text-lg text-ink mt-1">${sf.fullName}</h2>
+            <p class="text-xs text-muted">${sf.rank} · ${sf.vesselClass} · ${sf.availability}</p>
+          </div>
+          <button onclick="closeDossier()" class="p-2 rounded-lg text-muted hover:bg-stoneSoft">✕</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+          <!-- Clickable 5-Stage ISO 9001 Progress Bar -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-xs uppercase tracking-wider text-muted">ISO 9001 Vetting Stage (Click to Promote/Demote)</h3>
+              <span class="font-mono-data text-[11px] font-semibold text-ink">Stage ${currentIdx + 1} / 5</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5">
+              ${VETTING_STAGES.map((st, idx) => {
+                const active = idx <= currentIdx;
+                const isCurrent = idx === currentIdx;
+                return `
+                  <button onclick="setDossierStageQuick('${sf.id}', '${st}')" class="p-2 rounded-lg border text-center transition ${isCurrent ? 'bg-crimson text-white border-crimson' : active ? 'bg-emerald-50 text-emerald-900 border-emerald-200' : 'bg-canvas text-muted border-hairline hover:bg-stoneSoft'}">
+                    <div class="font-mono-data text-[9px] font-bold">0${idx + 1}</div>
+                    <div class="text-[10px] font-semibold leading-tight mt-0.5 truncate">${st.split(' ')[0]}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Contact & RA 10173 Consent -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-stoneSoft/60 border border-hairline text-xs">
+            <div><span class="text-muted block">WhatsApp / Mobile</span><strong class="font-mono-data text-ink">${sf.phone}</strong></div>
+            <div><span class="text-muted block">Email</span><strong class="text-ink">${sf.email}</strong></div>
+            <div class="sm:col-span-2 pt-2 border-t border-hairline flex items-center justify-between">
+              <span class="text-muted">RA 10173 DPA Consent Timestamp</span>
+              <span class="font-mono-data text-[11px] text-emerald-800 font-semibold">${sf.dpaConsent}</span>
+            </div>
+          </div>
+
+          <!-- Score & Notes -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold text-muted mb-1">Vetting Score (1.0–5.0)</label>
+              <input id="dossier-score" type="number" step="0.1" min="0" max="5" value="${sf.vettingScore}" class="w-full px-3 py-2 font-mono-data rounded-lg border border-hairline bg-canvas focus:outline-none focus:border-crimson" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-muted mb-1">Recruiter & Vetting Notes</label>
+              <textarea id="dossier-notes" rows="2" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas focus:outline-none focus:border-crimson">${sf.notes}</textarea>
+            </div>
+          </div>
+
+          <!-- Interactive Document Expiry Radar Editor -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-sm text-ink">Document Expiry Radar</h3>
+              <span class="text-[11px] text-muted">Edit dates & click Save to recalculate</span>
+            </div>
+            <div class="border border-hairline rounded-xl overflow-hidden divide-y divide-hairline">
+              ${docLabels.map(d => {
+                const val = sf.docs[d.k] || 'N/A';
+                const st = getExpiryStatus(val);
+                const days = daysUntil(val);
+                const badge = st === 'red'
+                  ? `<span class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold bg-crimsonTint text-crimson">RED (${days}d)</span>`
+                  : st === 'amber'
+                  ? `<span class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold bg-amber-50 text-amberWarn">AMBER (${days}d)</span>`
+                  : st === 'green'
+                  ? `<span class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold bg-emerald-50 text-emerald-800">GREEN (${days}d)</span>`
+                  : `<span class="px-2 py-0.5 rounded font-mono-data text-[10px] bg-stoneSoft text-muted">N/A</span>`;
+                return `
+                  <div class="px-4 py-2.5 flex items-center justify-between gap-3 bg-surface text-xs">
+                    <span class="font-medium text-ink w-44">${d.l}</span>
+                    <input type="date" data-doc-key="${d.k}" value="${val !== 'N/A' ? val : ''}" class="dossier-doc-input px-2.5 py-1 rounded border border-hairline bg-canvas font-mono-data text-[11px] text-ink" />
+                    <div class="w-28 text-right">${badge}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Audited CV & WhatsApp Actions -->
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="openSimulatedCvModal('${sf.id}')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg border border-hairline bg-canvas hover:bg-stoneSoft text-ink transition">
+              Audited Download CV (Outside Webroot)
+            </button>
+            <button onclick="openWhatsappRenewalModal('${sf.id}')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 transition">
+              1-Click WhatsApp Renewal
+            </button>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 border-t border-hairline bg-canvas flex items-center justify-between">
+          <button onclick="closeDossier()" class="px-4 py-2 text-xs font-semibold rounded-lg border border-hairline bg-surface hover:bg-stoneSoft text-ink">Close</button>
+          <button onclick="saveDossierChanges('${sf.id}')" class="px-5 py-2 text-xs font-semibold rounded-lg bg-crimson hover:bg-crimsonHover text-white">Save & Sync Dossier</button>
+        </div>
+      `;
+    }
+
+    function saveDossierChanges(sfId) {
+      const sf = state.seafarers.find(s => s.id === sfId);
+      if (!sf) return;
+      sf.vettingScore = parseFloat(document.getElementById('dossier-score').value) || 0;
+      sf.notes = document.getElementById('dossier-notes').value;
+      document.querySelectorAll('.dossier-doc-input').forEach(inp => {
+        sf.docs[inp.getAttribute('data-doc-key')] = inp.value ? inp.value : 'N/A';
+      });
+      addAuditLog('VETTING_UPDATE', `${sf.refId} (${sf.fullName})`, `Updated score (${sf.vettingScore}) & document expiry dates. Matrix eligible: ${isPublicMatrixEligible(sf)}`);
+      renderDossierContent(sf);
+      renderCurrentView();
+      showToast(`Saved ${sf.fullName}. Public Crew Matrix recalculated.`, 'success');
+    }
+
+    function openSimulatedCvModal(sfId) {
+      const sf = state.seafarers.find(s => s.id === sfId);
+      if (!sf) return;
+      addAuditLog('CV_DOWNLOAD', `${sf.refId} (${sf.cvFile})`, 'Streamed via authenticated PHP proxy from /home/sssi/sssi_uploads/');
+      openModal(`
+        <div class="px-5 py-4 border-b border-hairline bg-canvas flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-base text-ink">Audited CV Stream Preview</h3>
+            <p class="text-xs font-mono-data text-muted mt-0.5">/home/sssi/sssi_uploads/${sf.cvFile}</p>
+          </div>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg text-muted hover:bg-stoneSoft">✕</button>
+        </div>
+        <div class="p-6 bg-stoneSoft/50 space-y-4 text-xs">
+          <div class="p-5 bg-surface border border-hairline rounded-xl shadow-sm space-y-3">
+            <div class="flex items-center justify-between border-b border-hairline pb-3">
+              <div>
+                <div class="font-display font-bold text-base text-ink">${sf.fullName}</div>
+                <div class="text-muted">${sf.rank} · ${sf.vesselClass}</div>
+              </div>
+              <span class="px-2 py-1 rounded bg-emerald-50 text-emerald-800 font-mono-data text-[10px] font-semibold">AUDIT LOGGED</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 font-mono-data text-[11px]">
+              <div>REF ID: ${sf.refId}</div>
+              <div>PHONE: ${sf.phone}</div>
+              <div>PASSPORT EXP: ${sf.docs.passport}</div>
+              <div>MARINA COC EXP: ${sf.docs.coc}</div>
+            </div>
+            <div class="pt-2 border-t border-hairline text-muted leading-relaxed">${sf.notes}</div>
+          </div>
+          <div class="text-[11px] text-muted">Note: Direct URL access to <span class="font-mono-data">sssi_uploads/</span> is blocked by Apache. This access event has been written to the immutable RA 10173 Audit Vault.</div>
+        </div>
+        <div class="px-5 py-3 border-t border-hairline bg-canvas flex justify-end">
+          <button onclick="closeModal()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-crimson text-white">Close Preview</button>
+        </div>
+      `, 'max-w-xl');
+      showToast(`Audited CV access logged for ${sf.cvFile}.`, 'success');
+    }
+
+    function openWhatsappRenewalModal(sfId) {
+      const sf = state.seafarers.find(s => s.id === sfId);
+      if (!sf) return;
+      const w = getSeafarerWorstExpiry(sf);
+      const msg = `Magandang araw ${sf.fullName} (Ref: ${sf.refId}). Sea Sunshine Shipping Manila Crewing Desk here. Your ${w.worstDocName || 'STCW document'} is due for renewal (${w.minDays < 999 ? w.minDays + ' days left' : 'upcoming'}). Please send your renewed copy so we keep your Pre-Vetted Standby status active. Zero placement fee (RA 12021 Sec. 31).`;
+      openModal(`
+        <div class="px-5 py-4 border-b border-hairline bg-canvas flex items-center justify-between">
+          <h3 class="font-display font-bold text-base text-ink">1-Click WhatsApp Renewal Reminder</h3>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg text-muted hover:bg-stoneSoft">✕</button>
+        </div>
+        <div class="p-5 space-y-3 text-xs">
+          <div class="text-muted">Recipient: <strong class="font-mono-data text-ink">${sf.phone}</strong> (${sf.fullName})</div>
+          <textarea id="wa-renewal-text" rows="5" class="w-full p-3 rounded-xl border border-hairline bg-canvas text-ink leading-relaxed">${msg}</textarea>
+        </div>
+        <div class="px-5 py-3 border-t border-hairline bg-canvas flex justify-end gap-2">
+          <button onclick="closeModal()" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-hairline bg-surface text-ink">Close</button>
+          <button onclick="copyTextToClipboard(document.getElementById('wa-renewal-text').value, 'WhatsApp renewal message copied.'); closeModal();" class="px-4 py-2 text-xs font-semibold rounded-lg bg-emeraldOk hover:bg-emerald-600 text-white">Copy for WhatsApp</button>
+        </div>
+      `, 'max-w-lg');
+    }
+
+    // =========================================================================
+    // 11. ADD SEAFARER MODAL (LIVE 100% TANKER PURGE FIREWALL)
+    // =========================================================================
+    function openAddSeafarerModal() {
+      openModal(`
+        <div class="px-5 py-4 border-b border-hairline bg-canvas flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-base text-ink">Add Walk-In / WhatsApp Seafarer</h3>
+            <p class="text-xs text-muted mt-0.5">Live 100% Tanker Purge Firewall active — typing tanker/pumpman/vlcc/oil-chem blocks submission.</p>
+          </div>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg text-muted hover:bg-stoneSoft">✕</button>
+        </div>
+        <div class="p-5 space-y-3 text-xs">
+          <div id="add-sf-error" class="hidden p-3 rounded-lg bg-crimsonTint border border-crimsonBorder text-crimson font-semibold"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-muted mb-1">Full Name *</label>
+              <input id="new-sf-name" oninput="checkTankerFirewall()" type="text" placeholder="e.g., C/O Antonio Reyes" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas" />
+            </div>
+            <div>
+              <label class="block font-semibold text-muted mb-1">Rank * (Try typing 'Pumpman')</label>
+              <input id="new-sf-rank" oninput="checkTankerFirewall()" type="text" placeholder="e.g., Chief Officer" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas" />
+            </div>
+            <div>
+              <label class="block font-semibold text-muted mb-1">Vessel Class *</label>
+              <select id="new-sf-vessel" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas">
+                ${VESSEL_CLASSES.map(v => `<option value="${v}">${v}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-muted mb-1">Availability</label>
+              <select id="new-sf-avail" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas">
+                <option value="Immediate">Immediate</option>
+                <option value="< 14 Days">&lt; 14 Days</option>
+                <option value="30 Days">30 Days</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-muted mb-1">Screening Notes</label>
+            <textarea id="new-sf-notes" oninput="checkTankerFirewall()" rows="2" placeholder="Sea service summary..." class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas"></textarea>
+          </div>
+        </div>
+        <div class="px-5 py-3 border-t border-hairline bg-canvas flex justify-end gap-2">
+          <button onclick="closeModal()" class="px-4 py-2 text-xs font-semibold rounded-lg border border-hairline bg-surface text-ink">Cancel</button>
+          <button id="add-sf-submit" onclick="submitNewSeafarer()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-crimson hover:bg-crimsonHover text-white">Create Seafarer Record</button>
+        </div>
+      `, 'max-w-xl');
+    }
+
+    function checkTankerFirewall() {
+      const combined = `${document.getElementById('new-sf-name')?.value || ''} ${document.getElementById('new-sf-rank')?.value || ''} ${document.getElementById('new-sf-notes')?.value || ''}`.toLowerCase();
+      const hit = FORBIDDEN_TERMS.find(t => combined.includes(t));
+      const err = document.getElementById('add-sf-error');
+      const btn = document.getElementById('add-sf-submit');
+      if (hit) {
+        err.textContent = `100% Tanker Purge Firewall Blocked: Forbidden term "${hit}" detected. SSSI strictly pools Dry Cargo, Offshore Rigs, and Cruise/Yachts.`;
+        err.classList.remove('hidden');
+        btn.disabled = true;
+        btn.classList.add('opacity-40', 'cursor-not-allowed');
+        return false;
+      } else {
+        err.classList.add('hidden');
+        btn.disabled = false;
+        btn.classList.remove('opacity-40', 'cursor-not-allowed');
+        return true;
+      }
+    }
+
+    function submitNewSeafarer() {
+      if (!checkTankerFirewall()) return;
+      const name = document.getElementById('new-sf-name').value.trim();
+      const rank = document.getElementById('new-sf-rank').value.trim();
+      const vessel = document.getElementById('new-sf-vessel').value;
+      const avail = document.getElementById('new-sf-avail').value;
+      const notes = document.getElementById('new-sf-notes').value.trim();
+      if (!name || !rank) {
+        const err = document.getElementById('add-sf-error');
+        err.textContent = 'Full Name and Rank are required.';
+        err.classList.remove('hidden');
+        return;
+      }
+      const refId = `SSSI-2026-0${461 + state.seafarers.length}`;
+      state.seafarers.unshift({
+        id: 'sf-' + Date.now(), refId, anonCode: null, fullName: name, rank,
+        department: rank.toLowerCase().includes('eng') ? 'Engine Officers' : 'Deck Officers',
+        vesselClass: vessel, availability: avail, vettingStage: 'New Intake', vettingScore: 0,
+        phone: '+63 917 555 0199', email: 'candidate@maritime-ph.com',
+        dpaConsent: '2026-12-05 15:22 PHT', cvFile: `${refId}_WalkIn_CV.pdf`,
+        notes: notes || 'Added manually by Manila Crewing Desk.',
+        docs: { passport: '2029-06-01', sirb: '2028-09-01', coc: '2028-04-01', usVisa: 'N/A', schengen: 'N/A', medical: '2027-10-01', opito: 'N/A' }
+      });
+      addAuditLog('SEAFARER_CREATE', `${refId} (${name})`, `Added to New Intake for ${vessel}`);
+      closeModal();
+      renderCurrentView();
+      showToast(`Added ${name} (${refId}) to Standby Pool.`, 'success');
+    }
+
+    // =========================================================================
+    // 12. MODULE 3: B2B PRINCIPAL RFQS & ZERO-PII CREW MATCHER
+    // =========================================================================
+    function renderRfqs(container) {
+      const activeRfq = state.rfqs.find(r => r.id === state.selectedRfqId) || state.rfqs[0];
+      const matches = state.seafarers
+        .filter(sf => isPublicMatrixEligible(sf) && activeRfq.matchClasses.includes(sf.vesselClass))
+        .sort((a, b) => b.vettingScore - a.vettingScore);
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Incoming RFQs -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-sm text-ink">Incoming Principal RFQs (${state.rfqs.length})</h2>
+              <span class="font-mono-data text-[11px] text-crimson font-semibold">LIVE SLA TICKER</span>
+            </div>
+            ${state.rfqs.map(rfq => {
+              const isSel = rfq.id === activeRfq.id;
+              const mins = Math.floor(rfq.elapsedSeconds / 60);
+              const slaCls = mins >= 50 ? 'bg-crimsonTint text-crimson border-crimsonBorder'
+                           : mins >= 30 ? 'bg-amber-50 text-amberWarn border-amber-200'
+                           : 'bg-emerald-50 text-emerald-800 border-emerald-200';
+              return `
+                <div onclick="selectRfq('${rfq.id}')" class="p-4 rounded-xl border cursor-pointer transition ${isSel ? 'bg-surface border-crimson ring-1 ring-crimson/20 shadow-sm' : 'bg-surface border-hairline hover:bg-canvas'}">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="font-mono-data text-[11px] font-semibold text-muted">${rfq.code}</span>
+                    <div class="flex items-center gap-1.5">
+                      <span data-sla-rfq="${rfq.id}" class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold border ${slaCls}">SLA ${formatSlaClock(rfq.elapsedSeconds)}</span>
+                      <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-stoneSoft text-ink">${rfq.status}</span>
+                    </div>
+                  </div>
+                  <div class="font-display font-bold text-sm text-ink">${rfq.company}</div>
+                  <div class="text-xs text-muted mt-0.5">${rfq.principalName} · ${rfq.region} · ${rfq.fleetSize}</div>
+                  <div class="mt-2 pt-2 border-t border-hairline text-xs text-ink font-medium">${rfq.requestedRanks}</div>
+                  <div class="mt-2 flex items-center justify-between text-[11px] text-muted">
+                    <span>Channel: <strong class="text-ink">${rfq.channel}</strong></span>
+                    <span class="font-semibold text-crimson">Match Crew →</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Right: Smart Crew Matcher -->
+          <div class="lg:col-span-7 bg-surface border border-hairline rounded-xl flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-hairline bg-canvas">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono-data text-[11px] text-crimson font-semibold">${activeRfq.code} · ${activeRfq.vesselClass.toUpperCase()}</span>
+                  <h2 class="font-display font-bold text-base text-ink">${activeRfq.company}</h2>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-stoneSoft border border-hairline text-xs font-medium text-ink">
+                  Eligible Matches: <strong class="font-mono-data">${matches.length}</strong>
+                </span>
+              </div>
+              <p class="text-xs text-muted mt-1.5">${activeRfq.notes}</p>
+            </div>
+
+            <div class="p-5 flex-1 space-y-3">
+              <div class="text-xs font-semibold text-ink">Auto-Scored Pre-Vetted Standby Officers (Valid Docs &gt; 30d):</div>
+              ${matches.length === 0 ? `
+                <div class="p-6 rounded-xl border border-dashed border-hairline text-center text-xs text-muted">No Pre-Vetted Standby officers currently match ${activeRfq.vesselClass}.</div>
+              ` : matches.map(sf => {
+                const checked = state.selectedMatchIds.includes(sf.id);
+                const matchPct = sf.vesselClass === activeRfq.vesselClass ? '98%' : '91%';
+                return `
+                  <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${checked ? 'bg-crimsonTint/40 border-crimsonBorder' : 'bg-canvas border-hairline hover:bg-stoneSoft/50'}">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMatchCandidate('${sf.id}')" class="mt-1 accent-crimson rounded" />
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                          <span class="font-mono-data text-xs font-bold text-ink">${sf.anonCode}</span>
+                          <span class="px-1.5 py-0.5 rounded bg-stoneSoft font-mono-data text-[10px] font-semibold text-ink">${matchPct} FIT</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-mono-data text-[10px] font-semibold">Vetting ${sf.vettingScore}/5.0 · ${sf.availability}</span>
+                      </div>
+                      <div class="text-xs font-semibold text-ink mt-1">${sf.rank} · ${sf.vesselClass}</div>
+                      <div class="text-[11px] text-muted mt-0.5">Internal Ref: ${sf.fullName} (Stripped on export)</div>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="px-5 py-4 border-t border-hairline bg-canvas flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs text-muted">Shortlisted: <strong class="font-mono-data text-ink">${state.selectedMatchIds.length}</strong></div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="openPrintableDossierModal('${activeRfq.id}')" class="px-3 py-2 text-xs font-semibold rounded-lg border border-hairline bg-surface hover:bg-stoneSoft text-ink">
+                  Printable Zero-PII Dossier
+                </button>
+                <button onclick="exportShortlistCsv('${activeRfq.id}')" class="px-3 py-2 text-xs font-semibold rounded-lg border border-hairline bg-surface hover:bg-stoneSoft text-ink">
+                  Export CSV
+                </button>
+                <button onclick="openGeoHandoffModal('${activeRfq.id}')" class="px-4 py-2 text-xs font-semibold rounded-lg bg-crimson hover:bg-crimsonHover text-white">
+                  ${activeRfq.channel} Handoff
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectRfq(rfqId) { state.selectedRfqId = rfqId; state.selectedMatchIds = []; renderRfqs(document.getElementById('main-content')); }
+    function toggleMatchCandidate(sfId) {
+      state.selectedMatchIds = state.selectedMatchIds.includes(sfId) ? state.selectedMatchIds.filter(i => i !== sfId) : [...state.selectedMatchIds, sfId];
+      renderRfqs(document.getElementById('main-content'));
+    }
+
+    function openPrintableDossierModal(rfqId) {
+      const rfq = state.rfqs.find(r => r.id === rfqId);
+      const selected = state.seafarers.filter(s => state.selectedMatchIds.includes(s.id));
+      if (selected.length === 0) { showToast('Select at least one officer to preview dossier.', 'amber'); return; }
+      openModal(`
+        <div class="px-5 py-3.5 border-b border-hairline bg-canvas flex items-center justify-between">
+          <h3 class="font-display font-bold text-sm text-ink">Executive Zero-PII Principal Shortlist</h3>
+          <div class="flex items-center gap-2">
+            <button onclick="window.print()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-crimson text-white">Print / Save PDF</button>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg text-muted hover:bg-stoneSoft">✕</button>
+          </div>
+        </div>
+        <div id="printable-dossier-area" class="p-6 overflow-y-auto bg-surface space-y-5">
+          <div class="flex items-center justify-between border-b-2 border-crimson pb-4">
+            <div class="flex items-center gap-3">
+              <svg width="44" height="38" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="14" r="10.5" fill="#A80000" />
+                <path d="M12 31V21H18V25H22V31" stroke="#0F1C26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="25" y="25" width="6.5" height="6" rx="0.5" stroke="#0F1C26" stroke-width="2.2"/>
+                <rect x="33.5" y="25" width="6.5" height="6" rx="0.5" stroke="#0F1C26" stroke-width="2.2"/>
+                <rect x="42" y="25" width="6.5" height="6" rx="0.5" stroke="#0F1C26" stroke-width="2.2"/>
+                <rect x="29" y="19" width="6.5" height="6" rx="0.5" stroke="#0F1C26" stroke-width="2.2"/>
+                <path d="M7 31H56.5L51.5 41.5H12.5L7 31Z" stroke="#0F1C26" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M5 47H59" stroke="#0F1C26" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <div class="font-display font-extrabold text-base text-ink">SEA SUNSHINE SHIPPING, INC.</div>
+                <div class="font-mono-data text-[10px] text-muted">ISO 9001: 53Q19771 | UKAS 5965 | POEA-043-SB-060221-R-MLC</div>
+              </div>
+            </div>
+            <div class="text-right font-mono-data text-[11px]">
+              <div class="font-bold text-crimson">${rfq.code}</div>
+              <div class="text-muted">Prepared: ${TODAY_STR}</div>
+            </div>
+          </div>
+          <div class="text-xs">
+            <div><span class="text-muted">Prepared For:</span> <strong class="text-ink">${rfq.company}</strong> (${rfq.principalName} · ${rfq.region})</div>
+            <div class="mt-0.5"><span class="text-muted">Privacy Notice:</span> Anonymized RA 10173 / GDPR compliant shortlist. Full CVs released upon principal confirmation.</div>
+          </div>
+          <table class="w-full text-left border-collapse border border-hairline text-xs">
+            <thead>
+              <tr class="bg-stoneSoft text-[10px] uppercase tracking-wider text-muted">
+                <th class="p-2.5 border border-hairline">Anon Code</th>
+                <th class="p-2.5 border border-hairline">Rank</th>
+                <th class="p-2.5 border border-hairline">Vessel Class</th>
+                <th class="p-2.5 border border-hairline">ISO Vetting</th>
+                <th class="p-2.5 border border-hairline">Availability</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${selected.map(s => `
+                <tr>
+                  <td class="p-2.5 border border-hairline font-mono-data font-bold text-crimson">${s.anonCode}</td>
+                  <td class="p-2.5 border border-hairline font-semibold text-ink">${s.rank}</td>
+                  <td class="p-2.5 border border-hairline text-ink">${s.vesselClass}</td>
+                  <td class="p-2.5 border border-hairline font-mono-data">${s.vettingScore}/5.0</td>
+                  <td class="p-2.5 border border-hairline font-mono-data">${s.availability}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `, 'max-w-3xl');
+    }
+
+    function exportShortlistCsv(rfqId) {
+      const rfq = state.rfqs.find(r => r.id === rfqId);
+      const selected = state.seafarers.filter(s => state.selectedMatchIds.includes(s.id));
+      if (selected.length === 0) { showToast('Select at least one standby officer to export.', 'amber'); return; }
+      const rows = [['Anon_Code', 'Rank', 'Department', 'Vessel_Class', 'Vetting_Score', 'Availability'].join(','),
+        ...selected.map(s => [s.anonCode, s.rank, s.department, s.vesselClass, s.vettingScore, s.availability].join(','))
+      ];
+      downloadCsvFile(`${rfq.code}_Anonymized_Shortlist.csv`, rows.join('\n'));
+      rfq.status = 'Shortlisted';
+      addAuditLog('RFQ_SHORTLIST_CSV', `${rfq.code} (${rfq.company})`, `Exported ${selected.length} anonymized officers (Zero PII)`);
+      renderRfqs(document.getElementById('main-content'));
+      showToast(`Exported ${rfq.code}_Anonymized_Shortlist.csv (Zero PII).`, 'success');
+    }
+
+    function openGeoHandoffModal(rfqId) {
+      const rfq = state.rfqs.find(r => r.id === rfqId);
+      const selected = state.seafarers.filter(s => state.selectedMatchIds.includes(s.id));
+      if (selected.length === 0) { showToast('Select at least one standby officer for handoff.', 'amber'); return; }
+      const lines = selected.map(s => `- ${s.anonCode} | ${s.rank} (${s.vesselClass}) | Vetting: ${s.vettingScore}/5.0 | Ready: ${s.availability}`).join('\n');
+      const msg = `Dear ${rfq.principalName} (${rfq.company}),\n\nFollowing ${rfq.code}, Sea Sunshine Shipping Manila Operations has matched ${selected.length} ISO 9001 pre-vetted officers:\n\n${lines}\n\nAll STCW, MARINA COC/COP & medical credentials are verified >90 days. Reply to request full CVs.\n— SSSI Manila Crewing Desk (ISO 9001: 53Q19771)`;
+
+      const isWeChat = rfq.channel === 'WeChat';
+      openModal(`
+        <div class="px-5 py-4 border-b border-hairline bg-canvas flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-base text-ink">${rfq.channel} Geo-Smart Handoff</h3>
+            <p class="text-xs text-muted mt-0.5">Formatted for ${rfq.region}. Zero seafarer PII included.</p>
+          </div>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg text-muted hover:bg-stoneSoft">✕</button>
+        </div>
+        <div class="p-5 space-y-4">
+          ${isWeChat ? `
+            <div class="p-4 rounded-xl bg-stoneSoft/70 border border-hairline flex flex-wrap items-center gap-4">
+              <!-- Stylized Inline SVG WeChat QR -->
+              <svg width="76" height="76" viewBox="0 0 80 80" class="bg-white p-1.5 rounded-lg border border-hairline shrink-0">
+                <rect x="6" y="6" width="20" height="20" fill="none" stroke="#0F1C26" stroke-width="4"/><rect x="12" y="12" width="8" height="8" fill="#0F1C26"/>
+                <rect x="54" y="6" width="20" height="20" fill="none" stroke="#0F1C26" stroke-width="4"/><rect x="60" y="12" width="8" height="8" fill="#0F1C26"/>
+                <rect x="6" y="54" width="20" height="20" fill="none" stroke="#0F1C26" stroke-width="4"/><rect x="12" y="60" width="8" height="8" fill="#0F1C26"/>
+                <rect x="34" y="10" width="6" height="6" fill="#0F1C26"/><rect x="34" y="24" width="12" height="6" fill="#0F1C26"/>
+                <rect x="32" y="36" width="16" height="16" fill="#A80000" rx="2"/><rect x="54" y="38" width="8" height="8" fill="#0F1C26"/>
+                <rect x="54" y="54" width="18" height="6" fill="#0F1C26"/><rect x="36" y="62" width="10" height="10" fill="#0F1C26"/>
+              </svg>
+              <div class="text-xs">
+                <div class="font-bold text-ink">China / Singapore WeChat Ops Desk</div>
+                <div class="font-mono-data text-crimson font-semibold mt-1">WeChat ID: ${state.siteControls.wechatB2B}</div>
+                <button onclick="copyTextToClipboard('${state.siteControls.wechatB2B}', 'WeChat ID copied.')" class="mt-2 px-2.5 py-1 rounded border border-hairline bg-surface hover:bg-canvas font-semibold text-[11px]">Copy WeChat ID</button>
+              </div>
+            </div>
+          ` : ''}
+          <textarea id="rfq-handoff-text" rows="8" class="w-full p-3.5 rounded-xl border border-hairline bg-canvas font-mono-data text-xs text-ink leading-relaxed">${msg}</textarea>
+        </div>
+        <div class="px-5 py-3 border-t border-hairline bg-canvas flex justify-end gap-2">
+          <button onclick="closeModal()" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-hairline bg-surface text-ink">Close</button>
+          <button onclick="copyRfqHandoff('${rfq.id}')" class="px-4 py-2 text-xs font-semibold rounded-lg bg-crimson hover:bg-crimsonHover text-white">Copy & Mark Contacted</button>
+        </div>
+      `, 'max-w-xl');
+    }
+
+    function copyRfqHandoff(rfqId) {
+      const rfq = state.rfqs.find(r => r.id === rfqId);
+      copyTextToClipboard(document.getElementById('rfq-handoff-text').value, `Copied ${rfq.channel} handoff.`);
+      rfq.status = 'Contacted';
+      addAuditLog('RFQ_HANDOFF', `${rfq.code} (${rfq.company})`, `Prepared ${rfq.channel} anonymized shortlist`);
+      closeModal();
+      renderRfqs(document.getElementById('main-content'));
+    }
+
+    // =========================================================================
+    // 13. MODULE 4: LIGHT CMS & BASIC 7-BUTTON WYSIWYG EDITOR
+    // =========================================================================
+    function renderCms(container) {
+      const activePost = state.cmsPosts.find(p => p.id === state.cmsState.selectedPostId) || state.cmsPosts[0];
+      const isPreview = state.cmsState.previewMode;
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-sm text-ink">MARINA & DMW Briefs (${state.cmsPosts.length})</h2>
+              <button onclick="createNewCmsPost()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-crimson hover:bg-crimsonHover text-white">+ New Brief</button>
+            </div>
+            <div class="space-y-2.5">
+              ${state.cmsPosts.map(p => {
+                const isSel = p.id === activePost.id;
+                return `
+                  <div onclick="selectCmsPost('${p.id}')" class="p-3.5 rounded-xl border cursor-pointer transition ${isSel ? 'bg-surface border-crimson ring-1 ring-crimson/20' : 'bg-surface border-hairline hover:bg-canvas'}">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="font-mono-data text-[10px] font-semibold text-muted">${p.circularCode}</span>
+                      <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${p.status === 'Published' ? 'bg-emerald-50 text-emerald-800' : 'bg-stoneSoft text-muted'}">${p.status}</span>
+                    </div>
+                    <div class="text-xs font-bold text-ink leading-snug">${p.title}</div>
+                    <div class="flex items-center justify-between mt-2 text-[10px] text-muted">
+                      <span class="px-1.5 py-0.5 rounded bg-canvas border border-hairline text-ink">${p.audience}</span>
+                      <span class="font-mono-data">${p.updatedAt}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 bg-surface border border-hairline rounded-xl overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 border-b border-hairline bg-canvas flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-sm text-ink">Edit Brief</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${activePost.status === 'Published' ? 'bg-emerald-50 text-emerald-800' : 'bg-stoneSoft text-muted'}">${activePost.status}</span>
+              </div>
+              <button onclick="toggleCmsPreview()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-hairline bg-surface hover:bg-stoneSoft text-ink">
+                ${isPreview ? 'Back to Editor' : 'Live Preview'}
+              </button>
+            </div>
+
+            ${isPreview ? `
+              <div class="p-6 space-y-4">
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 rounded bg-crimsonTint text-crimson font-semibold">${activePost.audience}</span>
+                  <span class="font-mono-data text-muted">${activePost.circularCode}</span>
+                </div>
+                <h2 class="font-display font-extrabold text-2xl text-ink">${activePost.title}</h2>
+                <p class="text-sm text-muted border-l-2 border-crimson pl-3">${activePost.summary}</p>
+                <div class="text-sm text-ink space-y-2 pt-2 border-t border-hairline">${activePost.bodyHtml}</div>
+              </div>
+            ` : `
+              <div class="p-5 space-y-4 text-xs">
+                <div>
+                  <label class="block font-semibold text-muted mb-1">Headline</label>
+                  <input id="cms-title" type="text" value="${activePost.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas text-sm font-semibold text-ink focus:outline-none focus:border-crimson" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block font-semibold text-muted mb-1">Target Audience</label>
+                    <select id="cms-audience" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas">
+                      <option value="For Principals" ${activePost.audience === 'For Principals' ? 'selected' : ''}>For Principals</option>
+                      <option value="For Seafarers" ${activePost.audience === 'For Seafarers' ? 'selected' : ''}>For Seafarers</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-muted mb-1">MARINA / DMW Circular Code</label>
+                    <input id="cms-code" type="text" value="${activePost.circularCode}" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas font-mono-data" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-semibold text-muted mb-1">Short Summary</label>
+                  <input id="cms-summary" type="text" value="${activePost.summary.replace(/"/g, '&quot;')}" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-muted mb-1">Official SSSI Video URL (2026 DMW In-House Media Rule)</label>
+                  <input id="cms-video" type="text" oninput="validateCmsVideoUrl(this.value)" value="${activePost.videoUrl}" placeholder="https://www.youtube.com/@seasunshineshipping/..." class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas font-mono-data" />
+                  <div id="cms-video-warn" class="hidden mt-1.5 text-[11px] text-crimson font-semibold">
+                    2026 DMW Compliance Block: Only official SSSI channels (youtube.com/@seasunshineshipping or tiktok.com/@seasunshineshipping) are permitted. Third-party vlogger embeds are prohibited.
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-semibold text-muted mb-1.5">Article Body (Basic 7-Tool WYSIWYG · Auto Paste-Sanitized)</label>
+                  <div class="border border-hairline rounded-xl overflow-hidden">
+                    <div class="px-2.5 py-2 bg-stoneSoft/80 border-b border-hairline flex flex-wrap items-center gap-1">
+                      <button type="button" onclick="execCmsCmd('bold')" class="px-2.5 py-1 rounded bg-surface border border-hairline hover:bg-canvas font-bold text-xs">B</button>
+                      <button type="button" onclick="execCmsCmd('italic')" class="px-2.5 py-1 rounded bg-surface border border-hairline hover:bg-canvas italic text-xs">I</button>
+                      <button type="button" onclick="execCmsCmd('formatBlock', 'H2')" class="px-2.5 py-1 rounded bg-surface border border-hairline hover:bg-canvas font-semibold text-xs">H2</button>
+                      <button type="button" onclick="execCmsCmd('formatBlock', 'H3')" class="px-2.5 py-1 rounded bg-surface border border-hairline hover:bg-canvas font-semibold text-xs">H3</button>
+                      <button type="button" onclick="execCmsCmd('insertUnorderedList')" class="px-2.5 py-1 rounded bg-surface border border-hairline hover:bg-canvas text-xs">• List</button>
+                      <button type="button" onclick="execCmsCmd('insertOrderedList')" class="px-2.5 py-1 rounded bg-surface border border-hairline hover:bg-canvas text-xs">1. List</button>
+                      <button type="button" onclick="toggleInlineLinkBar()" class="px-2.5 py-1 rounded bg-surface border border-hairline hover:bg-canvas text-xs">Link</button>
+                      <button type="button" onclick="execCmsCmd('removeFormat')" class="px-2.5 py-1 rounded bg-surface border border-hairline hover:bg-canvas text-xs text-muted">Clear</button>
+                    </div>
+                    <div id="cms-link-bar" class="hidden px-3 py-2 bg-canvas border-b border-hairline flex items-center gap-2">
+                      <input id="cms-link-input" type="url" placeholder="https://seasunshineshipping.com.ph/..." class="flex-1 px-2.5 py-1 rounded border border-hairline bg-surface text-xs font-mono-data" />
+                      <button type="button" onclick="applyCmsLink()" class="px-2.5 py-1 rounded bg-ink text-white text-xs font-semibold">Apply</button>
+                    </div>
+                    <div id="cms-editor" contenteditable="true" onpaste="handleSanitizedPaste(event)" class="min-h-[200px] p-4 bg-surface text-sm text-ink focus:outline-none">${activePost.bodyHtml}</div>
+                  </div>
+                </div>
+              </div>
+            `}
+
+            <div class="px-5 py-3.5 border-t border-hairline bg-canvas flex justify-end gap-2">
+              <button onclick="saveCmsPost('Draft')" class="px-4 py-2 text-xs font-semibold rounded-lg border border-hairline bg-surface hover:bg-stoneSoft text-ink">Save Draft</button>
+              <button onclick="saveCmsPost('Published')" class="px-5 py-2 text-xs font-semibold rounded-lg bg-crimson hover:bg-crimsonHover text-white">Publish Live</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSanitizedPaste(e) {
+      e.preventDefault();
+      const plain = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, plain);
+    }
+
+    function selectCmsPost(id) { state.cmsState.selectedPostId = id; state.cmsState.previewMode = false; renderCms(document.getElementById('main-content')); }
+    function createNewCmsPost() {
+      const id = 'cms-' + Date.now();
+      state.cmsPosts.unshift({ id, title: 'Untitled MARINA / DMW Brief', audience: 'For Seafarers', circularCode: 'MC-2026-NEW', status: 'Draft', updatedAt: TODAY_STR, summary: 'Brief summary of regulatory update.', videoUrl: '', bodyHtml: '<p>Write your operational brief here...</p>' });
+      state.cmsState.selectedPostId = id; state.cmsState.previewMode = false;
+      renderCms(document.getElementById('main-content'));
+    }
+    function toggleCmsPreview() { if (!state.cmsState.previewMode) syncCmsInputsToState(); state.cmsState.previewMode = !state.cmsState.previewMode; renderCms(document.getElementById('main-content')); }
+    function execCmsCmd(cmd, val = null) { document.getElementById('cms-editor').focus(); document.execCommand(cmd, false, val); }
+    function toggleInlineLinkBar() { const b = document.getElementById('cms-link-bar'); b.classList.toggle('hidden'); if (!b.classList.contains('hidden')) document.getElementById('cms-link-input').focus(); }
+    function applyCmsLink() { const u = document.getElementById('cms-link-input').value.trim(); if (u) { execCmsCmd('createLink', u); document.getElementById('cms-link-input').value = ''; document.getElementById('cms-link-bar').classList.add('hidden'); } }
+
+    function isValidOfficialVideoUrl(url) {
+      if (!url.trim()) return true;
+      const lower = url.toLowerCase();
+      return lower.includes('youtube.com/@seasunshineshipping') || lower.includes('tiktok.com/@seasunshineshipping');
+    }
+    function validateCmsVideoUrl(val) {
+      document.getElementById('cms-video-warn').classList.toggle('hidden', isValidOfficialVideoUrl(val));
+    }
+    function syncCmsInputsToState() {
+      const post = state.cmsPosts.find(p => p.id === state.cmsState.selectedPostId);
+      if (!post || !document.getElementById('cms-title')) return post;
+      post.title = document.getElementById('cms-title').value.trim() || 'Untitled Brief';
+      post.audience = document.getElementById('cms-audience').value;
+      post.circularCode = document.getElementById('cms-code').value.trim();
+      post.summary = document.getElementById('cms-summary').value.trim();
+      post.videoUrl = document.getElementById('cms-video').value.trim();
+      post.bodyHtml = document.getElementById('cms-editor').innerHTML;
+      post.updatedAt = TODAY_STR;
+      return post;
+    }
+    function saveCmsPost(targetStatus) {
+      const post = syncCmsInputsToState();
+      if (!post) return;
+      if (!isValidOfficialVideoUrl(post.videoUrl)) {
+        showToast('Blocked: Use official @seasunshineshipping YouTube/TikTok URLs only.', 'error');
+        return;
+      }
+      post.status = targetStatus;
+      addAuditLog(targetStatus === 'Published' ? 'CMS_PUBLISH' : 'CMS_DRAFT', `${post.circularCode} (${post.title})`, `Set to ${targetStatus} for ${post.audience}`);
+      renderCms(document.getElementById('main-content'));
+      showToast(targetStatus === 'Published' ? 'Published live to /insights/.' : 'Saved as draft.', 'success');
+    }
+
+    // =========================================================================
+    // 14. MODULE 5: SITE CONTROLS
+    // =========================================================================
+    function renderSiteControls(container) {
+      const sc = state.siteControls;
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-sm text-ink">Manila Crewing Desk Status</h2>
+              <p class="text-xs text-muted mt-0.5">Live toggle for the public floating Crewing Desk concierge.</p>
+              <div class="mt-4 flex items-center justify-between p-4 rounded-xl bg-canvas border border-hairline">
+                <div>
+                  <div class="text-xs font-bold text-ink">${sc.deskOnline ? 'Online (Avg. Reply < 45 mins)' : 'After-Hours (Next-Morning Queue)'}</div>
+                  <div class="text-[11px] text-muted mt-0.5">Updates Public Website Bridge immediately</div>
+                </div>
+                <button onclick="state.siteControls.deskOnline=!state.siteControls.deskOnline; renderSiteControls(document.getElementById('main-content'));" class="w-12 h-6 rounded-full transition relative ${sc.deskOnline ? 'bg-emeraldOk' : 'bg-muted/40'}">
+                  <span class="block w-5 h-5 rounded-full bg-white shadow transform transition ${sc.deskOnline ? 'translate-x-6' : 'translate-x-0.5'}"></span>
+                </button>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-hairline">
+              <div class="text-[10px] font-mono-data uppercase tracking-wider text-muted mb-2">Live Floating Widget Preview</div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface border border-hairline shadow-sm text-xs font-semibold text-ink">
+                <span class="w-2.5 h-2.5 rounded-full ${sc.deskOnline ? 'bg-emeraldOk animate-live-pulse' : 'bg-amberWarn'}"></span>
+                <span>Manila Crewing Desk: ${sc.deskOnline ? 'Online (< 45m)' : 'After-Hours'}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-hairline rounded-xl p-5 space-y-4">
+            <div>
+              <h2 class="font-display font-bold text-sm text-ink">Active Growth Wave & Urgent Ranks</h2>
+              <p class="text-xs text-muted mt-0.5">Controls homepage spotlight & active hiring strip on /seafarers/.</p>
+            </div>
+            <select id="sc-wave" class="w-full px-3 py-2 text-xs rounded-lg border border-hairline bg-canvas">
+              ${['Wave 1: Dry Cargo & Car Carriers', 'Wave 2: Offshore Rigs', 'Wave 3: Cruise & Yachts'].map(w => `<option value="${w}" ${sc.activeWave === w ? 'selected' : ''}>${w}</option>`).join('')}
+            </select>
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-2.5">
+                ${sc.urgentRanks.map((r, i) => `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-stoneSoft border border-hairline text-xs font-medium text-ink">
+                    ${r} <button onclick="state.siteControls.urgentRanks.splice(${i},1); renderSiteControls(document.getElementById('main-content'));" class="text-muted hover:text-crimson font-bold">×</button>
+                  </span>
+                `).join('')}
+              </div>
+              <div class="flex gap-2">
+                <input id="sc-new-rank" type="text" placeholder="Add urgent rank (zero tankers)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-hairline bg-canvas" />
+                <button onclick="addUrgentRank()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-hairline bg-surface hover:bg-stoneSoft text-ink">Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-hairline rounded-xl p-5 space-y-3 text-xs">
+            <h2 class="font-display font-bold text-sm text-ink">Dark Social & YouTube Routing</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block font-semibold text-muted mb-1">EU/UK/GR WhatsApp</label><input id="sc-wa-b2b" type="text" value="${sc.whatsappB2B}" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas font-mono-data" /></div>
+              <div><label class="block font-semibold text-muted mb-1">China/SG WeChat ID</label><input id="sc-wechat" type="text" value="${sc.wechatB2B}" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas font-mono-data" /></div>
+              <div><label class="block font-semibold text-muted mb-1">Seafarer WhatsApp</label><input id="sc-wa-b2c" type="text" value="${sc.whatsappSeafarer}" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas font-mono-data" /></div>
+              <div><label class="block font-semibold text-muted mb-1">YouTube Vetting Video ID</label><input id="sc-yt-id" type="text" value="${sc.youtubeVettingId}" class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas font-mono-data" /></div>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-sm text-ink">B2B Principal Capability Deck (PDF)</h2>
+              <div class="mt-3 p-4 rounded-xl bg-canvas border border-hairline flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-ink font-mono-data">${sc.deckFilename}</div>
+                  <div class="text-[11px] text-muted mt-0.5">Version: ${sc.deckVersion}</div>
+                </div>
+                <button onclick="simulateDeckUpload()" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-hairline bg-surface hover:bg-stoneSoft text-ink">Upload New PDF</button>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button onclick="saveSiteControls()" class="px-5 py-2.5 text-xs font-semibold rounded-lg bg-crimson hover:bg-crimsonHover text-white">Save & Sync to Public Site</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addUrgentRank() {
+      const val = document.getElementById('sc-new-rank').value.trim();
+      if (!val) return;
+      if (FORBIDDEN_TERMS.some(t => val.toLowerCase().includes(t))) { showToast('100% Tanker Purge Block: Forbidden rank.', 'error'); return; }
+      state.siteControls.urgentRanks.push(val);
+      renderSiteControls(document.getElementById('main-content'));
+    }
+
+    function simulateDeckUpload() {
+      const nextV = ((parseFloat(state.siteControls.deckVersion.replace('v', '')) || 2.4) + 0.1).toFixed(1);
+      state.siteControls.deckVersion = `v${nextV} (${TODAY_STR})`;
+      state.siteControls.deckFilename = `SSSI_Principal_Capability_Deck_v${nextV}.pdf`;
+      renderSiteControls(document.getElementById('main-content'));
+      showToast(`Uploaded ${state.siteControls.deckFilename}.`, 'success');
+    }
+
+    function saveSiteControls() {
+      state.siteControls.activeWave = document.getElementById('sc-wave').value;
+      state.siteControls.whatsappB2B = document.getElementById('sc-wa-b2b').value.trim();
+      state.siteControls.wechatB2B = document.getElementById('sc-wechat').value.trim();
+      state.siteControls.whatsappSeafarer = document.getElementById('sc-wa-b2c').value.trim();
+      state.siteControls.youtubeVettingId = document.getElementById('sc-yt-id').value.trim();
+      addAuditLog('SITE_CONTROLS_SYNC', '/api/site-blocks.php', `Desk: ${state.siteControls.deskOnline ? 'Online' : 'After-Hours'} | ${state.siteControls.activeWave}`);
+      showToast('Site Controls synced to seasunshineshipping.com.ph.', 'success');
+    }
+
+    // =========================================================================
+    // 15. MODULE 6: RA 10173 DPO QUEUE & IMMUTABLE AUDIT VAULT
+    // =========================================================================
+    function renderCompliance(container) {
+      const af = state.auditFilter;
+      const filteredLogs = state.auditLogs.filter(l => {
+        if (af.action !== 'All' && l.action !== af.action) return false;
+        if (af.search.trim() && !`${l.user} ${l.action} ${l.target} ${l.details}`.toLowerCase().includes(af.search.toLowerCase())) return false;
+        return true;
+      });
+      const actionTypes = ['All', ...new Set(state.auditLogs.map(l => l.action))];
+
+      container.innerHTML = `
+        <div class="bg-surface border border-hairline rounded-xl overflow-hidden mb-6">
+          <div class="px-5 py-4 border-b border-hairline flex items-center justify-between">
+            <div>
+              <h2 class="font-display font-bold text-sm text-ink">RA 10173 Data Privacy Request Queue</h2>
+              <p class="text-xs text-muted mt-0.5">Executing deletion permanently scrubs PII, purges the CV from <span class="font-mono-data">sssi_uploads/</span>, and removes the record from the Public Matrix.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-stoneSoft font-mono-data text-[11px] font-semibold text-ink">ADMIN ONLY</span>
+          </div>
+          <div class="divide-y divide-hairline">
+            ${state.privacyRequests.map(req => {
+              const isRes = req.status === 'Resolved';
+              return `
+                <div class="px-5 py-4 flex flex-wrap items-center justify-between gap-4 text-xs">
+                  <div class="max-w-2xl">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-mono-data font-bold text-ink">${req.ref}</span>
+                      <span class="px-2 py-0.5 rounded font-semibold text-[10px] ${req.type === 'Deletion' ? 'bg-crimsonTint text-crimson' : 'bg-stoneSoft text-ink'}">${req.type}</span>
+                      <span class="px-2 py-0.5 rounded font-semibold text-[10px] ${isRes ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amberWarn'}">${req.status}</span>
+                      <span class="font-mono-data text-[10px] text-muted">${req.receivedAt}</span>
+                    </div>
+                    <div class="font-semibold text-ink mt-1">${req.requesterName} (${req.requesterEmail})</div>
+                    <div class="text-muted mt-0.5">${req.details}</div>
+                  </div>
+                  <div>
+                    ${isRes ? `<span class="text-xs font-semibold text-emeraldOk">✓ Resolved</span>` : req.type === 'Deletion' ? `
+                      <button onclick="executeDpoDeletion('${req.id}')" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-crimson hover:bg-crimsonHover text-white">Execute RA 10173 Deletion & CV Purge</button>
+                    ` : `
+                      <button onclick="resolveDpoTicket('${req.id}')" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-hairline bg-canvas hover:bg-stoneSoft text-ink">Mark Resolved</button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="bg-surface border border-hairline rounded-xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-bold text-sm text-ink">Immutable Security & Access Audit Vault</h2>
+              <p class="text-xs text-muted mt-0.5">Live session log of every CV access, vetting update, CSV export, CMS publish, and DPO deletion.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" value="${af.search}" oninput="state.auditFilter.search=this.value; renderCompliance(document.getElementById('main-content'));" placeholder="Search logs..." class="px-3 py-1.5 text-xs rounded-lg border border-hairline bg-canvas" />
+              <select onchange="state.auditFilter.action=this.value; renderCompliance(document.getElementById('main-content'));" class="px-3 py-1.5 text-xs rounded-lg border border-hairline bg-canvas font-mono-data">
+                ${actionTypes.map(a => `<option value="${a}" ${af.action === a ? 'selected' : ''}>${a}</option>`).join('')}
+              </select>
+              <button onclick="exportAuditCsv()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-hairline bg-canvas hover:bg-stoneSoft text-ink">Export Audit CSV</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-stoneSoft/70 border-b border-hairline text-[11px] font-semibold uppercase tracking-wider text-muted">
+                  <th class="px-4 py-2.5">Timestamp</th>
+                  <th class="px-4 py-2.5">Staff User</th>
+                  <th class="px-4 py-2.5">Action</th>
+                  <th class="px-4 py-2.5">Target</th>
+                  <th class="px-4 py-2.5">Details</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-xs">
+                ${filteredLogs.map(l => `
+                  <tr class="hover:bg-canvas/60">
+                    <td class="px-4 py-2.5 font-mono-data text-[11px] text-muted whitespace-nowrap">${l.time}</td>
+                    <td class="px-4 py-2.5 font-medium text-ink whitespace-nowrap">${l.user}</td>
+                    <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded font-mono-data text-[10px] font-semibold bg-stoneSoft text-ink border border-hairline">${l.action}</span></td>
+                    <td class="px-4 py-2.5 font-mono-data text-[11px] text-ink">${l.target}</td>
+                    <td class="px-4 py-2.5 text-muted">${l.details}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function executeDpoDeletion(reqId) {
+      const req = state.privacyRequests.find(r => r.id === reqId);
+      if (!req) return;
+      const sf = state.seafarers.find(s => s.id === req.targetSeafarerId);
+      if (sf) {
+        sf.purged = true;
+        sf.fullName = '[REDACTED - RA 10173]';
+        sf.phone = '[PURGED]';
+        sf.email = '[PURGED]';
+        sf.cvFile = '[DELETED]';
+      }
+      req.status = 'Resolved';
+      addAuditLog('DPO_DELETION', `${req.ref} (${req.requesterName})`, 'Scrubbed PII, purged CV from sssi_uploads/, removed from Public Matrix');
+      renderCompliance(document.getElementById('main-content'));
+      showToast(`Executed RA 10173 deletion & CV purge for ${req.requesterName}.`, 'success');
+    }
+
+    function resolveDpoTicket(reqId) {
+      const req = state.privacyRequests.find(r => r.id === reqId);
+      if (!req) return;
+      req.status = 'Resolved';
+      addAuditLog('DPO_RESOLVE', `${req.ref} (${req.type})`, `Resolved privacy request for ${req.requesterName}`);
+      renderCompliance(document.getElementById('main-content'));
+      showToast(`Marked ${req.ref} as Resolved.`, 'success');
+    }
+
+    function downloadCsvFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportAuditCsv() {
+      const rows = [['Timestamp', 'Staff_User', 'Action', 'Target', 'Details'].join(','),
+        ...state.auditLogs.map(l => [l.time, `"${l.user}"`, l.action, `"${l.target}"`, `"${l.details}"`].join(','))
+      ];
+      downloadCsvFile(`SSSI_RA10173_Audit_Log_${TODAY_STR}.csv`, rows.join('\n'));
+      showToast('Exported RA 10173 Audit Vault CSV.', 'success');
+    }
+
+    // =========================================================================
+    // 16. INITIALIZE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateWorldClocks();
+      renderSidebar();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>

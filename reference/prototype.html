@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sea Sunshine Shipping, Inc. (SSSI) — ISO 9001 Maritime Manning &amp; Crewing Manila</title>
+  <meta name="description" content="21+ years of ISO 9001-certified maritime manning in Manila. Strict-vetted Filipino crews for Bulk Carriers, Containers, Car Carriers, General Cargo, Offshore Rigs, and Cruise Vessels." />
+
+  <!-- Inline SVG Favicon: Official SSSI Crimson Sun & Cargo Ship Mark -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF9F6'/%3E%3Ccircle cx='35' cy='18' r='10' fill='%23A80000'/%3E%3Cpath d='M8 38 L15 38 L15 27 L19 27 L21 24 L25 24 L25 40 L52 40 L54 38 L58 38 L52 48 L14 48 Z' fill='none' stroke='%230F1C26' stroke-width='2.6' stroke-linejoin='round'/%3E%3Crect x='28' y='32' width='6' height='8' fill='none' stroke='%230F1C26' stroke-width='2.2'/%3E%3Crect x='36' y='32' width='6' height='8' fill='none' stroke='%230F1C26' stroke-width='2.2'/%3E%3Crect x='44' y='32' width='6' height='8' fill='none' stroke='%230F1C26' stroke-width='2.2'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (Data/Reg Codes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            offwhite: '#FAF9F6',
+            stone: '#F2F0EC',
+            hairline: '#E5E2DC',
+            ink: '#0F1C26',
+            muted: '#4A5568',
+            subtle: '#64748B',
+            sssiRed: '#A80000',
+            sssiRedHover: '#850000',
+            sssiRedTint: '#FDF2F2',
+            sssiRedBorder: '#F0D4D4',
+            emeraldLive: '#0F766E'
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Subtle scrollbar for modals and tables */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F2F0EC;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body id="top" class="bg-offwhite text-ink font-sans antialiased selection:bg-sssiRedTint selection:text-sssiRed overflow-x-hidden">
+
+  <!-- =========================================================
+       1. STICKY HEADER
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-offwhite/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-18 py-3 flex items-center justify-between gap-4">
+
+        <!-- Left: Official SSSI Horizontal SVG Logo -->
+        <a href="#top" class="flex items-center gap-3 shrink-0 group" aria-label="Sea Sunshine Shipping Inc. Home">
+          <svg class="h-10 w-auto" viewBox="0 0 116 56" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <!-- Solid Deep Crimson Sun -->
+            <circle cx="62" cy="14" r="10.5" fill="#A80000" />
+            <!-- Uniform-Stroke Charcoal-Navy Right-Facing Cargo Ship Hull -->
+            <path d="M6 37 L18 37 L18 22 L23 22 L25 19 L31 19 L31 40 L98 40 L101 37 L112 37 L101 49 L16 49 Z" stroke="#0F1C26" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+            <!-- 4 Rectangular Container Blocks -->
+            <rect x="37" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="52" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="67" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="82" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" stroke-linejoin="round" />
+          </svg>
+          <div class="leading-tight">
+            <div class="font-display font-bold text-base sm:text-lg tracking-tight text-sssiRed group-hover:text-sssiRedHover transition-colors">
+              Sea Sunshine Shipping Inc.
+            </div>
+            <div class="font-mono text-[10px] text-subtle uppercase tracking-wider hidden sm:block">
+              Manila &bull; ISO 9001 &bull; DMW Licensed
+            </div>
+          </div>
+        </a>
+
+        <!-- Center Navigation (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold text-muted">
+          <a href="#crew-matrix" class="hover:text-sssiRed transition-colors">Crew Matrix</a>
+          <a href="#fleet-waves" class="hover:text-sssiRed transition-colors">Fleet Waves</a>
+          <a href="#vetting" class="hover:text-sssiRed transition-colors">ISO Vetting</a>
+          <a href="#dmw-fast-track" class="hover:text-sssiRed transition-colors">150-Day DMW</a>
+          <a href="#apply" class="hover:text-sssiRed transition-colors">For Seafarers</a>
+          <a href="#insights" class="hover:text-sssiRed transition-colors">MARINA Hub</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="openConcierge('eu')" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-xs transition-all">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Crewing Desk</span>
+          </button>
+          <a href="#apply" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all shadow-xs">
+            <span>Apply Now</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+          <!-- Mobile Hamburger -->
+          <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-white border border-hairline text-ink hover:bg-stone" aria-label="Toggle Navigation Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-hairline space-y-1.5 text-sm font-semibold text-ink">
+        <a href="#crew-matrix" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-stone">Crew Matrix</a>
+        <a href="#fleet-waves" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-stone">Fleet Waves</a>
+        <a href="#vetting" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-stone">ISO Vetting</a>
+        <a href="#dmw-fast-track" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-stone">150-Day DMW Fast-Track</a>
+        <a href="#apply" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-stone">For Seafarers (2-Min Apply)</a>
+        <a href="#insights" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-stone">MARINA &amp; DMW Hub</a>
+        <button type="button" onclick="toggleMobileMenu(); openConcierge('eu');" class="w-full text-left px-3 py-2 rounded-lg bg-white border border-hairline text-xs font-semibold flex items-center gap-2 mt-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Open Live Crewing Desk (WhatsApp / WeChat)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. SPLIT-FUNNEL EDITORIAL HERO (OFF-WHITE)
+    ========================================================== -->
+    <section class="pt-12 pb-10 sm:pt-16 sm:pb-14 bg-offwhite">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Centered Editorial Header -->
+        <div class="max-w-4xl mx-auto text-center">
+          <!-- Live Status Pill -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-hairline shadow-2xs mb-6">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span class="font-mono text-[11px] font-semibold text-ink tracking-tight">
+              Manila Crewing Desk: Online &bull; Avg. B2B Reply &lt; 45 mins
+            </span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-ink tracking-tight leading-[1.12]">
+            Strict-Vetted Filipino Crews.<br class="hidden sm:inline" />
+            Zero Compromise on PSC Readiness.
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-muted max-w-3xl mx-auto leading-relaxed">
+            21+ years of ISO 9001-certified manning in Manila—deploying pre-vetted full crews for
+            <strong class="text-ink font-semibold">Bulk Carriers, Containers, Car Carriers, General Cargo, Offshore Rigs, and Cruise Vessels</strong>.
+          </p>
+        </div>
+
+        <!-- Dual Side-by-Side Pure White Action Cards -->
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+
+          <!-- Card A: For Ship Principals & Managers -->
+          <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-sssiRed">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sssiRed"></span>
+                  For Ship Principals &amp; Managers
+                </span>
+                <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-stone text-muted">GR &bull; SG &bull; UK &bull; EU</span>
+              </div>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink tracking-tight">
+                Need vetted officers or a full dry-cargo, offshore, or cruise crew?
+              </h2>
+              <p class="mt-2.5 text-sm text-muted leading-relaxed">
+                Inspect our live, anonymized standby officer pool ready for deployment in &lt;14 days, backed by ISO 9001 due diligence and the 150-day DMW provisional accreditation fast-track.
+              </p>
+            </div>
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+              <a href="#crew-matrix" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-sm transition-all shadow-xs">
+                <i data-lucide="table-2" class="w-4 h-4"></i>
+                <span>Inspect Live Standby Crew Matrix</span>
+              </a>
+              <button type="button" onclick="openConcierge('eu')" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-sm transition-all">
+                <i data-lucide="message-circle" class="w-4 h-4 text-emeraldLive"></i>
+                <span>WhatsApp / WeChat</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card B: For Filipino Seafarers -->
+          <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-ink">
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink"></span>
+                  For Filipino Seafarers
+                </span>
+                <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Zero Placement Fee</span>
+              </div>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink tracking-tight">
+                Ready for your next bulk, container, offshore, or cruise contract?
+              </h2>
+              <p class="mt-2.5 text-sm text-muted leading-relaxed">
+                Skip downloadable PDFs and slow email threads. Join our pre-vetted standby pool in under 2 minutes from your phone—with full RA 12021 welfare and cadetship career paths.
+              </p>
+            </div>
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+              <a href="#apply" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ink hover:bg-slate-800 text-white font-semibold text-sm transition-all shadow-xs">
+                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                <span>2-Minute Mobile Application</span>
+              </a>
+              <button type="button" onclick="openConcierge('seafarer')" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-sm transition-all">
+                <i data-lucide="send" class="w-4 h-4 text-emeraldLive"></i>
+                <span>Join via WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Institutional Trust Strip (JetBrains Mono) -->
+        <div class="mt-10 pt-6 border-t border-hairline">
+          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 font-mono text-[11px] font-semibold text-muted tracking-wide">
+            <span class="text-ink">21+ YEARS OPERATING</span>
+            <span class="text-hairline hidden sm:inline">|</span>
+            <span>ISO 9001 (<strong class="text-ink">53Q19771</strong>)</span>
+            <span class="text-hairline hidden sm:inline">|</span>
+            <span>UKAS <strong class="text-ink">5965</strong></span>
+            <span class="text-hairline hidden sm:inline">|</span>
+            <span>POEA-043-SB-060221-R-MLC</span>
+            <span class="text-hairline hidden sm:inline">|</span>
+            <span class="text-sssiRed">150-DAY DMW FAST-TRACK</span>
+            <span class="text-hairline hidden sm:inline">|</span>
+            <span class="text-emeraldLive">ZERO PLACEMENT FEE</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. LIVE ANONYMIZED STANDBY CREW MATRIX (#crew-matrix)
+    ========================================================== -->
+    <section id="crew-matrix" class="py-16 bg-stone border-y border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-sssiRed"></span>
+              <span>CRM-Synced Principal Proof &bull; Zero PII Exposed</span>
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+              Live Anonymized Standby Crew Matrix
+            </h2>
+            <p class="mt-1.5 text-sm text-muted max-w-2xl">
+              Pre-vetted Filipino officers and ratings ready for immediate relief or full-vessel takeover across Dry Cargo, Offshore Rigs, and Cruise/Yacht fleets.
+            </p>
+          </div>
+          <button type="button" onclick="openRfqModal('Full Vessel Crew Package', 'Multi-Rank Fleet Inquiry')" class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-offwhite border border-hairline text-ink font-semibold text-xs transition-all shadow-2xs">
+            <i data-lucide="file-text" class="w-4 h-4 text-sssiRed"></i>
+            <span>Request Custom Crew Matrix</span>
+          </button>
+        </div>
+
+        <!-- 4 Dynamic KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white rounded-xl border border-hairline p-4 sm:p-5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-subtle font-semibold">Standby Crew Shown</div>
+            <div id="kpi-total" class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-1">16</div>
+            <div class="text-[11px] text-muted mt-1">Pre-vetted &amp; CRM verified</div>
+          </div>
+          <div class="bg-white rounded-xl border border-hairline p-4 sm:p-5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-subtle font-semibold">Senior Officers</div>
+            <div id="kpi-officers" class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-1">10</div>
+            <div class="text-[11px] text-muted mt-1">Masters, C/O, C/E, 2/E</div>
+          </div>
+          <div class="bg-white rounded-xl border border-hairline p-4 sm:p-5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-subtle font-semibold">Ready &lt; 14 Days</div>
+            <div id="kpi-ready" class="font-display font-extrabold text-2xl sm:text-3xl text-emeraldLive mt-1">12</div>
+            <div class="text-[11px] text-muted mt-1">Docs &amp; medicals current</div>
+          </div>
+          <div class="bg-white rounded-xl border border-hairline p-4 sm:p-5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-subtle font-semibold">Avg. Vetting Score</div>
+            <div id="kpi-score" class="font-display font-extrabold text-2xl sm:text-3xl text-sssiRed mt-1">96.8%</div>
+            <div class="text-[11px] text-muted mt-1">ISO 9001 due diligence</div>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="bg-white rounded-2xl border border-hairline p-4 mb-6 shadow-2xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <!-- Vessel Class -->
+            <div>
+              <label for="filter-vessel" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">Vessel Class</label>
+              <select id="filter-vessel" onchange="renderCrewMatrix()" class="w-full px-3 py-2 rounded-xl bg-offwhite border border-hairline text-xs font-medium text-ink focus:outline-none focus:border-sssiRed">
+                <option value="All">All Vessel Classes</option>
+                <option value="Bulk / Capesize">Bulk / Capesize</option>
+                <option value="Wood Chip">Wood Chip</option>
+                <option value="Container">Container</option>
+                <option value="Car Carrier">Car Carrier</option>
+                <option value="General Cargo">General Cargo</option>
+                <option value="Offshore Rigs">Offshore Rigs</option>
+                <option value="Cruise &amp; Yacht">Cruise &amp; Yacht</option>
+              </select>
+            </div>
+
+            <!-- Department -->
+            <div>
+              <label for="filter-dept" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">Department</label>
+              <select id="filter-dept" onchange="renderCrewMatrix()" class="w-full px-3 py-2 rounded-xl bg-offwhite border border-hairline text-xs font-medium text-ink focus:outline-none focus:border-sssiRed">
+                <option value="All">All Departments</option>
+                <option value="Deck Officers">Deck Officers</option>
+                <option value="Engine Officers">Engine Officers</option>
+                <option value="Ratings">Ratings</option>
+                <option value="Hotel / Catering">Hotel / Catering</option>
+              </select>
+            </div>
+
+            <!-- Availability -->
+            <div>
+              <label for="filter-avail" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">Availability</label>
+              <select id="filter-avail" onchange="renderCrewMatrix()" class="w-full px-3 py-2 rounded-xl bg-offwhite border border-hairline text-xs font-medium text-ink focus:outline-none focus:border-sssiRed">
+                <option value="All">Any Availability</option>
+                <option value="Immediate">Immediate</option>
+                <option value="< 14 Days">&lt; 14 Days</option>
+                <option value="30 Days">30 Days</option>
+              </select>
+            </div>
+
+            <!-- Keyword Search -->
+            <div>
+              <label for="filter-search" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">Keyword Search</label>
+              <div class="relative">
+                <input id="filter-search" type="text" oninput="renderCrewMatrix()" placeholder="Try OPITO, US C1/D, Capesize..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-offwhite border border-hairline text-xs text-ink placeholder:text-subtle focus:outline-none focus:border-sssiRed" />
+                <i data-lucide="search" class="w-3.5 h-3.5 text-subtle absolute left-2.5 top-2.5"></i>
+              </div>
+            </div>
+
+            <!-- Reset Button -->
+            <div class="flex items-end">
+              <button type="button" onclick="resetMatrixFilters()" class="w-full px-3 py-2 rounded-xl bg-stone hover:bg-hairline text-ink font-semibold text-xs transition-colors flex items-center justify-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset Filters</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matrix Table -->
+        <div class="bg-white rounded-2xl border border-hairline shadow-xs overflow-hidden">
+          <div class="overflow-x-auto custom-scroll">
+            <table class="w-full text-left border-collapse min-w-[820px]">
+              <thead>
+                <tr class="bg-offwhite border-b border-hairline font-mono text-[10px] uppercase tracking-wider text-subtle">
+                  <th class="py-3.5 px-4 font-bold">Crew ID</th>
+                  <th class="py-3.5 px-4 font-bold">Rank &amp; Dept</th>
+                  <th class="py-3.5 px-4 font-bold">Vessel Experience</th>
+                  <th class="py-3.5 px-4 font-bold">Certifications &amp; Visas</th>
+                  <th class="py-3.5 px-4 font-bold">Vetting Score</th>
+                  <th class="py-3.5 px-4 font-bold">Availability</th>
+                  <th class="py-3.5 px-4 font-bold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="crew-matrix-body" class="divide-y divide-hairline text-xs">
+                <!-- Populated dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+          <!-- Empty State -->
+          <div id="crew-matrix-empty" class="hidden py-12 px-4 text-center">
+            <p class="font-display font-bold text-sm text-ink">No standby crew match your current filters.</p>
+            <p class="text-xs text-muted mt-1">Reset filters or contact our Manila Operations Desk for custom headhunting.</p>
+            <button type="button" onclick="resetMatrixFilters()" class="mt-4 px-4 py-2 rounded-xl bg-sssiRed text-white text-xs font-semibold">Reset Filters</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. FLEET SPECIALIZATION WAVES (#fleet-waves)
+    ========================================================== -->
+    <section id="fleet-waves" class="py-16 bg-offwhite">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sssiRed"></span>
+            <span>Focused Fleet Capabilities &bull; 100% Zero Tankers</span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+            Specialized Crewing Across Three Core Maritime Verticals
+          </h2>
+          <p class="mt-2 text-sm text-muted leading-relaxed">
+            Every vessel class demands distinct compliance, safety drills, and officer competencies. Select a vertical below to filter our live standby pool.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          <!-- Wave 1: Dry Cargo & Car Carriers -->
+          <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 sm:p-7 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-sssiRedTint text-sssiRed border border-sssiRedBorder">Wave 1 &bull; Core Fleet</span>
+                <i data-lucide="ship" class="w-5 h-5 text-ink"></i>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">Dry Cargo &amp; Car Carriers</h3>
+              <p class="mt-2.5 text-sm text-muted leading-relaxed">
+                Full-crew and senior-officer manning for <strong class="text-ink">Bulk Carriers (Capesize, Panamax, Supramax), Wood Chip Carriers, Container Vessels, General Cargo, and PCTC Car Carriers</strong>.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs text-muted">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sssiRed shrink-0"></i> RightShip &amp; Paris/Tokyo MoU PSC readiness</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sssiRed shrink-0"></i> Electronic engine (ME-C / RT-flex) experienced engineers</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sssiRed shrink-0"></i> Proven Greek, Singaporean &amp; European principal standards</li>
+              </ul>
+            </div>
+            <button type="button" onclick="filterFromWave('Bulk / Capesize')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-offwhite hover:bg-sssiRed hover:text-white border border-hairline hover:border-sssiRed text-ink font-semibold text-xs transition-all flex items-center justify-center gap-2">
+              <span>Filter Standby Crew</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Wave 2: Offshore Drilling & Oil Rigs -->
+          <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6 sm:p-7 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-stone text-ink border border-hairline">Wave 2 &bull; Energy</span>
+                <i data-lucide="hard-hat" class="w-5 h-5 text-ink"></i>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">Offshore Drilling &amp; Oil Rigs</h3>
+              <p class="mt-2.5 text-sm text-muted leading-relaxed">
+                Safety-critical technical officers, DP-experienced crew, and rig ratings pre-screened for North Sea, Middle East, and Southeast Asian offshore operators.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs text-muted">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sssiRed shrink-0"></i> Valid OPITO, BOSIET, FOET &amp; HUET certifications</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sssiRed shrink-0"></i> H2S, Rigging/Slinging &amp; OGUK medical compliance</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sssiRed shrink-0"></i> Strict incident-free sea-service background verification</li>
+              </ul>
+            </div>
+            <button type="button" onclick="filterFromWave('Offshore Rigs')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-offwhite hover:bg-sssiRed hover:text-white border border-hairline hover:border-sssiRed text-ink font-semibold text-xs transition-all flex items-center justify-center gap-2">
+              <span>Filter Standby Crew</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Wave 3: Cruise Ships & Private Yachts -->
+          <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6 sm:p-7 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-stone text-ink border border-hairline">Wave 3 &bull; Hospitality</span>
+                <i data-lucide="compass" class="w-5 h-5 text-ink"></i>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">Cruise Ships &amp; Private Yachts</h3>
+              <p class="mt-2.5 text-sm text-muted leading-relaxed">
+                High-caliber deck, technical, and 5-star hotel/catering personnel trained for European cruise lines and private superyacht management firms.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs text-muted">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sssiRed shrink-0"></i> STCW Crowd &amp; Crisis Management certified</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sssiRed shrink-0"></i> US C1/D &amp; Schengen visa-ready candidates</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sssiRed shrink-0"></i> English fluency &amp; luxury hospitality vetting</li>
+              </ul>
+            </div>
+            <button type="button" onclick="filterFromWave('Cruise & Yacht')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-offwhite hover:bg-sssiRed hover:text-white border border-hairline hover:border-sssiRed text-ink font-semibold text-xs transition-all flex items-center justify-center gap-2">
+              <span>Filter Standby Crew</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. ISO 9001 STRICT VETTING & VIDEO HUB (#vetting)
+    ========================================================== -->
+    <section id="vetting" class="py-16 bg-stone border-y border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sssiRed"></span>
+            <span>Risk Mitigation Architecture &bull; ISO 9001:2015</span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+            Inside Our Strict Vetting &amp; Due Diligence Process
+          </h2>
+          <p class="mt-2 text-sm text-muted leading-relaxed">
+            International ship managers don't switch Manila agents for promises—they switch to eliminate Port State Control detentions, P&amp;I claims, and officer turnover.
+          </p>
+        </div>
+
+        <!-- 4 Risk Mitigation Pillars -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <div class="bg-white rounded-xl border border-hairline p-5">
+            <div class="w-9 h-9 rounded-lg bg-sssiRedTint border border-sssiRedBorder text-sssiRed flex items-center justify-center mb-3.5">
+              <i data-lucide="shield-alert" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display font-bold text-sm text-ink">PSC Detention Prevention</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Pre-departure technical &amp; safety audits aligned with Paris MoU, Tokyo MoU, and RightShip checklists.</p>
+          </div>
+
+          <div class="bg-white rounded-xl border border-hairline p-5">
+            <div class="w-9 h-9 rounded-lg bg-sssiRedTint border border-sssiRedBorder text-sssiRed flex items-center justify-center mb-3.5">
+              <i data-lucide="activity" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display font-bold text-sm text-ink">P&amp;I Claim Reduction</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Rigorous PEME medical vetting and RA 12021-compliant documentation trails that protect shipowners.</p>
+          </div>
+
+          <div class="bg-white rounded-xl border border-hairline p-5">
+            <div class="w-9 h-9 rounded-lg bg-sssiRedTint border border-sssiRedBorder text-sssiRed flex items-center justify-center mb-3.5">
+              <i data-lucide="file-check-2" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display font-bold text-sm text-ink">100% Sea-Service Audit</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Direct MARINA COC/COP verification, employer reference calls, and Marlins/CES competency testing.</p>
+          </div>
+
+          <div class="bg-white rounded-xl border border-hairline p-5">
+            <div class="w-9 h-9 rounded-lg bg-sssiRedTint border border-sssiRedBorder text-sssiRed flex items-center justify-center mb-3.5">
+              <i data-lucide="users" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display font-bold text-sm text-ink">Pioneer Staff &amp; Cadetship</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Tenured Manila crewing pioneers, structured cadetship promotion, and family welfare that slash churn.</p>
+          </div>
+        </div>
+
+        <!-- 3 Interactive YouTube-Style Video Facade Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Video 1 -->
+          <button type="button" onclick="openVideoModal('ISO 9001 Strict Vetting Walkthrough', '2:45', 'Our Head of Operations walks international principals through SSSI’s 5-stage officer screening, MARINA authentication, and pre-departure PSC readiness audit.')" class="group text-left bg-white rounded-2xl border border-hairline overflow-hidden shadow-2xs hover:border-sssiRedBorder transition-all">
+            <div class="relative aspect-video bg-ink flex items-center justify-center overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-tr from-ink via-slate-800 to-slate-700 opacity-90"></div>
+              <div class="relative z-10 w-14 h-14 rounded-full bg-sssiRed group-hover:bg-sssiRedHover text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
+                <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+              </div>
+              <span class="absolute bottom-3 right-3 z-10 font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-ink/80 text-white">2:45</span>
+              <span class="absolute top-3 left-3 z-10 font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-white/15 text-white backdrop-blur-xs">B2B Principal Brief</span>
+            </div>
+            <div class="p-4">
+              <h4 class="font-display font-bold text-sm text-ink group-hover:text-sssiRed transition-colors">ISO 9001 Vetting Walkthrough</h4>
+              <p class="text-xs text-muted mt-1">How our Manila desk verifies every officer before presenting a single CV.</p>
+            </div>
+          </button>
+
+          <!-- Video 2 -->
+          <button type="button" onclick="openVideoModal('Manila HQ & Training Facility Tour', '3:10', 'Step inside our 3rd Floor Delgado Building headquarters in Port Area, Manila—meet our pioneer crewing officers, documentation unit, and briefing rooms.')" class="group text-left bg-white rounded-2xl border border-hairline overflow-hidden shadow-2xs hover:border-sssiRedBorder transition-all">
+            <div class="relative aspect-video bg-ink flex items-center justify-center overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-tr from-ink via-slate-800 to-slate-700 opacity-90"></div>
+              <div class="relative z-10 w-14 h-14 rounded-full bg-sssiRed group-hover:bg-sssiRedHover text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
+                <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+              </div>
+              <span class="absolute bottom-3 right-3 z-10 font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-ink/80 text-white">3:10</span>
+              <span class="absolute top-3 left-3 z-10 font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-white/15 text-white backdrop-blur-xs">Operations Tour</span>
+            </div>
+            <div class="p-4">
+              <h4 class="font-display font-bold text-sm text-ink group-hover:text-sssiRed transition-colors">Manila HQ &amp; Training Facility Tour</h4>
+              <p class="text-xs text-muted mt-1">Inside our Port Area, Manila operations desk and pre-departure briefing suites.</p>
+            </div>
+          </button>
+
+          <!-- Video 3 -->
+          <button type="button" onclick="openVideoModal('150-Day DMW Fast-Track Explainer', '2:15', 'A concise breakdown of how European, UK, and Singaporean ship managers can deploy trial crews rapidly under the 2026 DMW 150-day provisional principal accreditation.')" class="group text-left bg-white rounded-2xl border border-hairline overflow-hidden shadow-2xs hover:border-sssiRedBorder transition-all">
+            <div class="relative aspect-video bg-ink flex items-center justify-center overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-tr from-ink via-slate-800 to-slate-700 opacity-90"></div>
+              <div class="relative z-10 w-14 h-14 rounded-full bg-sssiRed group-hover:bg-sssiRedHover text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
+                <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+              </div>
+              <span class="absolute bottom-3 right-3 z-10 font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-ink/80 text-white">2:15</span>
+              <span class="absolute top-3 left-3 z-10 font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-white/15 text-white backdrop-blur-xs">2026 Regulatory</span>
+            </div>
+            <div class="p-4">
+              <h4 class="font-display font-bold text-sm text-ink group-hover:text-sssiRed transition-colors">150-Day DMW Fast-Track Explainer</h4>
+              <p class="text-xs text-muted mt-1">Rapid principal onboarding without months of bureaucratic delay.</p>
+            </div>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. 150-DAY DMW FAST-TRACK TIMELINE (#dmw-fast-track)
+    ========================================================== -->
+    <section id="dmw-fast-track" class="py-16 bg-offwhite">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-sssiRed"></span>
+              <span>2026 DMW Seabased Rules Advantage</span>
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+              150-Day Discretionary Provisional Principal Onboarding
+            </h2>
+            <p class="mt-2 text-sm text-muted leading-relaxed">
+              We eliminate onboarding friction for Greece, Singapore, UK, and European ship managers—moving from initial RFQ to deployed vessel crew in weeks, not quarters.
+            </p>
+          </div>
+          <button type="button" onclick="openConcierge('eu')" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all">
+            Book 15-Min Fleet Briefing
+          </button>
+        </div>
+
+        <!-- 4-Step Horizontal Timeline -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-2xl border border-hairline p-6 relative">
+            <div class="font-mono text-xs font-bold text-sssiRed mb-3">STEP 01 &bull; DAY 1–3</div>
+            <h3 class="font-display font-bold text-base text-ink">RFQ &amp; Live Matrix Match</h3>
+            <p class="text-xs text-muted mt-2 leading-relaxed">Share vessel specs via WhatsApp/WeChat. Receive anonymized, pre-vetted officer CVs within 24 hours.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-hairline p-6 relative">
+            <div class="font-mono text-xs font-bold text-sssiRed mb-3">STEP 02 &bull; DAY 4–10</div>
+            <h3 class="font-display font-bold text-base text-ink">Provisional DMW Filing</h3>
+            <p class="text-xs text-muted mt-2 leading-relaxed">SSSI files your Manning Agreement under the 2026 DMW 150-day discretionary provisional accreditation window.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-hairline p-6 relative">
+            <div class="font-mono text-xs font-bold text-sssiRed mb-3">STEP 03 &bull; DAY 11–21</div>
+            <h3 class="font-display font-bold text-base text-ink">Principal Interviews &amp; PEME</h3>
+            <p class="text-xs text-muted mt-2 leading-relaxed">Final technical interviews with your Fleet Manager, flag-state endorsements, visas, and PEME clearances.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-hairline p-6 relative border-t-2 border-t-sssiRed">
+            <div class="font-mono text-xs font-bold text-emeraldLive mb-3">STEP 04 &bull; DAY 22+</div>
+            <h3 class="font-display font-bold text-base text-ink">Crew Deployment &amp; Scale</h3>
+            <p class="text-xs text-muted mt-2 leading-relaxed">Seamless joiner mobilization while full regular accreditation completes in parallel—ready for multi-vessel expansion.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. 2-MINUTE MOBILE-FIRST SEAFARER APPLICATION WIZARD (#apply)
+    ========================================================== -->
+    <section id="apply" class="py-16 bg-stone border-y border-hairline">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sssiRed"></span>
+            <span>Zero PDF Downloads &bull; Direct CRM Standby Pool</span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+            2-Minute Seafarer Application Wizard
+          </h2>
+          <p class="mt-2 text-sm text-muted max-w-xl mx-auto">
+            Apply directly from your mobile phone for Bulk Carriers, Containers, Car Carriers, General Cargo, Offshore Rigs, or Cruise/Yacht contracts.
+          </p>
+        </div>
+
+        <!-- Wizard Container -->
+        <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 sm:p-8 shadow-xs">
+
+          <!-- Progress Bar -->
+          <div id="wizard-progress-wrap" class="mb-8">
+            <div class="flex items-center justify-between font-mono text-[11px] font-semibold text-muted mb-2">
+              <span id="wizard-step-label" class="text-ink">Step 1 of 4: Rank &amp; Vessel Experience</span>
+              <span id="wizard-pct" class="text-sssiRed">25%</span>
+            </div>
+            <div class="w-full h-2 bg-stone rounded-full overflow-hidden">
+              <div id="wizard-progress-bar" class="h-full bg-sssiRed transition-all duration-300" style="width: 25%"></div>
+            </div>
+          </div>
+
+          <!-- STEP 1: Rank & Vessel Experience -->
+          <div id="wizard-step-1" class="space-y-6">
+            <div>
+              <label class="block font-display font-bold text-sm text-ink mb-2.5">1. Select Your Rank</label>
+              <div id="rank-chips" class="flex flex-wrap gap-2">
+                <!-- Chips generated/handled by JS -->
+                <button type="button" onclick="selectRank(this, 'Master')" class="rank-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Master</button>
+                <button type="button" onclick="selectRank(this, 'Chief Officer')" class="rank-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Chief Officer</button>
+                <button type="button" onclick="selectRank(this, '2nd / 3rd Officer')" class="rank-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">2nd / 3rd Officer</button>
+                <button type="button" onclick="selectRank(this, 'Chief Engineer')" class="rank-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Chief Engineer</button>
+                <button type="button" onclick="selectRank(this, '2nd / 3rd Engineer')" class="rank-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">2nd / 3rd Engineer</button>
+                <button type="button" onclick="selectRank(this, 'ETO')" class="rank-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">ETO</button>
+                <button type="button" onclick="selectRank(this, 'Bosun / AB / OS')" class="rank-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Bosun / AB / OS</button>
+                <button type="button" onclick="selectRank(this, 'Fitter / Oiler / Wiper')" class="rank-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Fitter / Oiler / Wiper</button>
+                <button type="button" onclick="selectRank(this, 'Chief Cook / Steward')" class="rank-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Chief Cook / Steward</button>
+                <button type="button" onclick="selectRank(this, 'Deck / Engine Cadet')" class="rank-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Deck / Engine Cadet</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-display font-bold text-sm text-ink mb-2.5">2. Primary Vessel Experience (Non-Tanker Fleet)</label>
+              <div id="vessel-chips" class="flex flex-wrap gap-2">
+                <button type="button" onclick="selectVessel(this, 'Bulk / Capesize')" class="vessel-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Bulk / Capesize</button>
+                <button type="button" onclick="selectVessel(this, 'Wood Chip Carrier')" class="vessel-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Wood Chip Carrier</button>
+                <button type="button" onclick="selectVessel(this, 'Container Vessel')" class="vessel-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Container Vessel</button>
+                <button type="button" onclick="selectVessel(this, 'Car Carrier (PCTC)')" class="vessel-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Car Carrier (PCTC)</button>
+                <button type="button" onclick="selectVessel(this, 'General Cargo')" class="vessel-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">General Cargo</button>
+                <button type="button" onclick="selectVessel(this, 'Offshore Rig / Drilling')" class="vessel-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Offshore Rig / Drilling</button>
+                <button type="button" onclick="selectVessel(this, 'Cruise Ship / Private Yacht')" class="vessel-chip px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all">Cruise Ship / Private Yacht</button>
+              </div>
+            </div>
+
+            <div id="wizard-err-1" class="hidden text-xs font-semibold text-sssiRed bg-sssiRedTint border border-sssiRedBorder rounded-lg px-3 py-2">
+              Please select both your Rank and Primary Vessel Experience to continue.
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button type="button" onclick="goWizardStep(2)" class="px-6 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all flex items-center gap-2">
+                <span>Continue to Documents</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Availability & Document Readiness -->
+          <div id="wizard-step-2" class="hidden space-y-6">
+            <div>
+              <label for="wiz-availability" class="block font-display font-bold text-sm text-ink mb-2">Earliest Availability to Join</label>
+              <select id="wiz-availability" class="w-full sm:w-72 px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-xs font-semibold text-ink focus:outline-none focus:border-sssiRed">
+                <option value="Immediate (Ready Now)">Immediate (Ready Now)</option>
+                <option value="Within 14 Days">Within 14 Days</option>
+                <option value="Within 30 Days">Within 30 Days</option>
+                <option value="60+ Days (Currently Onboard)">60+ Days (Currently Onboard)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-display font-bold text-sm text-ink mb-2.5">Toggle Valid Documents on Hand</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center justify-between p-3.5 rounded-xl bg-offwhite border border-hairline cursor-pointer">
+                  <span class="text-xs font-semibold text-ink">Valid Passport (&gt; 12 mos)</span>
+                  <input type="checkbox" class="doc-toggle accent-sssiRed w-4 h-4" value="Valid Passport" checked />
+                </label>
+                <label class="flex items-center justify-between p-3.5 rounded-xl bg-offwhite border border-hairline cursor-pointer">
+                  <span class="text-xs font-semibold text-ink">Seaman's Book (SIRB)</span>
+                  <input type="checkbox" class="doc-toggle accent-sssiRed w-4 h-4" value="SIRB" checked />
+                </label>
+                <label class="flex items-center justify-between p-3.5 rounded-xl bg-offwhite border border-hairline cursor-pointer">
+                  <span class="text-xs font-semibold text-ink">MARINA COC / COP</span>
+                  <input type="checkbox" class="doc-toggle accent-sssiRed w-4 h-4" value="MARINA COC/COP" checked />
+                </label>
+                <label class="flex items-center justify-between p-3.5 rounded-xl bg-offwhite border border-hairline cursor-pointer">
+                  <span class="text-xs font-semibold text-ink">US C1/D or Schengen Visa</span>
+                  <input type="checkbox" class="doc-toggle accent-sssiRed w-4 h-4" value="US C1/D / Schengen Visa" />
+                </label>
+                <label class="flex items-center justify-between p-3.5 rounded-xl bg-offwhite border border-hairline cursor-pointer sm:col-span-2">
+                  <span class="text-xs font-semibold text-ink">OPITO / BOSIET / FOET (For Offshore Rigs)</span>
+                  <input type="checkbox" class="doc-toggle accent-sssiRed w-4 h-4" value="OPITO / BOSIET" />
+                </label>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" onclick="goWizardStep(1)" class="px-4 py-2.5 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs">
+                &larr; Back
+              </button>
+              <button type="button" onclick="goWizardStep(3)" class="px-6 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all flex items-center gap-2">
+                <span>Continue to Contact &amp; CV</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Contact & 1-Tap CV Upload -->
+          <div id="wizard-step-3" class="hidden space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="wiz-name" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">Full Name *</label>
+                <input id="wiz-name" type="text" placeholder="e.g., Capt. Juan Dela Cruz" class="w-full px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-xs text-ink focus:outline-none focus:border-sssiRed" />
+              </div>
+              <div>
+                <label for="wiz-phone" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">WhatsApp / Mobile Number *</label>
+                <input id="wiz-phone" type="tel" placeholder="+63 9XX XXX XXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-xs text-ink focus:outline-none focus:border-sssiRed" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="wiz-email" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">Email Address *</label>
+                <input id="wiz-email" type="email" placeholder="seafarer@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-xs text-ink focus:outline-none focus:border-sssiRed" />
+              </div>
+            </div>
+
+            <!-- Simulated 1-Tap CV Upload -->
+            <div class="p-4 rounded-xl bg-offwhite border border-dashed border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-white border border-hairline flex items-center justify-center text-sssiRed shrink-0">
+                  <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div id="cv-upload-label" class="text-xs font-bold text-ink">Attach CV / Sea Service Record (Optional)</div>
+                  <div id="cv-upload-sub" class="text-[11px] text-muted">PDF or JPG from your phone (Max 5MB)</div>
+                </div>
+              </div>
+              <button type="button" onclick="simulateCvUpload()" class="px-4 py-2 rounded-xl bg-white hover:bg-stone border border-hairline text-xs font-semibold text-ink shrink-0">
+                1-Tap Upload PDF
+              </button>
+            </div>
+
+            <div id="wizard-err-3" class="hidden text-xs font-semibold text-sssiRed bg-sssiRedTint border border-sssiRedBorder rounded-lg px-3 py-2">
+              Please fill in your Full Name, WhatsApp/Mobile Number, and Email Address.
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" onclick="goWizardStep(2)" class="px-4 py-2.5 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs">
+                &larr; Back
+              </button>
+              <button type="button" onclick="goWizardStep(4)" class="px-6 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all flex items-center gap-2">
+                <span>Review &amp; Consent</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 4: Review & 2026 DMW / RA 10173 Consent -->
+          <div id="wizard-step-4" class="hidden space-y-5">
+            <div class="p-4 rounded-xl bg-offwhite border border-hairline space-y-2 text-xs">
+              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-sssiRed mb-1">Application Summary</div>
+              <div class="flex justify-between gap-2"><span class="text-muted">Rank:</span><strong id="rev-rank" class="text-ink">-</strong></div>
+              <div class="flex justify-between gap-2"><span class="text-muted">Primary Vessel:</span><strong id="rev-vessel" class="text-ink">-</strong></div>
+              <div class="flex justify-between gap-2"><span class="text-muted">Availability:</span><strong id="rev-avail" class="text-ink">-</strong></div>
+              <div class="flex justify-between gap-2"><span class="text-muted">Documents:</span><strong id="rev-docs" class="text-ink text-right">-</strong></div>
+              <div class="flex justify-between gap-2"><span class="text-muted">Applicant:</span><strong id="rev-contact" class="text-ink text-right">-</strong></div>
+            </div>
+
+            <!-- Mandatory UNCHECKED-by-default Consent Checkbox -->
+            <label class="flex items-start gap-3 p-4 rounded-xl bg-sssiRedTint/50 border border-sssiRedBorder cursor-pointer">
+              <input id="wiz-consent" type="checkbox" class="mt-0.5 w-4 h-4 accent-sssiRed shrink-0" />
+              <span class="text-xs text-ink leading-relaxed">
+                <strong>2026 DMW &amp; Data Privacy Act (RA 10173) Consent:</strong> I voluntarily submit my sea-service details to Sea Sunshine Shipping, Inc. for crew pooling and principal presentation. I understand SSSI charges <strong>zero placement fees</strong> (RA 12021 Sec. 31) and I may contact the Data Protection Officer via our
+                <button type="button" onclick="openDossierModal()" class="text-sssiRed underline font-semibold">DPO Compliance Dossier</button>.
+              </span>
+            </label>
+
+            <div id="wizard-err-4" class="hidden text-xs font-semibold text-sssiRed bg-sssiRedTint border border-sssiRedBorder rounded-lg px-3 py-2">
+              You must check the Data Privacy Act (RA 10173) consent box before submitting.
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" onclick="goWizardStep(3)" class="px-4 py-2.5 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs">
+                &larr; Back
+              </button>
+              <button type="button" onclick="submitSeafarerWizard()" class="px-6 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all flex items-center gap-2 shadow-xs">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Submit to SSSI Standby Pool</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- CONFIRMATION SCREEN -->
+          <div id="wizard-success" class="hidden text-center py-6 space-y-4">
+            <div class="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+              <i data-lucide="check" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <div class="font-mono text-xs font-bold uppercase tracking-wider text-emeraldLive">CRM Entry Confirmed</div>
+              <h3 class="font-display font-bold text-xl text-ink mt-1">Welcome to the SSSI Standby Pool</h3>
+              <p class="text-xs text-muted mt-1.5 max-w-md mx-auto">
+                Your profile has been tagged for our Manila Recruitment Desk. Save your Reference ID below for faster verification.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-offwhite border border-hairline font-mono text-sm font-bold text-sssiRed">
+              <span id="wiz-ref-id">SSSI-2026-8492</span>
+              <button type="button" onclick="copyCurrentRefId()" class="text-xs text-ink hover:text-sssiRed" title="Copy Reference ID">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a id="wiz-wa-handoff" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Message Recruitment Desk on WhatsApp</span>
+              </a>
+              <button type="button" onclick="resetSeafarerWizard()" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs">
+                Submit Another Application
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. MARINA & DMW COMPLIANCE HUB + NEWSLETTER (#insights)
+    ========================================================== -->
+    <section id="insights" class="py-16 bg-offwhite">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-sssiRed"></span>
+              <span>Regulatory Intelligence &amp; Owned Briefings</span>
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+              MARINA &amp; DMW Compliance Hub
+            </h2>
+          </div>
+
+          <!-- Filterable Tabs -->
+          <div class="inline-flex bg-stone p-1 rounded-xl border border-hairline self-start md:self-auto">
+            <button type="button" onclick="filterInsights('All', this)" class="insight-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-sssiRed shadow-2xs transition-all">All Briefs</button>
+            <button type="button" onclick="filterInsights('Principals', this)" class="insight-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink transition-all">For Principals</button>
+            <button type="button" onclick="filterInsights('Seafarers', this)" class="insight-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink transition-all">For Seafarers</button>
+          </div>
+        </div>
+
+        <!-- 4 Regulatory Briefs Grid -->
+        <div id="insights-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          <!-- Card 1 -->
+          <article data-audience="Seafarers" class="insight-card bg-white rounded-2xl border border-hairline p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-stone text-ink">For Seafarers</span>
+                <span class="font-mono text-[10px] text-subtle">MARINA COC/COP</span>
+              </div>
+              <h3 class="font-display font-bold text-sm text-ink leading-snug">Updated MARINA COC &amp; COP Revalidation Guidelines</h3>
+              <p class="text-xs text-muted mt-2 leading-relaxed">Streamlined digital authentication and safety refresher timelines for deck and engine officers renewing before embarkation.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">Updated Q4 2026</div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-audience="Principals" class="insight-card bg-white rounded-2xl border border-hairline p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-sssiRedTint text-sssiRed border border-sssiRedBorder">For Principals</span>
+                <span class="font-mono text-[10px] text-subtle">2026 DMW Rules</span>
+              </div>
+              <h3 class="font-display font-bold text-sm text-ink leading-snug">Leveraging the 150-Day Provisional Accreditation</h3>
+              <p class="text-xs text-muted mt-2 leading-relaxed">How European and Singaporean ship managers onboard a Manila manning partner and deploy trial crews without multi-month lag.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">Effective July 2026</div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-audience="Seafarers" class="insight-card bg-white rounded-2xl border border-hairline p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-stone text-ink">For Seafarers</span>
+                <span class="font-mono text-[10px] text-subtle">RA 12021</span>
+              </div>
+              <h3 class="font-display font-bold text-sm text-ink leading-snug">Magna Carta of Filipino Seafarers: Your Rights</h3>
+              <p class="text-xs text-muted mt-2 leading-relaxed">Key protections under RA 12021 including zero placement fees (Sec. 31), 80% monthly allotment, and transparent medical protocols.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">Statutory Advisory</div>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-audience="Principals" class="insight-card bg-white rounded-2xl border border-hairline p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-sssiRedTint text-sssiRed border border-sssiRedBorder">For Principals</span>
+                <span class="font-mono text-[10px] text-subtle">Dry-Bulk PSC</span>
+              </div>
+              <h3 class="font-display font-bold text-sm text-ink leading-snug">Cutting Dry-Bulk PSC Deficiencies via Pre-Vetting</h3>
+              <p class="text-xs text-muted mt-2 leading-relaxed">Why ISO 9001 crew due diligence and RightShip-focused pre-departure briefings reduce off-hire and P&amp;I exposure.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">Fleet Operations Brief</div>
+          </article>
+        </div>
+
+        <!-- Owned Newsletter Subscription Card -->
+        <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-2xs">
+          <div class="max-w-xl">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed mb-1.5">Bi-Weekly Owned Briefing</div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-ink">Manila Crewing &amp; MARINA Compliance Brief</h3>
+            <p class="text-xs sm:text-sm text-muted mt-1">
+              Get live anonymized officer availability snapshots, DMW accreditation updates, and MARINA circulars delivered straight to your inbox.
+            </p>
+          </div>
+          <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="w-full lg:w-auto flex flex-col sm:flex-row gap-2.5">
+            <input id="newsletter-email" type="email" required placeholder="fleet.manager@shippingco.com" class="w-full sm:w-72 px-4 py-2.5 rounded-xl bg-offwhite border border-hairline text-xs text-ink focus:outline-none focus:border-sssiRed" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all shrink-0">
+              Subscribe Free
+            </button>
+          </form>
+          <div id="newsletter-success" class="hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Subscribed to the Manila Crewing &amp; MARINA Brief!</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       9. THREE-TIER COMPLIANCE & CERTIFICATION SHOWCASE FOOTER
+  ========================================================== -->
+  <footer id="compliance-footer" class="bg-stone text-muted pt-16 pb-24 lg:pb-14 border-t border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- TIER 1: VERIFIED ACCREDITATIONS & REGULATORY COMPLIANCE PANEL -->
+      <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 sm:p-8 lg:p-10 shadow-xs mb-14">
+        <!-- Tier 1 Header & Action Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-7 mb-7 border-b border-hairline">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-sssiRed"></span>
+              <span>Audit-Grade Credentials &amp; Regulatory Standing</span>
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+              Verified Accreditations &amp; Regulatory Compliance
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="copyAllRegNumbers()" class="px-4 py-2.5 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs transition-all flex items-center gap-2">
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-muted"></i>
+              <span>Copy All Reg. Numbers</span>
+            </button>
+            <button type="button" onclick="openDossierModal()" class="px-4 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all flex items-center gap-2 shadow-2xs">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>Inspect Full Audit Dossier</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tier 1 Asymmetric 2-Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+
+          <!-- Left Column: Faithful Inline SVG GlobalGROUP ISO 9001 + UKAS 5965 -->
+          <div onclick="openDossierModal()" class="lg:col-span-5 bg-offwhite hover:bg-white border border-hairline hover:border-sssiRedBorder rounded-xl p-6 transition-all cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="bg-white rounded-xl border border-hairline p-4 flex items-center justify-center shadow-2xs mb-5">
+                <svg class="w-full max-w-[300px] h-auto" viewBox="0 0 360 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GlobalGROUP ISO 9001 and UKAS Management Systems 5965 Registration No. 53Q19771">
+                  <!-- Outer Dark Navy-Slate Frame -->
+                  <rect x="8" y="8" width="344" height="206" fill="#FFFFFF" stroke="#2C2E4A" stroke-width="4.5" />
+                  <!-- Left Mark: GlobalGROUP Circle + Stylized G (6 white blocks + 1 orange middle-left block) -->
+                  <g>
+                    <circle cx="100" cy="88" r="66" fill="#2C2E4A" />
+                    <rect x="68" y="34" width="28" height="46" fill="#FFFFFF" />
+                    <rect x="100" y="34" width="28" height="28" fill="#FFFFFF" />
+                    <rect x="68" y="84" width="28" height="28" fill="#F29120" />
+                    <rect x="100" y="84" width="28" height="28" fill="#FFFFFF" />
+                    <rect x="68" y="116" width="28" height="28" fill="#FFFFFF" />
+                    <rect x="100" y="116" width="28" height="28" fill="#FFFFFF" />
+                    <text x="150" y="32" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#2C2E4A">&reg;</text>
+                    <text x="100" y="177" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" letter-spacing="-0.5">
+                      <tspan fill="#2C2E4A">global</tspan><tspan fill="#F29120">group</tspan>
+                    </text>
+                    <line x1="34" y1="184" x2="166" y2="184" stroke="#6B7280" stroke-width="1.8" />
+                    <text x="100" y="203" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0.8" fill="#4B5563">ISO 9001</text>
+                  </g>
+                  <!-- Right Mark: UKAS Management Systems 5965 -->
+                  <g>
+                    <rect x="200" y="22" width="134" height="162" fill="#2C2E4A" />
+                    <!-- White UKAS Crown -->
+                    <g stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="267" y1="30" x2="267" y2="38" />
+                      <line x1="263" y1="34" x2="271" y2="34" />
+                      <path d="M245 58 C242 44, 255 38, 267 44 C279 38, 292 44, 289 58" />
+                      <path d="M251 58 C252 46, 261 42, 267 46 C273 42, 282 46, 283 58" />
+                      <rect x="247" y="58" width="40" height="7" rx="1.5" fill="#FFFFFF" stroke="none" />
+                      <circle cx="249" cy="48" r="1.4" fill="#FFFFFF" stroke="none" />
+                      <circle cx="256" cy="42" r="1.4" fill="#FFFFFF" stroke="none" />
+                      <circle cx="278" cy="42" r="1.4" fill="#FFFFFF" stroke="none" />
+                      <circle cx="285" cy="48" r="1.4" fill="#FFFFFF" stroke="none" />
+                    </g>
+                    <!-- White UKAS Checkmark -->
+                    <polygon points="242,84 261,105 301,56 301,75 261,126 242,104" fill="#FFFFFF" />
+                    <text x="267" y="152" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" letter-spacing="2.5" fill="#FFFFFF">UKAS</text>
+                    <text x="267" y="167" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="600" letter-spacing="0.6" fill="#FFFFFF">MANAGEMENT</text>
+                    <text x="267" y="179" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="600" letter-spacing="0.6" fill="#FFFFFF">SYSTEMS</text>
+                    <text x="267" y="205" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1" fill="#2C2E4A">5965</text>
+                  </g>
+                  <!-- Outside Bottom Frame: REGISTRATION NO. 53Q19771 -->
+                  <text x="180" y="239" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="1.2" fill="#0F1C26">REGISTRATION NO. 53Q19771</text>
+                </svg>
+              </div>
+
+              <!-- Structured Audit Metadata -->
+              <div class="space-y-2 text-xs">
+                <div class="flex items-center justify-between gap-2 pb-2 border-b border-hairline">
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-subtle">Audit Status</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[10px] font-bold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Active &amp; Audited
+                  </span>
+                </div>
+                <div class="flex items-start justify-between gap-3">
+                  <span class="text-muted shrink-0">Scope:</span>
+                  <span class="font-semibold text-ink text-right">Recruitment, Training &amp; Deployment of Filipino Seafarers</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-muted shrink-0">Standard:</span>
+                  <span class="font-semibold text-ink text-right">ISO 9001:2015</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-muted shrink-0">Accreditation Body:</span>
+                  <span class="font-semibold text-ink text-right">UKAS 5965 (GlobalGROUP)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 2x2 Clickable Statutory Compliance Cards -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Card 1 -->
+            <div onclick="openDossierModal()" class="bg-offwhite hover:bg-white border border-hairline hover:border-sssiRedBorder rounded-xl p-5 transition-all cursor-pointer group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-sssiRedTint text-sssiRed border border-sssiRedBorder">POEA-043-SB-060221-R-MLC</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-sssiRed"></i>
+                </div>
+                <h3 class="font-display font-bold text-sm text-ink">DMW / POEA License</h3>
+                <p class="text-xs text-muted mt-2 leading-relaxed">Licensed Philippine Seabased Manning Agency in full good standing under 2026 DMW Seabased Rules &amp; 150-day provisional accreditation.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">Inspect Credential &rarr;</div>
+            </div>
+
+            <!-- Card 2 -->
+            <div onclick="openDossierModal()" class="bg-offwhite hover:bg-white border border-hairline hover:border-sssiRedBorder rounded-xl p-5 transition-all cursor-pointer group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-white text-ink border border-hairline">MLC 2006 &bull; IMO STCW</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-sssiRed"></i>
+                </div>
+                <h3 class="font-display font-bold text-sm text-ink">MLC 2006 &amp; IMO STCW</h3>
+                <p class="text-xs text-muted mt-2 leading-relaxed">100% Convention Compliant Seafarer Recruitment &amp; Placement Service (SRPS) enforcing officer verification and PSC-ready crew docs.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">Inspect Credential &rarr;</div>
+            </div>
+
+            <!-- Card 3 -->
+            <div onclick="openDossierModal()" class="bg-offwhite hover:bg-white border border-hairline hover:border-sssiRedBorder rounded-xl p-5 transition-all cursor-pointer group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-white text-ink border border-hairline">MARINA MC DS-2020-02</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-sssiRed"></i>
+                </div>
+                <h3 class="font-display font-bold text-sm text-ink">MARINA Regulatory Tracking</h3>
+                <p class="text-xs text-muted mt-2 leading-relaxed">Continuous MARINA Memorandum Circular compliance, COC/COP revalidation audits, and accredited safety training verification.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">Inspect Credential &rarr;</div>
+            </div>
+
+            <!-- Card 4 -->
+            <div onclick="openDossierModal()" class="bg-offwhite hover:bg-white border border-hairline hover:border-sssiRedBorder rounded-xl p-5 transition-all cursor-pointer group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-white text-ink border border-hairline">RA 12021 &bull; RA 10173</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-sssiRed"></i>
+                </div>
+                <h3 class="font-display font-bold text-sm text-ink">RA 12021 &amp; RA 10173</h3>
+                <p class="text-xs text-muted mt-2 leading-relaxed">Full Magna Carta of Filipino Seafarers welfare compliance plus registered Data Protection Officer (DPO) privacy governance.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">Inspect Credential &rarr;</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TIER 2: CORPORATE DIRECTORY (4 COLUMNS) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
+        <!-- Col 1: Full Stacked Official SSSI SVG Logo & Heritage -->
+        <div class="space-y-3">
+          <a href="#top" class="inline-block">
+            <svg class="h-20 w-auto" viewBox="0 0 240 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sea Sunshine Shipping Inc.">
+              <circle cx="128" cy="24" r="18" fill="#A80000" />
+              <path d="M22 61 L42 61 L42 38 L50 38 L53 33 L62 33 L62 66 L192 66 L197 61 L219 61 L199 81 L39 81 Z" stroke="#0F1C26" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />
+              <rect x="74" y="49" width="21" height="17" stroke="#0F1C26" stroke-width="3" stroke-linejoin="round" />
+              <rect x="103" y="49" width="21" height="17" stroke="#0F1C26" stroke-width="3" stroke-linejoin="round" />
+              <rect x="132" y="49" width="21" height="17" stroke="#0F1C26" stroke-width="3" stroke-linejoin="round" />
+              <rect x="161" y="49" width="21" height="17" stroke="#0F1C26" stroke-width="3" stroke-linejoin="round" />
+              <text x="120" y="103" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="18" font-weight="600" fill="#A80000" letter-spacing="-0.2">Sea Sunshine Shipping Inc.</text>
+            </svg>
+          </a>
+          <p class="text-xs italic text-ink font-medium leading-relaxed">
+            &ldquo;Our experience, your advantage &amp; from here you&rsquo;re almost there.&rdquo;
+          </p>
+          <p class="text-xs text-muted leading-relaxed">
+            Over 21 years of ISO 9001-certified maritime manning in Manila, backed by tenured industry pioneers.
+          </p>
+        </div>
+
+        <!-- Col 2: Manila Headquarters -->
+        <div class="space-y-2.5 text-xs">
+          <div class="font-mono text-ink font-bold uppercase tracking-wider mb-3">Manila Headquarters</div>
+          <p class="text-ink leading-relaxed font-medium">
+            3rd Floor Delgado Building,<br />
+            637 Bonifacio Drive, Port Area,<br />
+            Manila, Philippines 1018
+          </p>
+          <div class="pt-1 font-mono text-[11px] text-subtle">
+            Mon–Fri: 08:00 – 17:00 PHT<br />
+            24/7 Principal Emergency Desk
+          </div>
+        </div>
+
+        <!-- Col 3: Direct Contacts -->
+        <div class="space-y-2.5 text-xs">
+          <div class="font-mono text-ink font-bold uppercase tracking-wider mb-3">Direct Contacts</div>
+          <div class="font-mono text-[11px] space-y-1.5">
+            <div><span class="text-ink font-semibold">Landlines:</span><br />+632-8-400-1013 / +632-8-400-6074 / +632-8-523-0599</div>
+            <div><span class="text-ink font-semibold">Mobile:</span><br />+63960-840-7698 (Smart)<br />+63906-358-1761 (Globe)</div>
+            <div class="pt-1">
+              <a href="mailto:manning@seasunshineshipping.com.ph" class="text-sssiRed hover:underline block">manning@seasunshineshipping.com.ph</a>
+              <a href="mailto:apply@seasunshineshipping.com.ph" class="text-ink hover:underline block mt-0.5">apply@seasunshineshipping.com.ph</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 4: Navigation Links -->
+        <div class="space-y-2.5 text-xs">
+          <div class="font-mono text-ink font-bold uppercase tracking-wider mb-3">Platform Navigation</div>
+          <ul class="space-y-2 font-medium">
+            <li><a href="#top" class="hover:text-sssiRed transition-colors">Principals Overview</a></li>
+            <li><a href="#crew-matrix" class="hover:text-sssiRed transition-colors">Live Standby Crew Matrix</a></li>
+            <li><a href="#fleet-waves" class="hover:text-sssiRed transition-colors">Fleet Specialization Waves</a></li>
+            <li><a href="#apply" class="hover:text-sssiRed transition-colors">Seafarer 2-Min Application</a></li>
+            <li><a href="#insights" class="hover:text-sssiRed transition-colors">MARINA &amp; DMW Hub</a></li>
+            <li><button type="button" onclick="openDossierModal()" class="text-sssiRed hover:underline font-semibold">Inspect Audit Dossier</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TIER 3: STATUTORY LEGAL STRIP -->
+      <div class="pt-6 border-t border-hairline flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs">
+        <div class="space-y-1">
+          <div class="text-ink font-semibold">&copy; 2026 Sea Sunshine Shipping, Inc. All rights reserved.</div>
+          <div class="font-mono text-[11px] text-subtle">POEA-043-SB-060221-R-MLC &bull; ISO 9001: 53Q19771 &bull; UKAS 5965</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted">
+          <span class="font-semibold text-ink">RA 12021 Sec. 31: No placement fee shall be charged to any Filipino seafarer</span>
+          <span class="text-hairline hidden sm:inline">|</span>
+          <button type="button" onclick="openDossierModal()" class="text-sssiRed hover:underline font-semibold">RA 10173 Data Privacy Policy &amp; DPO Contact</button>
+          <span class="text-hairline hidden sm:inline">|</span>
+          <span>2026 DMW In-House Recruitment Disclosure</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       10. GEO-SMART FLOATING DARK SOCIAL CONCIERGE
+  ========================================================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end">
+    <!-- Popover -->
+    <div id="concierge-popover" class="hidden mb-3 w-[320px] sm:w-[350px] bg-white rounded-2xl border border-hairline shadow-2xl overflow-hidden">
+      <div class="px-4 py-3.5 bg-offwhite border-b border-hairline flex items-center justify-between">
+        <div>
+          <div class="font-display font-bold text-sm text-ink">SSSI Live Crewing Desk</div>
+          <div class="font-mono text-[10px] text-emeraldLive flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Online &bull; Sub-1-Hour SLA
+          </div>
+        </div>
+        <button type="button" onclick="toggleConcierge()" class="text-muted hover:text-ink p-1" aria-label="Close Crewing Desk">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- 3 Geo/Audience Tabs -->
+      <div class="grid grid-cols-3 border-b border-hairline bg-stone/50 text-[11px] font-semibold">
+        <button type="button" id="tab-eu" onclick="switchConciergeTab('eu')" class="py-2.5 text-sssiRed border-b-2 border-sssiRed bg-white">EU / UK / GR</button>
+        <button type="button" id="tab-asia" onclick="switchConciergeTab('asia')" class="py-2.5 text-muted hover:text-ink">China / SG</button>
+        <button type="button" id="tab-seafarer" onclick="switchConciergeTab('seafarer')" class="py-2.5 text-muted hover:text-ink">Seafarer Desk</button>
+      </div>
+
+      <!-- Tab 1: EU / UK / Greece (WhatsApp Business) -->
+      <div id="panel-eu" class="p-4 space-y-3 text-xs">
+        <p class="text-muted leading-relaxed">
+          Direct line to our <strong class="text-ink">Head of Operations</strong> for Greece, UK, and European ship managers requesting CVs, manning fees, or 150-day DMW onboarding.
+        </p>
+        <a href="https://wa.me/639608407698?text=Hi%20SSSI%20Operations%2C%20I%20am%20inquiring%20about%20vetted%20Filipino%20crews%20for%20our%20fleet." target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center justify-center gap-2 transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Chat on WhatsApp Business</span>
+        </a>
+      </div>
+
+      <!-- Tab 2: China / SG (WeChat QR + 1-Click Copy) -->
+      <div id="panel-asia" class="hidden p-4 space-y-3 text-xs text-center">
+        <p class="text-muted text-left leading-relaxed">
+          Scan our official Manila Operations WeChat QR or copy our ID for immediate Singapore &amp; China principal inquiries.
+        </p>
+        <!-- Clean Inline SVG WeChat QR Code -->
+        <div class="inline-block p-2.5 bg-offwhite border border-hairline rounded-xl">
+          <svg class="w-28 h-28 mx-auto" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SSSI Manila Operations WeChat QR">
+            <rect width="100" height="100" fill="#FFFFFF" />
+            <rect x="8" y="8" width="24" height="24" stroke="#0F1C26" stroke-width="5" />
+            <rect x="15" y="15" width="10" height="10" fill="#0F1C26" />
+            <rect x="68" y="8" width="24" height="24" stroke="#0F1C26" stroke-width="5" />
+            <rect x="75" y="15" width="10" height="10" fill="#0F1C26" />
+            <rect x="8" y="68" width="24" height="24" stroke="#0F1C26" stroke-width="5" />
+            <rect x="15" y="75" width="10" height="10" fill="#0F1C26" />
+            <rect x="40" y="10" width="8" height="8" fill="#0F1C26" />
+            <rect x="52" y="18" width="8" height="8" fill="#0F1C26" />
+            <rect x="40" y="34" width="10" height="10" fill="#A80000" />
+            <rect x="54" y="40" width="8" height="14" fill="#0F1C26" />
+            <rect x="12" y="44" width="14" height="8" fill="#0F1C26" />
+            <rect x="34" y="52" width="12" height="8" fill="#0F1C26" />
+            <rect x="68" y="46" width="20" height="8" fill="#0F1C26" />
+            <rect x="44" y="68" width="10" height="10" fill="#0F1C26" />
+            <rect x="62" y="64" width="12" height="12" fill="#0F1C26" />
+            <rect x="78" y="76" width="14" height="14" fill="#0F1C26" />
+            <rect x="44" y="84" width="18" height="8" fill="#0F1C26" />
+          </svg>
+        </div>
+        <button type="button" onclick="copyTextWithToast('SSSI_Manila_Ops', 'WeChat ID')" class="w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-slate-800 text-white font-mono text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copy WeChat ID (SSSI_Manila_Ops)</span>
+        </button>
+      </div>
+
+      <!-- Tab 3: Seafarer Desk (Isolated B2C Queue) -->
+      <div id="panel-seafarer" class="hidden p-4 space-y-3 text-xs">
+        <p class="text-muted leading-relaxed">
+          Dedicated <strong class="text-ink">Filipino Seafarer Recruitment Queue</strong> for document verification, standby pool status, and cadetship inquiries.
+        </p>
+        <a href="https://wa.me/639063581761?text=Hi%20SSSI%20Recruitment%20Desk%2C%20I%20would%20like%20to%20join%20the%20standby%20crew%20pool." target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold flex items-center justify-center gap-2 transition-colors">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Message Recruitment WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Floating Trigger Button -->
+    <button type="button" onclick="toggleConcierge()" class="px-4 py-3 rounded-full bg-white hover:bg-offwhite border border-hairline shadow-xl text-ink font-semibold text-xs flex items-center gap-2.5 transition-all">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+      </span>
+      <span>Crewing Desk</span>
+      <i data-lucide="message-square" class="w-4 h-4 text-sssiRed"></i>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: B2B RFQ MODAL (REQUEST ANONYMIZED CVs)
+  ========================================================== -->
+  <div id="rfq-modal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-hairline max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-offwhite border-b border-hairline flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <!-- Compact Official SSSI SVG Badge -->
+          <svg class="h-7 w-auto shrink-0" viewBox="0 0 116 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="62" cy="14" r="10.5" fill="#A80000" />
+            <path d="M6 37 L18 37 L18 22 L23 22 L25 19 L31 19 L31 40 L98 40 L101 37 L112 37 L101 49 L16 49 Z" stroke="#0F1C26" stroke-width="2.6" stroke-linejoin="round" />
+            <rect x="37" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" />
+            <rect x="52" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" />
+            <rect x="67" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" />
+            <rect x="82" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" />
+          </svg>
+          <div>
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-sssiRed">B2B Principal Desk</div>
+            <h3 class="font-display font-bold text-base text-ink">Request Anonymized CVs</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeRfqModal()" class="text-muted hover:text-ink p-1" aria-label="Close RFQ Modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="rfq-form" onsubmit="submitRfqForm(event)" class="p-5 space-y-4 text-xs">
+        <div class="p-3 rounded-xl bg-sssiRedTint border border-sssiRedBorder flex items-center justify-between gap-2">
+          <span class="text-muted font-medium">Selected Crew:</span>
+          <span id="rfq-selected-crew" class="font-mono font-bold text-sssiRed">SSSI-BK-104 &bull; Master</span>
+        </div>
+
+        <div>
+          <label for="rfq-name" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">Your Name *</label>
+          <input id="rfq-name" type="text" required placeholder="e.g., Nikos Papadopoulos" class="w-full px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-xs text-ink focus:outline-none focus:border-sssiRed" />
+        </div>
+
+        <div>
+          <label for="rfq-company" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">Company &amp; Fleet Size *</label>
+          <input id="rfq-company" type="text" required placeholder="e.g., Aegean Bulk Management (12 Vessels)" class="w-full px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-xs text-ink focus:outline-none focus:border-sssiRed" />
+        </div>
+
+        <div>
+          <label for="rfq-channel" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">Preferred Delivery Channel</label>
+          <select id="rfq-channel" class="w-full px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-xs font-semibold text-ink focus:outline-none focus:border-sssiRed">
+            <option value="WhatsApp (EU / UK / Greece)">WhatsApp Business (EU / UK / Greece)</option>
+            <option value="WeChat (China / Singapore)">WeChat (China / Singapore)</option>
+            <option value="Email (PDF Dossier)">Direct Email (PDF Dossier)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all shadow-xs">
+          Send Anonymized CVs (&lt; 45 Min SLA)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: VIDEO PREVIEW MODAL
+  ========================================================== -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-hairline max-w-2xl w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-offwhite border-b border-hairline flex items-center justify-between">
+        <div>
+          <div id="video-modal-duration" class="font-mono text-[10px] font-bold uppercase text-sssiRed">2:45 &bull; SSSI Official Channel</div>
+          <h3 id="video-modal-title" class="font-display font-bold text-base text-ink">Video Title</h3>
+        </div>
+        <button type="button" onclick="closeVideoModal()" class="text-muted hover:text-ink p-1" aria-label="Close Video Modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="aspect-video bg-ink flex flex-col items-center justify-center p-6 text-center text-white">
+        <div class="w-16 h-16 rounded-full bg-sssiRed/90 flex items-center justify-center mb-4">
+          <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+        </div>
+        <p id="video-modal-desc" class="text-xs sm:text-sm text-slate-200 max-w-md leading-relaxed"></p>
+        <div class="mt-4 font-mono text-[10px] text-slate-400">In-House Verified SSSI Media &bull; Hosted on Official YouTube Channel</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: VENDOR ONBOARDING & AUDIT DOSSIER MODAL
+  ========================================================== -->
+  <div id="dossier-modal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-hairline max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-offwhite border-b border-hairline flex items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed">Principal Vendor Onboarding &amp; Audit Proof</div>
+          <h3 class="font-display font-bold text-lg text-ink">Compliance &amp; Verification Dossier</h3>
+        </div>
+        <button type="button" onclick="closeDossierModal()" class="text-muted hover:text-ink p-1" aria-label="Close Dossier Modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto custom-scroll space-y-3 text-xs">
+        <p class="text-muted leading-relaxed">
+          Copy any verified registration code below for international ship management vendor onboarding, P&amp;I audits, or DMW accreditation checks.
+        </p>
+
+        <div class="p-4 rounded-xl bg-offwhite border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-display font-bold text-sm text-ink">ISO 9001:2015 Quality Management System</div>
+            <div class="text-muted mt-0.5">GlobalGROUP &bull; UKAS Management Systems 5965</div>
+          </div>
+          <button type="button" onclick="copyTextWithToast('53Q19771', 'ISO 9001 Reg. No.')" class="self-start sm:self-center shrink-0 px-3 py-2 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline font-mono text-[11px] font-bold text-sssiRed transition-all flex items-center gap-1.5">
+            <span>53Q19771</span><i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div class="p-4 rounded-xl bg-offwhite border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-display font-bold text-sm text-ink">DMW / POEA Regular Manning License</div>
+            <div class="text-muted mt-0.5">Department of Migrant Workers &bull; 150-Day Provisional Ready</div>
+          </div>
+          <button type="button" onclick="copyTextWithToast('POEA-043-SB-060221-R-MLC', 'DMW/POEA License')" class="self-start sm:self-center shrink-0 px-3 py-2 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline font-mono text-[11px] font-bold text-ink transition-all flex items-center gap-1.5">
+            <span>POEA-043-SB-060221-R-MLC</span><i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div class="p-4 rounded-xl bg-offwhite border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-display font-bold text-sm text-ink">MARINA Regulatory Tracking</div>
+            <div class="text-muted mt-0.5">Maritime Industry Authority &bull; COC/COP &amp; Safety Audits</div>
+          </div>
+          <button type="button" onclick="copyTextWithToast('MARINA MC DS-2020-02', 'MARINA Code')" class="self-start sm:self-center shrink-0 px-3 py-2 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline font-mono text-[11px] font-bold text-ink transition-all flex items-center gap-1.5">
+            <span>MARINA MC DS-2020-02</span><i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div class="p-4 rounded-xl bg-offwhite border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-display font-bold text-sm text-ink">RA 12021 &amp; Data Privacy Act (RA 10173)</div>
+            <div class="text-muted mt-0.5">Zero Placement Fee &bull; Registered Data Protection Officer</div>
+          </div>
+          <button type="button" onclick="copyTextWithToast('dpo@seasunshineshipping.com.ph', 'DPO Email')" class="self-start sm:self-center shrink-0 px-3 py-2 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline font-mono text-[11px] font-bold text-ink transition-all flex items-center gap-1.5">
+            <span>dpo@seasunshineshipping.com.ph</span><i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-offwhite border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="copyAllRegNumbers()" class="px-4 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs flex items-center gap-2">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copy All Reg. Numbers</span>
+        </button>
+        <button type="button" onclick="closeDossierModal()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-xs">
+          Close Dossier
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+  ========================================================== -->
+  <div id="toast" class="hidden fixed bottom-20 right-5 z-50 bg-ink text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: ALL INTERACTIONS & STATE
+  ========================================================== -->
+  <script>
+    // 1. LIVE ANONYMIZED STANDBY CREW DATASET (16 ZERO-TANKER ROWS)
+    const crewData = [
+      { id: 'SSSI-BK-104', rank: 'Master', dept: 'Deck Officers', senior: true, vessel: 'Bulk / Capesize', exp: 'Capesize 180K DWT (8 yrs)', certs: 'STCW II/2, ECDIS, US C1/D, RightShip', score: 98, avail: 'Immediate' },
+      { id: 'SSSI-BK-108', rank: 'Chief Officer', dept: 'Deck Officers', senior: true, vessel: 'Bulk / Capesize', exp: 'Kamsarmax / Panamax (6 yrs)', certs: 'STCW II/2, Grain Stability, Schengen', score: 97, avail: '< 14 Days' },
+      { id: 'SSSI-CT-119', rank: 'Chief Engineer', dept: 'Engine Officers', senior: true, vessel: 'Container', exp: '14,000 TEU MAN B&W ME-C', certs: 'STCW III/2, High Voltage, US C1/D', score: 99, avail: 'Immediate' },
+      { id: 'SSSI-CT-124', rank: '2nd Engineer', dept: 'Engine Officers', senior: true, vessel: 'Container', exp: '8,500 TEU RT-flex (5 yrs)', certs: 'STCW III/2, ERM, Reefer Systems', score: 96, avail: '< 14 Days' },
+      { id: 'SSSI-CC-142', rank: 'Chief Officer', dept: 'Deck Officers', senior: true, vessel: 'Car Carrier', exp: '6,500 CEU PCTC (5 yrs)', certs: 'STCW II/2, Ro-Ro Lashing, US C1/D', score: 97, avail: 'Immediate' },
+      { id: 'SSSI-WC-155', rank: '2nd Engineer', dept: 'Engine Officers', senior: true, vessel: 'Wood Chip', exp: '60K DWT Wood Chip Carrier', certs: 'STCW III/2, Crane Hydraulics, Japanese Principal', score: 95, avail: '< 14 Days' },
+      { id: 'SSSI-GC-161', rank: 'Master', dept: 'Deck Officers', senior: true, vessel: 'General Cargo', exp: 'Multipurpose Heavy Lift 28K DWT', certs: 'STCW II/2, Heavy Lift, Schengen Visa', score: 97, avail: '30 Days' },
+      { id: 'SSSI-OF-208', rank: 'Chief Engineer', dept: 'Engine Officers', senior: true, vessel: 'Offshore Rigs', exp: 'Jack-Up Drilling Rig (7 yrs)', certs: 'STCW III/2, OPITO, BOSIET, FOET, OGUK', score: 99, avail: 'Immediate' },
+      { id: 'SSSI-OF-214', rank: 'ETO', dept: 'Engine Officers', senior: true, vessel: 'Offshore Rigs', exp: 'Semi-Submersible / DP3 (6 yrs)', certs: 'STCW III/6, OPITO, HUET, High Voltage', score: 98, avail: '< 14 Days' },
+      { id: 'SSSI-CR-312', rank: 'Hotel Director', dept: 'Hotel / Catering', senior: true, vessel: 'Cruise & Yacht', exp: 'European Luxury Cruise (9 yrs)', certs: 'STCW Crowd/Crisis, US C1/D, Schengen', score: 98, avail: '< 14 Days' },
+      { id: 'SSSI-CR-319', rank: 'Chief Steward', dept: 'Hotel / Catering', senior: false, vessel: 'Cruise & Yacht', exp: '75m Private Superyacht', certs: 'STCW BST, Food Hygiene L3, Schengen', score: 96, avail: 'Immediate' },
+      { id: 'SSSI-BK-131', rank: 'Bosun', dept: 'Ratings', senior: false, vessel: 'Bulk / Capesize', exp: 'Capesize / Supramax (11 yrs)', certs: 'STCW II/5, Crane Operator, US C1/D', score: 96, avail: 'Immediate' },
+      { id: 'SSSI-CT-137', rank: 'AB Seaman', dept: 'Ratings', senior: false, vessel: 'Container', exp: '10,000 TEU Feeder/Mainline', certs: 'STCW II/5, Container Lashing, PSC Ready', score: 95, avail: '< 14 Days' },
+      { id: 'SSSI-OF-225', rank: 'Crane Operator / Rigger', dept: 'Ratings', senior: false, vessel: 'Offshore Rigs', exp: 'Offshore Platform & Rig (5 yrs)', certs: 'OPITO Stage 3, BOSIET, H2S, Rigging', score: 97, avail: '30 Days' },
+      { id: 'SSSI-CC-149', rank: 'Fitter / Welder', dept: 'Ratings', senior: false, vessel: 'Car Carrier', exp: 'PCTC & Bulk Fleet (8 yrs)', certs: 'STCW III/5, 6G Certified Welder', score: 95, avail: '< 14 Days' },
+      { id: 'SSSI-GC-168', rank: 'Chief Cook', dept: 'Hotel / Catering', senior: false, vessel: 'General Cargo', exp: 'European Multinational Crew (7 yrs)', certs: 'MLC 2006 Ship Cook, HACCP, Schengen', score: 96, avail: '30 Days' }
+    ];
+
+    // 2. RENDER CREW MATRIX & RECALCULATE KPIs
+    function renderCrewMatrix() {
+      const vessel = document.getElementById('filter-vessel').value;
+      const dept = document.getElementById('filter-dept').value;
+      const avail = document.getElementById('filter-avail').value;
+      const query = document.getElementById('filter-search').value.trim().toLowerCase();
+
+      const filtered = crewData.filter(c => {
+        const matchVessel = vessel === 'All' || c.vessel === vessel;
+        const matchDept = dept === 'All' || c.dept === dept;
+        const matchAvail = avail === 'All' || c.avail === avail;
+        const matchQuery = !query || [c.id, c.rank, c.dept, c.vessel, c.exp, c.certs].join(' ').toLowerCase().includes(query);
+        return matchVessel && matchDept && matchAvail && matchQuery;
+      });
+
+      // Update KPI Cards
+      document.getElementById('kpi-total').textContent = filtered.length;
+      document.getElementById('kpi-officers').textContent = filtered.filter(c => c.senior).length;
+      document.getElementById('kpi-ready').textContent = filtered.filter(c => c.avail === 'Immediate' || c.avail === '< 14 Days').length;
+      const avgScore = filtered.length ? (filtered.reduce((sum, c) => sum + c.score, 0) / filtered.length).toFixed(1) + '%' : '—';
+      document.getElementById('kpi-score').textContent = avgScore;
+
+      const tbody = document.getElementById('crew-matrix-body');
+      const emptyEl = document.getElementById('crew-matrix-empty');
+
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      tbody.innerHTML = filtered.map(c => {
+        const availClass = c.avail === 'Immediate'
+          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+          : c.avail === '< 14 Days'
+            ? 'bg-offwhite text-ink border-hairline'
+            : 'bg-stone text-muted border-hairline';
+
+        return `
+          <tr class="hover:bg-offwhite/70 transition-colors">
+            <td class="py-3.5 px-4 font-mono font-bold text-ink whitespace-nowrap">${c.id}</td>
+            <td class="py-3.5 px-4">
+              <div class="font-display font-bold text-ink">${c.rank}</div>
+              <div class="text-[11px] text-subtle">${c.dept}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-semibold text-ink">${c.vessel}</div>
+              <div class="text-[11px] text-muted">${c.exp}</div>
+            </td>
+            <td class="py-3.5 px-4 text-muted max-w-[220px]">${c.certs}</td>
+            <td class="py-3.5 px-4 font-mono font-bold text-sssiRed">${c.score}%</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-bold ${availClass}">${c.avail}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <button type="button" onclick="openRfqModal('${c.id}', '${c.rank}')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline hover:border-sssiRed text-ink font-semibold text-[11px] transition-all">
+                Request Anonymized CVs
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function resetMatrixFilters() {
+      document.getElementById('filter-vessel').value = 'All';
+      document.getElementById('filter-dept').value = 'All';
+      document.getElementById('filter-avail').value = 'All';
+      document.getElementById('filter-search').value = '';
+      renderCrewMatrix();
+    }
+
+    function filterFromWave(vesselValue) {
+      resetMatrixFilters();
+      document.getElementById('filter-vessel').value = vesselValue;
+      renderCrewMatrix();
+      document.getElementById('crew-matrix').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 3. B2B RFQ MODAL
+    function openRfqModal(crewId, rank) {
+      document.getElementById('rfq-selected-crew').textContent = `${crewId} • ${rank}`;
+      document.getElementById('rfq-modal').classList.remove('hidden');
+    }
+
+    function closeRfqModal() {
+      document.getElementById('rfq-modal').classList.add('hidden');
+    }
+
+    function submitRfqForm(e) {
+      e.preventDefault();
+      const channel = document.getElementById('rfq-channel').value;
+      closeRfqModal();
+      document.getElementById('rfq-form').reset();
+      showToast(`RFQ received! Anonymized CVs queued via ${channel}.`);
+    }
+
+    // 4. VIDEO MODAL
+    function openVideoModal(title, duration, desc) {
+      document.getElementById('video-modal-title').textContent = title;
+      document.getElementById('video-modal-duration').textContent = `${duration} • SSSI Official Channel`;
+      document.getElementById('video-modal-desc').textContent = desc;
+      document.getElementById('video-modal').classList.remove('hidden');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('video-modal').classList.add('hidden');
+    }
+
+    // 5. 4-STEP SEAFARER APPLICATION WIZARD
+    const wizardState = { rank: '', vessel: '', cvUploaded: false, refId: '' };
+
+    function selectRank(btn, value) {
+      wizardState.rank = value;
+      document.querySelectorAll('.rank-chip').forEach(el => {
+        el.classList.remove('bg-sssiRed', 'text-white', 'border-sssiRed');
+        el.classList.add('bg-offwhite', 'text-ink', 'border-hairline');
+      });
+      btn.classList.remove('bg-offwhite', 'text-ink', 'border-hairline');
+      btn.classList.add('bg-sssiRed', 'text-white', 'border-sssiRed');
+      document.getElementById('wizard-err-1').classList.add('hidden');
+    }
+
+    function selectVessel(btn, value) {
+      wizardState.vessel = value;
+      document.querySelectorAll('.vessel-chip').forEach(el => {
+        el.classList.remove('bg-ink', 'text-white', 'border-ink');
+        el.classList.add('bg-offwhite', 'text-ink', 'border-hairline');
+      });
+      btn.classList.remove('bg-offwhite', 'text-ink', 'border-hairline');
+      btn.classList.add('bg-ink', 'text-white', 'border-ink');
+      document.getElementById('wizard-err-1').classList.add('hidden');
+    }
+
+    function simulateCvUpload() {
+      wizardState.cvUploaded = true;
+      document.getElementById('cv-upload-label').textContent = 'Sea_Service_CV_2026.pdf Attached';
+      document.getElementById('cv-upload-sub').textContent = 'Verified PDF (1.2 MB) — Ready for CRM upload';
+      showToast('CV PDF attached to your application');
+    }
+
+    function goWizardStep(step) {
+      // Validate Step 1 -> 2
+      if (step === 2 && (!wizardState.rank || !wizardState.vessel)) {
+        document.getElementById('wizard-err-1').classList.remove('hidden');
+        return;
+      }
+      // Validate Step 3 -> 4
+      if (step === 4) {
+        const name = document.getElementById('wiz-name').value.trim();
+        const phone = document.getElementById('wiz-phone').value.trim();
+        const email = document.getElementById('wiz-email').value.trim();
+        if (!name || !phone || !email) {
+          document.getElementById('wizard-err-3').classList.remove('hidden');
+          return;
+        }
+        document.getElementById('wizard-err-3').classList.add('hidden');
+
+        // Populate Review Summary
+        const docs = Array.from(document.querySelectorAll('.doc-toggle:checked')).map(cb => cb.value);
+        document.getElementById('rev-rank').textContent = wizardState.rank;
+        document.getElementById('rev-vessel').textContent = wizardState.vessel;
+        document.getElementById('rev-avail').textContent = document.getElementById('wiz-availability').value;
+        document.getElementById('rev-docs').textContent = docs.length ? docs.join(', ') : 'None selected';
+        document.getElementById('rev-contact').textContent = `${name} (${phone})`;
+      }
+
+      [1, 2, 3, 4].forEach(n => {
+        document.getElementById(`wizard-step-${n}`).classList.toggle('hidden', n !== step);
+      });
+
+      const labels = {
+        1: 'Step 1 of 4: Rank & Vessel Experience',
+        2: 'Step 2 of 4: Availability & Document Readiness',
+        3: 'Step 3 of 4: Contact Details & CV Upload',
+        4: 'Step 4 of 4: Review & 2026 DMW Consent'
+      };
+      document.getElementById('wizard-step-label').textContent = labels[step];
+      document.getElementById('wizard-pct').textContent = `${step * 25}%`;
+      document.getElementById('wizard-progress-bar').style.width = `${step * 25}%`;
+    }
+
+    function submitSeafarerWizard() {
+      const consent = document.getElementById('wiz-consent').checked;
+      if (!consent) {
+        document.getElementById('wizard-err-4').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('wizard-err-4').classList.add('hidden');
+
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      wizardState.refId = `SSSI-2026-${rand}`;
+      document.getElementById('wiz-ref-id').textContent = wizardState.refId;
+
+      const waMsg = encodeURIComponent(`Hi SSSI Recruitment Desk, I just submitted my standby pool application. Ref ID: ${wizardState.refId} (${wizardState.rank} - ${wizardState.vessel}).`);
+      document.getElementById('wiz-wa-handoff').href = `https://wa.me/639063581761?text=${waMsg}`;
+
+      document.getElementById('wizard-step-4').classList.add('hidden');
+      document.getElementById('wizard-progress-wrap').classList.add('hidden');
+      document.getElementById('wizard-success').classList.remove('hidden');
+      showToast(`Application submitted! Ref: ${wizardState.refId}`);
+    }
+
+    function copyCurrentRefId() {
+      copyTextWithToast(wizardState.refId, 'Reference ID');
+    }
+
+    function resetSeafarerWizard() {
+      wizardState.rank = '';
+      wizardState.vessel = '';
+      wizardState.cvUploaded = false;
+      document.getElementById('wiz-name').value = '';
+      document.getElementById('wiz-phone').value = '';
+      document.getElementById('wiz-email').value = '';
+      document.getElementById('wiz-consent').checked = false;
+      document.getElementById('cv-upload-label').textContent = 'Attach CV / Sea Service Record (Optional)';
+      document.getElementById('cv-upload-sub').textContent = 'PDF or JPG from your phone (Max 5MB)';
+      document.querySelectorAll('.rank-chip, .vessel-chip').forEach(el => {
+        el.classList.remove('bg-sssiRed', 'bg-ink', 'text-white', 'border-sssiRed', 'border-ink');
+        el.classList.add('bg-offwhite', 'text-ink', 'border-hairline');
+      });
+      document.getElementById('wizard-success').classList.add('hidden');
+      document.getElementById('wizard-progress-wrap').classList.remove('hidden');
+      goWizardStep(1);
+    }
+
+    // 6. MARINA HUB FILTER & NEWSLETTER
+    function filterInsights(audience, btn) {
+      document.querySelectorAll('.insight-tab').forEach(el => {
+        el.classList.remove('bg-white', 'text-sssiRed', 'shadow-2xs');
+        el.classList.add('text-muted');
+      });
+      btn.classList.add('bg-white', 'text-sssiRed', 'shadow-2xs');
+      btn.classList.remove('text-muted');
+
+      document.querySelectorAll('.insight-card').forEach(card => {
+        const match = audience === 'All' || card.dataset.audience === audience;
+        card.classList.toggle('hidden', !match);
+      });
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      document.getElementById('newsletter-form').classList.add('hidden');
+      const success = document.getElementById('newsletter-success');
+      success.classList.remove('hidden');
+      success.classList.add('flex');
+      showToast('Subscribed to Manila Crewing & MARINA Brief');
+    }
+
+    // 7. GEO-SMART DARK SOCIAL CONCIERGE
+    function toggleConcierge() {
+      document.getElementById('concierge-popover').classList.toggle('hidden');
+    }
+
+    function openConcierge(tab) {
+      document.getElementById('concierge-popover').classList.remove('hidden');
+      switchConciergeTab(tab);
+    }
+
+    function switchConciergeTab(tab) {
+      ['eu', 'asia', 'seafarer'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        const active = t === tab;
+        panel.classList.toggle('hidden', !active);
+        if (active) {
+          btn.classList.add('text-sssiRed', 'border-b-2', 'border-sssiRed', 'bg-white');
+          btn.classList.remove('text-muted');
+        } else {
+          btn.classList.remove('text-sssiRed', 'border-b-2', 'border-sssiRed', 'bg-white');
+          btn.classList.add('text-muted');
+        }
+      });
+    }
+
+    // 8. AUDIT DOSSIER MODAL, CLIPBOARD FALLBACK & TOAST
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function copyTextWithToast(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast(`Copied ${label}: ${text}`);
+    }
+
+    function copyAllRegNumbers() {
+      const summary = [
+        'Sea Sunshine Shipping, Inc. (SSSI) — Verified Registrations',
+        'ISO 9001:2015 (GlobalGROUP / UKAS 5965): Reg. No. 53Q19771',
+        'DMW / POEA License: POEA-043-SB-060221-R-MLC',
+        'MLC 2006 & IMO STCW: 100% Convention Compliant SRPS',
+        'MARINA Registration: MARINA MC DS-2020-02',
+        'RA 12021 & Data Privacy (RA 10173) DPO: dpo@seasunshineshipping.com.ph'
+      ].join('\n');
+      copyTextWithToast(summary, 'All SSSI Reg. Numbers');
+    }
+
+    function openDossierModal() {
+      document.getElementById('dossier-modal').classList.remove('hidden');
+    }
+
+    function closeDossierModal() {
+      document.getElementById('dossier-modal').classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // INITIALIZE ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCrewMatrix();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandLogos from '../components/BrandLogos.astro';
+import VideoFacade from '../components/VideoFacade.astro';
+import Icon from '../components/Icon.astro';
+import credentials from '../data/credentials.json';
+
+const ytVetting = import.meta.env.PUBLIC_YT_VETTING_WALKTHROUGH_ID ?? '';
+const ytHqTour = import.meta.env.PUBLIC_YT_MANILA_HQ_TOUR_ID ?? '';
+const ytDmwFast = import.meta.env.PUBLIC_YT_DMW_FAST_TRACK_ID ?? '';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'ISO 9001 Vetting & Video Hub', path: '/vetting-and-iso/' },
+];
+
+const vettingStages = [
+  {
+    step: 'STAGE 01',
+    title: 'Verify Licenses Directly',
+    detail:
+      'We confirm every MARINA COC/COP (MARINA MC DS-2020-02), SIRB, passport, and flag paper directly with issuing offices before shortlisting.',
+  },
+  {
+    step: 'STAGE 02',
+    title: 'Check Sea Service & References',
+    detail:
+      'Our Manila team calls past employers to confirm ship types, engine models, and clean safety records.',
+  },
+  {
+    step: 'STAGE 03',
+    title: 'Test Technical & English Skills',
+    detail:
+      'Candidates complete Marlins English, CES technical tests, and rank interviews covering RightShip, OPITO/BOSIET, or STCW Crowd & Crisis rules.',
+  },
+  {
+    step: 'STAGE 04',
+    title: 'Clear Medicals & Contracts',
+    detail:
+      'Every joiner completes accredited PEME or OGUK medical checks and signs clear RA 12021-compliant contracts.',
+  },
+  {
+    step: 'STAGE 05',
+    title: 'Brief Before Departure',
+    detail:
+      'Before flying out from Manila, crew complete port-inspection briefings covering Paris/Tokyo MoU checklists and company safety procedures.',
+  },
+];
+---
+
+<BaseLayout
+  title="ISO 9001 Vetting Process & Official Video Hub (Reg. 53Q19771 / UKAS 5965) | SSSI"
+  description="Review Sea Sunshine Shipping's GlobalGROUP ISO 9001:2015 (Reg. No. 53Q19771 / UKAS 5965) 5-stage Filipino crew screening process and official Manila video briefings."
+  canonicalPath="/vetting-and-iso/"
+  breadcrumbs={breadcrumbs}
+  whatsappPrefill="Hi SSSI Operations, I would like to review your ISO 9001 (53Q19771) vetting dossier and officer screening workflow."
+>
+  <!-- Hero -->
+  <section class="pt-12 pb-14 bg-offwhite border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-subtle flex items-center gap-2">
+        <a href="/" class="hover:text-sssiRed">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink font-semibold">ISO 9001 Vetting &amp; Video Hub</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+            <span>GlobalGROUP ISO 9001:2015 &bull; Reg. {credentials.registrations.iso9001.regNo} &bull; UKAS {credentials.registrations.iso9001.ukasCode}</span>
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
+            Verify Every License, Medical &amp; Sea Record.
+          </h1>
+          <p class="mt-4 text-base text-muted leading-relaxed">
+            Every officer clears five audited ISO 9001 checks in Manila before reaching your desk. Clean vetting prevents port detentions, RightShip findings, and avoidable P&amp;I medical claims.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-open-dossier
+              class="min-h-[46px] px-6 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-sm inline-flex items-center gap-2 shadow-xs transition-all cursor-pointer"
+            >
+              <Icon name="shield-check" class="w-4 h-4" />
+              <span>Open Audit Dossier</span>
+            </button>
+            <a
+              href="/principals/crew-matrix/"
+              class="min-h-[46px] px-5 py-3 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-sm inline-flex items-center gap-2 transition-all"
+            >
+              <Icon name="table" class="w-4 h-4 text-sssiRed" />
+              <span>View Standby Crew</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 shadow-xs">
+            <div class="bg-offwhite rounded-xl border border-hairline p-4 flex items-center justify-center mb-4">
+              <BrandLogos variant="iso-ukas" />
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between py-1.5 border-b border-hairline">
+                <span class="text-muted">Registration No.</span>
+                <span class="font-mono font-bold text-sssiRed">{credentials.registrations.iso9001.regNo}</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-hairline">
+                <span class="text-muted">Accreditation Body</span>
+                <span class="font-mono font-bold text-ink">UKAS {credentials.registrations.iso9001.ukasCode} (GlobalGROUP)</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-hairline">
+                <span class="text-muted">DMW / POEA License</span>
+                <span class="font-mono font-bold text-ink">{credentials.registrations.dmwPoeaLicense.code}</span>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-muted">Quality Policy</span>
+                <a href="/legal/#iso-quality-policy" class="text-sssiRed font-semibold hover:underline inline-flex items-center gap-1">
+                  <span>Read Policy</span>
+                  <Icon name="arrow-right" class="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Stage ISO 9001 Vetting Workflow -->
+  <section class="py-16 bg-stone border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+          <span>5-Stage Manila Check</span>
+        </div>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+          Follow Our Five Screening Gates
+        </h2>
+        <p class="mt-2 text-sm text-muted leading-relaxed">
+          Every candidate on our Standby Crew Matrix clears all five gates below.
+        </p>
+      </div>
+
+      <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        {vettingStages.map((stage, idx) => (
+          <li class:list={[
+            'bg-white rounded-2xl border border-hairline p-5 flex flex-col justify-between',
+            idx === 4 && 'border-t-2 border-t-sssiRed',
+          ]}>
+            <div>
+              <div class="font-mono text-[11px] font-bold text-sssiRed mb-2.5">{stage.step}</div>
+              <h3 class="font-display font-bold text-sm text-ink leading-snug">{stage.title}</h3>
+              <p class="text-xs text-muted mt-2 leading-relaxed">{stage.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Official SSSI In-House Video Hub -->
+  <section id="video-hub" class="py-16 bg-offwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+            <span>2026 DMW Rules &bull; Official In-House Video</span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+            Watch Our Manila Operations Briefings
+          </h2>
+          <p class="mt-2 text-sm text-muted leading-relaxed">
+            All videos are produced in-house by Sea Sunshine Shipping, Inc. and load on click so pages stay fast on mobile and shipboard internet.
+          </p>
+        </div>
+        <a
+          href="/legal/#dmw-rules"
+          class="self-start md:self-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-stone border border-hairline font-mono text-[11px] font-semibold text-sssiRed inline-flex items-center gap-1.5"
+        >
+          <Icon name="file-text" class="w-3.5 h-3.5" />
+          <span>Read 2026 DMW Notice</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <VideoFacade
+          id="iso-vetting"
+          title="Watch Our ISO 9001 Screening Process"
+          duration="2:45"
+          badge="Principal Brief"
+          summary="See how our Manila desk verifies licenses, sea records, and medicals before shortlisting."
+          description="Our Head of Operations walks ship principals through SSSI's 5-stage officer screening, MARINA verification, and pre-departure inspection checks."
+          youtubeId={ytVetting}
+          envKeyName="PUBLIC_YT_VETTING_WALKTHROUGH_ID"
+        />
+        <VideoFacade
+          id="iso-hq-tour"
+          title="Tour Our Manila Headquarters"
+          duration="3:10"
+          badge="Office Tour"
+          summary="Step inside our Port Area operations desk, documentation team, and crew briefing rooms."
+          description="Walk through our 3rd Floor Delgado Building office in Port Area, Manila and meet our crewing, documentation, and pre-departure briefing teams."
+          youtubeId={ytHqTour}
+          envKeyName="PUBLIC_YT_MANILA_HQ_TOUR_ID"
+        />
+        <VideoFacade
+          id="iso-dmw-fast"
+          title="Understand the 150-Day DMW Rule"
+          duration="2:15"
+          badge="2026 DMW Rules"
+          summary="Learn how foreign ship managers deploy trial crews in weeks under provisional accreditation."
+          description="A short breakdown showing how European, UK, and Singaporean ship managers onboard rapidly under the 2026 DMW 150-day provisional accreditation window."
+          youtubeId={ytDmwFast}
+          envKeyName="PUBLIC_YT_DMW_FAST_TRACK_ID"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function hydrateVettingVideos() {
+    fetch('/api/site-blocks.php', { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const blocks = data?.blocks;
+        if (!data?.ok || !blocks) return;
+        const map: Record<string, string> = {
+          'iso-vetting': String(blocks.youtube_vetting_id ?? ''),
+          'iso-hq-tour': String(blocks.youtube_hq_tour_id ?? ''),
+          'iso-dmw-fast': String(blocks.youtube_dmw_fast_id ?? ''),
+        };
+        Object.entries(map).forEach(([key, ytId]) => {
+          if (!/^[A-Za-z0-9_-]{11}$/.test(ytId)) return;
+          const card = document.querySelector<HTMLElement>(`[data-video-key="${key}"]`);
+          if (card) card.dataset.videoId = ytId;
+        });
+      })
+      .catch(() => {});
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hydrateVettingVideos, { once: true });
+  } else {
+    hydrateVettingVideos();
+  }
+</script>

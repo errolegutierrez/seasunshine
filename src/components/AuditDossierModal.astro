@@ -1,0 +1,288 @@
+---
+import BrandLogos from './BrandLogos.astro';
+import Icon from './Icon.astro';
+import credentials from '../data/credentials.json';
+
+const regSummary = [
+  `${credentials.legalName} (${credentials.shortName}) — Verified Registrations`,
+  `${credentials.registrations.iso9001.standard} (${credentials.registrations.iso9001.certifier} / UKAS ${credentials.registrations.iso9001.ukasCode}): Reg. No. ${credentials.registrations.iso9001.regNo}`,
+  `DMW / POEA License: ${credentials.registrations.dmwPoeaLicense.code}`,
+  `MLC 2006 & IMO STCW: Compliant SRPS`,
+  `MARINA Registration: ${credentials.registrations.marina.code}`,
+  `RA 12021 & Data Privacy (RA 10173) DPO: ${credentials.contacts.emails.dpo}`,
+].join('\n');
+---
+
+<dialog
+  id="dossier-modal"
+  closedby="any"
+  aria-labelledby="dossier-modal-title"
+  class="w-[92vw] max-w-2xl"
+  data-reg-summary={regSummary}
+>
+  <div class="bg-white rounded-2xl border border-hairline max-h-[88dvh] flex flex-col shadow-2xl overflow-hidden text-left">
+    <div class="px-6 py-4 bg-offwhite border-b border-hairline flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <BrandLogos variant="modal" />
+        <div class="min-w-0">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed">
+            Verified Credentials
+          </div>
+          <h2 id="dossier-modal-title" class="font-display font-bold text-lg text-ink truncate">
+            Verify Our Licenses &amp; Registrations
+          </h2>
+        </div>
+      </div>
+      <form method="dialog">
+        <button
+          type="submit"
+          class="min-w-[40px] min-h-[40px] rounded-xl text-muted hover:text-ink hover:bg-stone flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Close License Dossier"
+        >
+          <Icon name="x" class="w-5 h-5" />
+        </button>
+      </form>
+    </div>
+
+    <div class="p-6 overflow-y-auto custom-scroll space-y-3 text-xs">
+      <p class="text-muted leading-relaxed">
+        Copy any registration code below for ship manager audits, P&amp;I checks, or DMW accreditation.
+      </p>
+
+      <div class="p-4 rounded-xl bg-offwhite border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="font-display font-bold text-sm text-ink">
+            {credentials.registrations.iso9001.label}
+          </div>
+          <div class="text-muted mt-0.5">
+            {credentials.registrations.iso9001.certifier} &bull; {credentials.registrations.iso9001.accreditationBody} {credentials.registrations.iso9001.ukasCode}
+          </div>
+        </div>
+        <button
+          type="button"
+          data-copy-value={credentials.registrations.iso9001.regNo}
+          data-copy-label="ISO 9001 Reg. No."
+          class="self-start sm:self-center shrink-0 min-h-[40px] px-3 py-2 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline font-mono text-[11px] font-bold text-sssiRed transition-all flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>{credentials.registrations.iso9001.regNo}</span>
+          <Icon name="copy" class="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      <div class="p-4 rounded-xl bg-offwhite border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="font-display font-bold text-sm text-ink">
+            {credentials.registrations.dmwPoeaLicense.label}
+          </div>
+          <div class="text-muted mt-0.5">
+            Department of Migrant Workers &bull; 150-Day Provisional Ready
+          </div>
+        </div>
+        <button
+          type="button"
+          data-copy-value={credentials.registrations.dmwPoeaLicense.code}
+          data-copy-label="DMW/POEA License"
+          class="self-start sm:self-center shrink-0 min-h-[40px] px-3 py-2 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline font-mono text-[11px] font-bold text-ink transition-all flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>{credentials.registrations.dmwPoeaLicense.code}</span>
+          <Icon name="copy" class="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      <div class="p-4 rounded-xl bg-offwhite border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="font-display font-bold text-sm text-ink">
+            {credentials.registrations.marina.label}
+          </div>
+          <div class="text-muted mt-0.5">
+            Maritime Industry Authority &bull; License &amp; Safety Checks
+          </div>
+        </div>
+        <button
+          type="button"
+          data-copy-value={credentials.registrations.marina.code}
+          data-copy-label="MARINA Code"
+          class="self-start sm:self-center shrink-0 min-h-[40px] px-3 py-2 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline font-mono text-[11px] font-bold text-ink transition-all flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>{credentials.registrations.marina.code}</span>
+          <Icon name="copy" class="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      <div class="p-4 rounded-xl bg-offwhite border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="font-display font-bold text-sm text-ink">
+            {credentials.registrations.ra12021AndDpa.label}
+          </div>
+          <div class="text-muted mt-0.5">
+            Zero Placement Fee &bull; Registered Data Protection Officer
+          </div>
+        </div>
+        <button
+          type="button"
+          data-copy-value={credentials.contacts.emails.dpo}
+          data-copy-label="DPO Email"
+          class="self-start sm:self-center shrink-0 min-h-[40px] px-3 py-2 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline font-mono text-[11px] font-bold text-ink transition-all flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>{credentials.contacts.emails.dpo}</span>
+          <Icon name="copy" class="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
+
+    <div class="px-6 py-4 bg-offwhite border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+      <button
+        type="button"
+        data-copy-all-reg
+        class="min-h-[42px] px-4 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer"
+      >
+        <Icon name="copy" class="w-3.5 h-3.5" />
+        <span>Copy All License Codes</span>
+      </button>
+      <div class="flex items-center gap-2.5">
+        <a
+          href="/legal/"
+          class="min-h-[42px] px-4 py-2.5 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-2 transition-colors"
+        >
+          <Icon name="file-text" class="w-3.5 h-3.5 text-sssiRed" />
+          <span>Read Legal &amp; DPO Hub</span>
+        </a>
+        <form method="dialog">
+          <button
+            type="submit"
+            autofocus
+            class="min-h-[42px] px-4 py-2.5 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <Icon name="x" class="w-3.5 h-3.5" />
+            <span>Close</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Accessible Toast Notification -->
+<div
+  id="sssi-toast"
+  role="status"
+  aria-live="polite"
+  class="hidden fixed bottom-20 right-5 z-50 bg-ink text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2.5 border border-white/10"
+>
+  <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
+  <span id="sssi-toast-msg">Copied to clipboard</span>
+</div>
+
+<script>
+  let toastTimer: ReturnType<typeof setTimeout> | null = null;
+
+  function showToast(message: string) {
+    const toast = document.getElementById('sssi-toast');
+    const msgEl = document.getElementById('sssi-toast-msg');
+    if (!toast || !msgEl) return;
+    msgEl.textContent = message;
+    toast.classList.remove('hidden');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('hidden');
+    }, 2800);
+  }
+
+  async function copyText(text: string, label: string) {
+    let copied = false;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (!copied) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    showToast(`Copied ${label}`);
+    const w = window as unknown as {
+      sssiTrack?: (eventName: string, params?: Record<string, unknown>) => void;
+    };
+    w.sssiTrack?.('audit_dossier_copy', { credential_label: label });
+  }
+
+  function initAuditDossier() {
+    const dialog = document.getElementById('dossier-modal') as HTMLDialogElement | null;
+    if (!dialog) return;
+
+    const regSummary = dialog.dataset.regSummary ?? '';
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) dialog.close();
+      });
+    }
+
+    dialog.addEventListener('close', () => {
+      dialog.returnValue = '';
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      const openBtn = target.closest('[data-open-dossier]');
+      if (openBtn) {
+        event.preventDefault();
+        if (!dialog.open) dialog.showModal();
+        return;
+      }
+
+      const copyAllBtn = target.closest('[data-copy-all-reg]');
+      if (copyAllBtn && regSummary) {
+        event.preventDefault();
+        void copyText(regSummary, 'All SSSI License Codes');
+        return;
+      }
+
+      const copyBtn = target.closest<HTMLElement>('[data-copy-value]');
+      if (copyBtn) {
+        event.preventDefault();
+        const val = copyBtn.dataset.copyValue ?? '';
+        const label = copyBtn.dataset.copyLabel ?? 'Text';
+        if (val) void copyText(val, label);
+      }
+    });
+
+    const w = window as unknown as Record<string, unknown>;
+    w.sssiShowToast = showToast;
+    w.sssiCopyText = copyText;
+    w.sssiOpenDossierModal = () => {
+      if (!dialog.open) dialog.showModal();
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAuditDossier, { once: true });
+  } else {
+    initAuditDossier();
+  }
+</script>

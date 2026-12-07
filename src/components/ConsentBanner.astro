@@ -1,0 +1,169 @@
+---
+import Icon from './Icon.astro';
+import credentials from '../data/credentials.json';
+---
+
+<aside
+  id="sssi-consent-banner"
+  aria-label="Cookie and Privacy Consent"
+  class="hidden fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-lg z-50 bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed shadow-2xl p-5"
+>
+  <div class="space-y-3">
+    <div>
+      <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed">
+        RA 10173 &bull; EU / UK GDPR
+      </div>
+      <h2 class="font-display font-bold text-sm text-ink mt-0.5">
+        Choose Your Privacy Settings
+      </h2>
+    </div>
+
+    <p class="text-xs text-muted leading-relaxed">
+      We use essential cookies to keep forms secure. Optional analytics and ad tags stay off unless you accept them. Read our
+      <a href="/legal/#privacy-policy" class="text-sssiRed font-semibold underline hover:text-sssiRedHover">
+        Privacy Policy
+      </a>
+      or email
+      <a
+        href={`mailto:${credentials.contacts.emails.dpo}`}
+        class="font-mono text-[11px] text-ink underline hover:text-sssiRed"
+      >
+        {credentials.contacts.emails.dpo}
+      </a>.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+      <button
+        type="button"
+        id="sssi-consent-essential"
+        class="min-h-[44px] sm:min-h-[40px] flex-1 px-4 py-2 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+      >
+        <Icon name="lock" class="w-3.5 h-3.5 shrink-0" />
+        <span>Use Essential Only</span>
+      </button>
+      <button
+        type="button"
+        id="sssi-consent-accept"
+        class="min-h-[44px] sm:min-h-[40px] flex-1 px-4 py-2 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
+      >
+        <Icon name="check" class="w-3.5 h-3.5 shrink-0" />
+        <span>Accept All</span>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script>
+  const CONSENT_KEY = 'sssi_consent_v2';
+
+  interface ConsentRecord {
+    status: 'all' | 'essential';
+    updatedAt: string;
+  }
+
+  function readConsent(): ConsentRecord | null {
+    try {
+      const raw = window.localStorage.getItem(CONSENT_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as Partial<ConsentRecord>;
+      if (parsed.status === 'all' || parsed.status === 'essential') {
+        return {
+          status: parsed.status,
+          updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString(),
+        };
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyConsent(status: 'all' | 'essential', persist: boolean) {
+    if (persist) {
+      try {
+        const payload: ConsentRecord = { status, updatedAt: new Date().toISOString() };
+        window.localStorage.setItem(CONSENT_KEY, JSON.stringify(payload));
+      } catch {
+        // Storage unavailable; apply in memory
+      }
+    }
+
+    const granted = status === 'all' ? 'granted' : 'denied';
+    const w = window as unknown as {
+      gtag?: (...args: unknown[]) => void;
+      dataLayer?: unknown[];
+    };
+
+    if (typeof w.gtag === 'function') {
+      w.gtag('consent', 'update', {
+        ad_storage: granted,
+        ad_user_data: granted,
+        ad_personalization: granted,
+        analytics_storage: granted,
+      });
+    } else if (Array.isArray(w.dataLayer)) {
+      w.dataLayer.push([
+        'consent',
+        'update',
+        {
+          ad_storage: granted,
+          ad_user_data: granted,
+          ad_personalization: granted,
+          analytics_storage: granted,
+        },
+      ]);
+    }
+
+    document.documentElement.dataset.sssiConsent = status;
+    window.dispatchEvent(new CustomEvent('sssi:consent-updated', { detail: { status } }));
+  }
+
+  function initConsentBanner() {
+    const banner = document.getElementById('sssi-consent-banner');
+    const acceptBtn = document.getElementById('sssi-consent-accept');
+    const essentialBtn = document.getElementById('sssi-consent-essential');
+    if (!banner || !acceptBtn || !essentialBtn) return;
+
+    const existing = readConsent();
+    if (existing) {
+      applyConsent(existing.status, false);
+      banner.classList.add('hidden');
+    } else {
+      banner.classList.remove('hidden');
+    }
+
+    const hideBanner = () => banner.classList.add('hidden');
+    const showBanner = () => {
+      banner.classList.remove('hidden');
+      acceptBtn.focus();
+    };
+
+    acceptBtn.addEventListener('click', () => {
+      applyConsent('all', true);
+      hideBanner();
+    });
+
+    essentialBtn.addEventListener('click', () => {
+      applyConsent('essential', true);
+      hideBanner();
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = (event.target as HTMLElement | null)?.closest('[data-open-consent]');
+      if (target) {
+        event.preventDefault();
+        showBanner();
+      }
+    });
+
+    const w = window as unknown as Record<string, unknown>;
+    w.sssiGetConsent = () => readConsent()?.status ?? null;
+    w.sssiOpenConsentBanner = showBanner;
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initConsentBanner, { once: true });
+  } else {
+    initConsentBanner();
+  }
+</script>

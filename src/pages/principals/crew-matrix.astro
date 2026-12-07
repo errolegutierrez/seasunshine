@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CrewMatrix from '../../components/CrewMatrix.astro';
+import Icon from '../../components/Icon.astro';
+import credentials from '../../data/credentials.json';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'For Ship Principals', path: '/principals/' },
+  { name: 'Live Standby Crew Matrix', path: '/principals/crew-matrix/' },
+];
+---
+
+<BaseLayout
+  title="Live Anonymized Standby Crew Matrix — Manila Filipino Officers & Ratings | SSSI"
+  description="Filter ready Filipino officers and ratings from Manila across Bulk Carriers, Containers, Car Carriers, Wood Chip, General Cargo, Offshore Rigs, and Cruise/Yacht fleets."
+  canonicalPath="/principals/crew-matrix/"
+  breadcrumbs={breadcrumbs}
+  whatsappPrefill="Hi SSSI Operations, I am reviewing your Live Standby Crew Matrix and would like to request anonymized CVs."
+>
+  <section class="pt-10 pb-8 bg-offwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-5 font-mono text-[11px] text-subtle flex items-center gap-2">
+        <a href="/" class="hover:text-sssiRed">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/principals/" class="hover:text-sssiRed">For Ship Principals</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink font-semibold">Standby Crew Matrix</span>
+      </nav>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+            <span>RA 10173 &amp; GDPR Anonymized Pool &bull; ISO 9001 ({credentials.registrations.iso9001.regNo})</span>
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-ink tracking-tight">
+            Browse Ready Filipino Officers &amp; Ratings.
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-muted leading-relaxed">
+            Review Masters, Chief Engineers, ETOs, deck and engine crew, and hospitality leads cleared to join from Manila. Personal details stay private until we confirm your request.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            data-open-concierge="eu"
+            class="min-h-[42px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
+          >
+            <Icon name="message" class="w-4 h-4" />
+            <span>Message WhatsApp Desk</span>
+          </button>
+          <button
+            type="button"
+            data-open-concierge="asia"
+            class="min-h-[42px] px-4 py-2.5 rounded-xl bg-ink hover:bg-slate-800 text-white font-semibold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
+          >
+            <Icon name="copy" class="w-4 h-4" />
+            <span>Connect on WeChat</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CrewMatrix
+    defaultVesselFilter="All"
+    quickToggleVessels={['Bulk / Capesize', 'Container', 'Car Carrier', 'Wood Chip', 'General Cargo', 'Offshore Rigs', 'Cruise & Yacht']}
+    bgTone="stone"
+    eyebrow="Live Standby Roster"
+    heading="Filter Available Crew by Ship Type & Ticket"
+    subheading="Filter by vessel class, department, join window, or keywords like RightShip, ME-C, OPITO, BOSIET, US C1/D, or Schengen."
+  />
+
+  <section class="py-12 bg-offwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-2xl border border-hairline p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed">
+            Full Vessel Takeover &amp; Custom Sourcing
+          </div>
+          <h2 class="font-display font-bold text-xl text-ink mt-1">
+            Request a Full Crew or Specific Engine Experience
+          </h2>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">
+            Our Manila desk holds additional vetted officers beyond this public snapshot. Email your ship size, engine model, and join date to <a href={`mailto:${credentials.contacts.emails.manning}`} class="text-sssiRed font-semibold underline">{credentials.contacts.emails.manning}</a> or message our desk directly.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="/vetting-and-iso/"
+            class="min-h-[42px] px-4 py-2.5 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-2"
+          >
+            <Icon name="shield-check" class="w-4 h-4 text-sssiRed" />
+            <span>Review Vetting Process</span>
+          </a>
+          <a
+            href="/principals/"
+            class="min-h-[42px] px-4 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center gap-2"
+          >
+            <Icon name="arrow-right" class="w-4 h-4" />
+            <span>Start 150-Day Onboarding</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

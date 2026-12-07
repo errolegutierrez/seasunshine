@@ -1,0 +1,788 @@
+---
+import Icon from './Icon.astro';
+import credentials from '../data/credentials.json';
+
+const ranks = [
+  'Master',
+  'Chief Officer',
+  '2nd / 3rd Officer',
+  'Chief Engineer',
+  '2nd / 3rd Engineer',
+  'ETO',
+  'Bosun / AB / OS',
+  'Fitter / Oiler / Wiper',
+  'Chief Cook / Steward',
+  'Deck / Engine Cadet',
+];
+
+const vessels = [
+  'Bulk / Capesize',
+  'Wood Chip Carrier',
+  'Container Vessel',
+  'Car Carrier (PCTC)',
+  'General Cargo',
+  'Offshore Rig / Drilling',
+  'Cruise Ship / Private Yacht',
+];
+
+const b2cWaBase = `https://wa.me/${credentials.contacts.b2cMobile.waNumber}`;
+---
+
+<div
+  id="seafarer-wizard-root"
+  class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-5 sm:p-8 shadow-xs"
+  data-b2c-wa={b2cWaBase}
+  data-apply-email={credentials.contacts.emails.apply}
+>
+  <!-- Progress Bar -->
+  <div id="wizard-progress-wrap" class="mb-7">
+    <div class="flex items-center justify-between gap-2 font-mono text-[11px] font-semibold text-muted mb-2">
+      <span id="wizard-step-label" class="text-ink">Step 1 of 4: Rank &amp; Vessel Experience</span>
+      <span id="wizard-pct" class="text-sssiRed shrink-0">25%</span>
+    </div>
+    <div
+      class="w-full h-2 bg-stone rounded-full overflow-hidden"
+      role="progressbar"
+      aria-valuemin="1"
+      aria-valuemax="4"
+      aria-valuenow="1"
+      id="wizard-progressbar"
+      aria-label="Application progress"
+    >
+      <div id="wizard-progress-bar" class="h-full bg-sssiRed transition-all duration-300" style="width: 25%"></div>
+    </div>
+  </div>
+
+  <form
+    id="seafarer-apply-form"
+    action="/api/apply.php"
+    method="POST"
+    enctype="multipart/form-data"
+    novalidate
+  >
+    <input type="hidden" name="csrf_token" id="wiz-csrf" value="" />
+    <input type="hidden" name="rank" id="wiz-rank-input" value="" />
+    <input type="hidden" name="vessel_experience" id="wiz-vessel-input" value="" />
+
+    <!-- Honeypot hidden from assistive technologies -->
+    <div class="sr-only" aria-hidden="true">
+      <label for="wiz-website">Website URL</label>
+      <input id="wiz-website" type="text" name="website_url" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <!-- =========================================================
+         STEP 1: RANK & VESSEL EXPERIENCE
+    ========================================================== -->
+    <section id="wizard-step-1" aria-labelledby="wiz-h-1" class="space-y-6">
+      <h2 id="wiz-h-1" tabindex="-1" class="sr-only">Step 1: Rank and Vessel Experience</h2>
+
+      <fieldset>
+        <legend class="block font-display font-bold text-sm text-ink mb-2.5">
+          1. Select Your Rank <span aria-hidden="true" class="text-sssiRed">*</span>
+        </legend>
+        <div id="rank-chips" class="flex flex-wrap gap-2">
+          {ranks.map((rank) => (
+            <button
+              type="button"
+              data-rank-chip={rank}
+              aria-pressed="false"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all cursor-pointer"
+            >
+              {rank}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="block font-display font-bold text-sm text-ink mb-2.5">
+          2. Primary Vessel Experience (Dry Cargo, Offshore &amp; Cruise) <span aria-hidden="true" class="text-sssiRed">*</span>
+        </legend>
+        <div id="vessel-chips" class="flex flex-wrap gap-2">
+          {vessels.map((vessel) => (
+            <button
+              type="button"
+              data-vessel-chip={vessel}
+              aria-pressed="false"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl border border-hairline bg-offwhite text-xs font-semibold text-ink hover:border-sssiRed transition-all cursor-pointer"
+            >
+              {vessel}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <div
+        id="wizard-err-1"
+        role="alert"
+        class="hidden text-xs font-semibold text-sssiRed bg-sssiRedTint border border-sssiRedBorder rounded-xl px-3.5 py-2.5"
+      >
+        Please select both your Rank and Primary Vessel Experience to continue.
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button
+          type="button"
+          data-wiz-next="2"
+          class="min-h-[46px] w-full sm:w-auto px-6 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Continue to Documents</span>
+          <Icon name="arrow-right" class="w-4 h-4" />
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STEP 2: AVAILABILITY & DOCUMENT READINESS
+    ========================================================== -->
+    <section id="wizard-step-2" aria-labelledby="wiz-h-2" class="hidden space-y-6">
+      <h2 id="wiz-h-2" tabindex="-1" class="sr-only">Step 2: Availability and Document Readiness</h2>
+
+      <div>
+        <label for="wiz-availability" class="block font-display font-bold text-sm text-ink mb-2">
+          Earliest Availability to Join
+        </label>
+        <select
+          id="wiz-availability"
+          name="availability"
+          class="w-full sm:w-80 min-h-[46px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs font-semibold text-ink focus:outline-none focus:border-sssiRed"
+        >
+          <option value="Immediate (Ready Now)">Immediate (Ready Now)</option>
+          <option value="Within 14 Days">Within 14 Days</option>
+          <option value="Within 30 Days">Within 30 Days</option>
+          <option value="60+ Days (Currently Onboard)">60+ Days (Currently Onboard)</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend class="block font-display font-bold text-sm text-ink mb-2.5">
+          Toggle Valid Documents on Hand
+        </legend>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="min-h-[48px] flex items-center justify-between gap-3 p-3.5 rounded-xl bg-offwhite border border-hairline cursor-pointer">
+            <span class="text-xs font-semibold text-ink">Valid Passport (&gt; 12 mos)</span>
+            <input type="checkbox" name="documents[]" class="doc-toggle accent-sssiRed w-4 h-4 shrink-0" value="Valid Passport" checked />
+          </label>
+          <label class="min-h-[48px] flex items-center justify-between gap-3 p-3.5 rounded-xl bg-offwhite border border-hairline cursor-pointer">
+            <span class="text-xs font-semibold text-ink">Seaman's Book (SIRB)</span>
+            <input type="checkbox" name="documents[]" class="doc-toggle accent-sssiRed w-4 h-4 shrink-0" value="SIRB" checked />
+          </label>
+          <label class="min-h-[48px] flex items-center justify-between gap-3 p-3.5 rounded-xl bg-offwhite border border-hairline cursor-pointer">
+            <span class="text-xs font-semibold text-ink">MARINA COC / COP</span>
+            <input type="checkbox" name="documents[]" class="doc-toggle accent-sssiRed w-4 h-4 shrink-0" value="MARINA COC/COP" checked />
+          </label>
+          <label class="min-h-[48px] flex items-center justify-between gap-3 p-3.5 rounded-xl bg-offwhite border border-hairline cursor-pointer">
+            <span class="text-xs font-semibold text-ink">US C1/D or Schengen Visa</span>
+            <input type="checkbox" name="documents[]" class="doc-toggle accent-sssiRed w-4 h-4 shrink-0" value="US C1/D / Schengen Visa" />
+          </label>
+          <label class="min-h-[48px] flex items-center justify-between gap-3 p-3.5 rounded-xl bg-offwhite border border-hairline cursor-pointer sm:col-span-2">
+            <span class="text-xs font-semibold text-ink">OPITO / BOSIET / FOET (For Offshore Rigs)</span>
+            <input type="checkbox" name="documents[]" class="doc-toggle accent-sssiRed w-4 h-4 shrink-0" value="OPITO / BOSIET" />
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button
+          type="button"
+          data-wiz-prev="1"
+          class="min-h-[46px] px-4 py-2.5 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <Icon name="arrow-left" class="w-3.5 h-3.5" />
+          <span>Back</span>
+        </button>
+        <button
+          type="button"
+          data-wiz-next="3"
+          class="min-h-[46px] px-6 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all inline-flex items-center gap-2 cursor-pointer"
+        >
+          <span>Continue to Contact &amp; CV</span>
+          <Icon name="arrow-right" class="w-4 h-4" />
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STEP 3: CONTACT DETAILS & 1-TAP CV UPLOAD
+    ========================================================== -->
+    <section id="wizard-step-3" aria-labelledby="wiz-h-3" class="hidden space-y-5">
+      <h2 id="wiz-h-3" tabindex="-1" class="sr-only">Step 3: Contact Details and CV Upload</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="wiz-name" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+            Full Name <span aria-hidden="true" class="text-sssiRed">*</span>
+          </label>
+          <input
+            id="wiz-name"
+            name="full_name"
+            type="text"
+            required
+            autocomplete="name"
+            enterkeyhint="next"
+            placeholder="e.g., Juan Dela Cruz"
+            class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+          />
+        </div>
+        <div>
+          <label for="wiz-phone" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+            WhatsApp / Mobile Number <span aria-hidden="true" class="text-sssiRed">*</span>
+          </label>
+          <input
+            id="wiz-phone"
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            required
+            autocomplete="tel"
+            enterkeyhint="next"
+            placeholder="+63 9XX XXX XXXX"
+            class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+          />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="wiz-email" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+            Email Address <span aria-hidden="true" class="text-sssiRed">*</span>
+          </label>
+          <input
+            id="wiz-email"
+            name="email"
+            type="email"
+            inputmode="email"
+            required
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            placeholder="seafarer@email.com"
+            class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+          />
+        </div>
+      </div>
+
+      <!-- 1-Tap Mobile CV File Upload (PDF / JPG / PNG <= 5MB) -->
+      <div class="p-4 rounded-xl bg-offwhite border border-dashed border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-lg bg-white border border-hairline flex items-center justify-center text-sssiRed shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" x2="12" y1="3" y2="15" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div id="cv-upload-label" class="text-xs font-bold text-ink truncate">
+              Attach CV / Sea Service Record (Optional)
+            </div>
+            <div id="cv-upload-sub" class="text-[11px] text-muted">
+              PDF, JPG, or PNG from your phone (Max 5MB &bull; Stored securely outside public web folders)
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <input
+            id="wiz-cv-file"
+            name="cv"
+            type="file"
+            accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+            class="sr-only"
+          />
+          <label
+            for="wiz-cv-file"
+            class="min-h-[42px] px-4 py-2 rounded-xl bg-white hover:bg-stone border border-hairline text-xs font-semibold text-ink inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <Icon name="upload" class="w-3.5 h-3.5 text-sssiRed" />
+            <span>Upload CV</span>
+          </label>
+          <button
+            type="button"
+            id="cv-clear-btn"
+            class="hidden min-h-[42px] px-3 py-2 rounded-xl bg-sssiRedTint border border-sssiRedBorder text-sssiRed text-xs font-semibold cursor-pointer"
+          >
+            Remove
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="wizard-err-3"
+        role="alert"
+        class="hidden text-xs font-semibold text-sssiRed bg-sssiRedTint border border-sssiRedBorder rounded-xl px-3.5 py-2.5"
+      >
+        Please fill in your Full Name, WhatsApp/Mobile Number, and a valid Email Address.
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button
+          type="button"
+          data-wiz-prev="2"
+          class="min-h-[46px] px-4 py-2.5 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <Icon name="arrow-left" class="w-3.5 h-3.5" />
+          <span>Back</span>
+        </button>
+        <button
+          type="button"
+          data-wiz-next="4"
+          class="min-h-[46px] px-6 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all inline-flex items-center gap-2 cursor-pointer"
+        >
+          <span>Review &amp; Consent</span>
+          <Icon name="arrow-right" class="w-4 h-4" />
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STEP 4: REVIEW & 2026 DMW / RA 10173 CONSENT
+    ========================================================== -->
+    <section id="wizard-step-4" aria-labelledby="wiz-h-4" class="hidden space-y-5">
+      <h2 id="wiz-h-4" tabindex="-1" class="sr-only">Step 4: Review and Data Privacy Consent</h2>
+
+      <div class="p-4 rounded-xl bg-offwhite border border-hairline space-y-2 text-xs">
+        <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-sssiRed mb-1">
+          Application Summary
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-muted">Rank:</span>
+          <strong id="rev-rank" class="text-ink text-right">-</strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-muted">Primary Vessel:</span>
+          <strong id="rev-vessel" class="text-ink text-right">-</strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-muted">Availability:</span>
+          <strong id="rev-avail" class="text-ink text-right">-</strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-muted">Documents:</span>
+          <strong id="rev-docs" class="text-ink text-right">-</strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-muted">Applicant:</span>
+          <strong id="rev-contact" class="text-ink text-right">-</strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-muted">CV Attachment:</span>
+          <strong id="rev-cv" class="text-ink text-right">None attached</strong>
+        </div>
+      </div>
+
+      <!-- Mandatory UNCHECKED-by-default Consent Checkbox -->
+      <div class="flex items-start gap-3 p-4 rounded-xl bg-sssiRedTint/50 border border-sssiRedBorder">
+        <input
+          id="wiz-consent"
+          name="dpa_consent"
+          type="checkbox"
+          value="true"
+          required
+          class="mt-0.5 w-4 h-4 accent-sssiRed shrink-0 cursor-pointer"
+        />
+        <label for="wiz-consent" class="text-xs text-ink leading-relaxed cursor-pointer">
+          <strong>2026 DMW &amp; Data Privacy Act (RA 10173) Consent:</strong> I voluntarily submit my sea-service details and CV to Sea Sunshine Shipping, Inc. for active crew pooling and principal presentation. I understand that
+          <strong>RA 12021 Sec. 31 prohibits charging any placement fee to Filipino seafarers</strong>, that records are purged upon request or after 24 months of inactivity per the
+          <a href="/legal/#privacy-policy" class="text-sssiRed underline font-semibold">RA 10173 Privacy Policy</a>, and I may contact the Data Protection Officer at
+          <span class="font-mono text-[11px]">{credentials.contacts.emails.dpo}</span>.
+        </label>
+      </div>
+
+      <div
+        id="wizard-err-4"
+        role="alert"
+        class="hidden text-xs font-semibold text-sssiRed bg-sssiRedTint border border-sssiRedBorder rounded-xl px-3.5 py-2.5"
+      >
+        You must check the Data Privacy Act (RA 10173) consent box before submitting.
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button
+          type="button"
+          data-wiz-prev="3"
+          class="min-h-[46px] px-4 py-2.5 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <Icon name="arrow-left" class="w-3.5 h-3.5" />
+          <span>Back</span>
+        </button>
+        <button
+          type="submit"
+          id="wiz-submit-btn"
+          class="min-h-[48px] px-6 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all inline-flex items-center gap-2 shadow-xs cursor-pointer"
+        >
+          <Icon name="check-circle" class="w-4 h-4" />
+          <span>Submit Application</span>
+        </button>
+      </div>
+    </section>
+  </form>
+
+  <!-- =========================================================
+       CONFIRMATION SCREEN
+  ========================================================== -->
+  <div id="wizard-success" class="hidden text-center py-6 space-y-4" role="status" aria-live="polite">
+    <div class="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+    </div>
+    <div>
+      <div class="font-mono text-xs font-bold uppercase tracking-wider text-emeraldLive">
+        Standby Pool Entry Confirmed
+      </div>
+      <h3 class="font-display font-bold text-xl text-ink mt-1">
+        Welcome to the SSSI Standby Pool
+      </h3>
+      <p id="wiz-success-note" class="text-xs text-muted mt-1.5 max-w-md mx-auto leading-relaxed">
+        Your profile has been routed to our Manila Recruitment Desk. Save your Reference ID below for faster verification.
+      </p>
+    </div>
+
+    <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-offwhite border border-hairline font-mono text-sm font-bold text-sssiRed">
+      <span id="wiz-ref-id">SSSI-2026-0000</span>
+      <button
+        type="button"
+        id="wiz-copy-ref"
+        class="min-w-[34px] min-h-[34px] rounded-lg text-ink hover:text-sssiRed inline-flex items-center justify-center cursor-pointer"
+        aria-label="Copy Reference ID"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a
+        id="wiz-wa-handoff"
+        href={b2cWaBase}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="min-h-[46px] w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-all flex items-center justify-center gap-2"
+      >
+        <Icon name="message" class="w-4 h-4" />
+        <span>Message Recruitment Desk</span>
+      </a>
+      <button
+        type="button"
+        id="wiz-reset-btn"
+        class="min-h-[46px] w-full sm:w-auto px-4 py-3 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
+      >
+        <Icon name="rotate-ccw" class="w-3.5 h-3.5" />
+        <span>Start New Application</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const MAX_CV_BYTES = 5 * 1024 * 1024;
+  const ALLOWED_CV_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png']);
+  const ALLOWED_CV_EXT = /\.(pdf|jpe?g|png)$/i;
+
+  function initSeafarerWizard() {
+    const root = document.getElementById('seafarer-wizard-root');
+    const form = document.getElementById('seafarer-apply-form') as HTMLFormElement | null;
+    if (!root || !form) return;
+
+    const b2cWaBase = root.dataset.b2cWa ?? 'https://wa.me/639063581761';
+    const applyEmail = root.dataset.applyEmail ?? 'apply@seasunshineshipping.com.ph';
+
+    const state = {
+      rank: '',
+      vessel: '',
+      refId: '',
+    };
+
+    const rankInput = document.getElementById('wiz-rank-input') as HTMLInputElement;
+    const vesselInput = document.getElementById('wiz-vessel-input') as HTMLInputElement;
+    const csrfInput = document.getElementById('wiz-csrf') as HTMLInputElement;
+    const availSelect = document.getElementById('wiz-availability') as HTMLSelectElement;
+    const nameInput = document.getElementById('wiz-name') as HTMLInputElement;
+    const phoneInput = document.getElementById('wiz-phone') as HTMLInputElement;
+    const emailInput = document.getElementById('wiz-email') as HTMLInputElement;
+    const cvInput = document.getElementById('wiz-cv-file') as HTMLInputElement;
+    const cvLabel = document.getElementById('cv-upload-label') as HTMLElement;
+    const cvSub = document.getElementById('cv-upload-sub') as HTMLElement;
+    const cvClearBtn = document.getElementById('cv-clear-btn') as HTMLButtonElement;
+    const consentBox = document.getElementById('wiz-consent') as HTMLInputElement;
+    const submitBtn = document.getElementById('wiz-submit-btn') as HTMLButtonElement;
+
+    const progressWrap = document.getElementById('wizard-progress-wrap') as HTMLElement;
+    const progressBar = document.getElementById('wizard-progress-bar') as HTMLElement;
+    const progressRole = document.getElementById('wizard-progressbar') as HTMLElement;
+    const stepLabel = document.getElementById('wizard-step-label') as HTMLElement;
+    const pctLabel = document.getElementById('wizard-pct') as HTMLElement;
+    const successEl = document.getElementById('wizard-success') as HTMLElement;
+    const successNote = document.getElementById('wiz-success-note') as HTMLElement;
+    const refIdEl = document.getElementById('wiz-ref-id') as HTMLElement;
+    const waHandoff = document.getElementById('wiz-wa-handoff') as HTMLAnchorElement;
+    const copyRefBtn = document.getElementById('wiz-copy-ref') as HTMLButtonElement;
+    const resetBtn = document.getElementById('wiz-reset-btn') as HTMLButtonElement;
+
+    const err1 = document.getElementById('wizard-err-1') as HTMLElement;
+    const err3 = document.getElementById('wizard-err-3') as HTMLElement;
+    const err4 = document.getElementById('wizard-err-4') as HTMLElement;
+
+    const fetchCsrf = () => {
+      fetch('/api/csrf.php', { credentials: 'same-origin' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && typeof data.csrf_token === 'string') {
+            csrfInput.value = data.csrf_token;
+          }
+        })
+        .catch(() => {
+          // Static preview without PHP backend active
+        });
+    };
+    fetchCsrf();
+
+    const stepLabels: Record<number, string> = {
+      1: 'Step 1 of 4: Rank & Vessel Experience',
+      2: 'Step 2 of 4: Availability & Document Readiness',
+      3: 'Step 3 of 4: Contact Details & CV Upload',
+      4: 'Step 4 of 4: Review & 2026 DMW Consent',
+    };
+
+    const goToStep = (step: number) => {
+      if (step === 2) {
+        if (!state.rank || !state.vessel) {
+          err1.classList.remove('hidden');
+          return;
+        }
+        err1.classList.add('hidden');
+      }
+
+      if (step === 4) {
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const email = emailInput.value.trim();
+        if (!name || !phone || !email || !emailInput.checkValidity()) {
+          err3.textContent = 'Please fill in your Full Name, WhatsApp/Mobile Number, and a valid Email Address.';
+          err3.classList.remove('hidden');
+          return;
+        }
+        err3.classList.add('hidden');
+
+        const docs = Array.from(form.querySelectorAll<HTMLInputElement>('.doc-toggle:checked')).map(
+          (cb) => cb.value,
+        );
+        const revRank = document.getElementById('rev-rank');
+        const revVessel = document.getElementById('rev-vessel');
+        const revAvail = document.getElementById('rev-avail');
+        const revDocs = document.getElementById('rev-docs');
+        const revContact = document.getElementById('rev-contact');
+        const revCv = document.getElementById('rev-cv');
+
+        if (revRank) revRank.textContent = state.rank;
+        if (revVessel) revVessel.textContent = state.vessel;
+        if (revAvail) revAvail.textContent = availSelect.value;
+        if (revDocs) revDocs.textContent = docs.length ? docs.join(', ') : 'None selected';
+        if (revContact) revContact.textContent = `${name} (${phone})`;
+        const file = cvInput.files?.[0];
+        if (revCv) {
+          revCv.textContent = file
+            ? `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`
+            : 'None attached (optional)';
+        }
+      }
+
+      [1, 2, 3, 4].forEach((n) => {
+        const sec = document.getElementById(`wizard-step-${n}`);
+        if (sec) sec.classList.toggle('hidden', n !== step);
+      });
+
+      stepLabel.textContent = stepLabels[step] ?? '';
+      pctLabel.textContent = `${step * 25}%`;
+      progressBar.style.width = `${step * 25}%`;
+      progressRole.setAttribute('aria-valuenow', String(step));
+
+      const heading = document.getElementById(`wiz-h-${step}`);
+      heading?.focus();
+    };
+
+    root.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      const rankChip = target.closest<HTMLButtonElement>('[data-rank-chip]');
+      if (rankChip) {
+        state.rank = rankChip.dataset.rankChip ?? '';
+        rankInput.value = state.rank;
+        root.querySelectorAll<HTMLButtonElement>('[data-rank-chip]').forEach((el) => {
+          const active = el === rankChip;
+          el.setAttribute('aria-pressed', String(active));
+          el.classList.toggle('bg-sssiRed', active);
+          el.classList.toggle('text-white', active);
+          el.classList.toggle('border-sssiRed', active);
+          el.classList.toggle('bg-offwhite', !active);
+          el.classList.toggle('text-ink', !active);
+          el.classList.toggle('border-hairline', !active);
+        });
+        err1.classList.add('hidden');
+        return;
+      }
+
+      const vesselChip = target.closest<HTMLButtonElement>('[data-vessel-chip]');
+      if (vesselChip) {
+        state.vessel = vesselChip.dataset.vesselChip ?? '';
+        vesselInput.value = state.vessel;
+        root.querySelectorAll<HTMLButtonElement>('[data-vessel-chip]').forEach((el) => {
+          const active = el === vesselChip;
+          el.setAttribute('aria-pressed', String(active));
+          el.classList.toggle('bg-ink', active);
+          el.classList.toggle('text-white', active);
+          el.classList.toggle('border-ink', active);
+          el.classList.toggle('bg-offwhite', !active);
+          el.classList.toggle('text-ink', !active);
+          el.classList.toggle('border-hairline', !active);
+        });
+        err1.classList.add('hidden');
+        return;
+      }
+
+      const nextBtn = target.closest<HTMLButtonElement>('[data-wiz-next]');
+      if (nextBtn) {
+        goToStep(Number(nextBtn.dataset.wizNext));
+        return;
+      }
+
+      const prevBtn = target.closest<HTMLButtonElement>('[data-wiz-prev]');
+      if (prevBtn) {
+        goToStep(Number(prevBtn.dataset.wizPrev));
+      }
+    });
+
+    cvInput.addEventListener('change', () => {
+      const file = cvInput.files?.[0];
+      if (!file) return;
+
+      const validType = ALLOWED_CV_TYPES.has(file.type) || ALLOWED_CV_EXT.test(file.name);
+      if (!validType) {
+        cvInput.value = '';
+        err3.textContent = 'Unsupported file type. Please attach a PDF, JPG, or PNG file only.';
+        err3.classList.remove('hidden');
+        return;
+      }
+
+      if (file.size > MAX_CV_BYTES) {
+        cvInput.value = '';
+        err3.textContent = 'File exceeds the 5MB limit. Please upload a smaller PDF, JPG, or PNG.';
+        err3.classList.remove('hidden');
+        return;
+      }
+
+      err3.classList.add('hidden');
+      cvLabel.textContent = `${file.name} attached`;
+      cvSub.textContent = `${(file.size / 1024 / 1024).toFixed(2)} MB — Ready for secure upload`;
+      cvClearBtn.classList.remove('hidden');
+    });
+
+    cvClearBtn.addEventListener('click', () => {
+      cvInput.value = '';
+      cvLabel.textContent = 'Attach CV / Sea Service Record (Optional)';
+      cvSub.textContent = 'PDF, JPG, or PNG from your phone (Max 5MB • Stored securely outside public web folders)';
+      cvClearBtn.classList.add('hidden');
+    });
+
+    consentBox.addEventListener('change', () => {
+      if (consentBox.checked) err4.classList.add('hidden');
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!consentBox.checked) {
+        err4.textContent = 'You must check the Data Privacy Act (RA 10173) consent box before submitting.';
+        err4.classList.remove('hidden');
+        consentBox.focus();
+        return;
+      }
+      err4.classList.add('hidden');
+
+      const fd = new FormData(form);
+      fd.set('dpa_consent', 'true');
+
+      submitBtn.disabled = true;
+      const originalLabel = submitBtn.textContent;
+      submitBtn.textContent = 'Submitting Application...';
+
+      try {
+        const res = await fetch('/api/apply.php', {
+          method: 'POST',
+          credentials: 'same-origin',
+          body: fd,
+        });
+        const data = await res.json().catch(() => null);
+
+        if (res.ok && data?.ok && data?.reference_id) {
+          state.refId = String(data.reference_id);
+          refIdEl.textContent = state.refId;
+          const waMsg = encodeURIComponent(
+            `Hi SSSI Recruitment Desk, I just submitted my standby pool application. Ref ID: ${state.refId} (${state.rank} - ${state.vessel}).`,
+          );
+          waHandoff.href = data.whatsapp_url || `${b2cWaBase}?text=${waMsg}`;
+          successNote.textContent =
+            'Your profile has been routed to our Manila Recruitment Desk. Save your Reference ID below for faster verification.';
+
+          form.classList.add('hidden');
+          progressWrap.classList.add('hidden');
+          successEl.classList.remove('hidden');
+
+          const w = window as unknown as {
+            sssiTrack?: (name: string, params?: Record<string, unknown>) => void;
+            sssiShowToast?: (msg: string) => void;
+          };
+          w.sssiTrack?.('b2c_seafarer_apply_submit', {
+            rank: state.rank,
+            vessel_class: state.vessel,
+            has_cv: Boolean(cvInput.files?.length),
+          });
+          w.sssiShowToast?.(`Application submitted! Ref: ${state.refId}`);
+        } else {
+          err4.textContent =
+            data?.error ||
+            `Could not submit via the PHP API right now. Please message our Recruitment WhatsApp or email ${applyEmail}.`;
+          err4.classList.remove('hidden');
+        }
+      } catch {
+        err4.textContent = `Live PHP API unavailable in static preview. You may send your CV directly to ${applyEmail} or message our Seafarer Recruitment Desk on WhatsApp.`;
+        err4.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    });
+
+    copyRefBtn.addEventListener('click', () => {
+      const w = window as unknown as { sssiCopyText?: (text: string, label: string) => void };
+      if (state.refId) w.sssiCopyText?.(state.refId, 'Reference ID');
+    });
+
+    resetBtn.addEventListener('click', () => {
+      state.rank = '';
+      state.vessel = '';
+      state.refId = '';
+      form.reset();
+      rankInput.value = '';
+      vesselInput.value = '';
+      cvClearBtn.click();
+      root.querySelectorAll<HTMLButtonElement>('[data-rank-chip], [data-vessel-chip]').forEach((el) => {
+        el.setAttribute('aria-pressed', 'false');
+        el.classList.remove('bg-sssiRed', 'bg-ink', 'text-white', 'border-sssiRed', 'border-ink');
+        el.classList.add('bg-offwhite', 'text-ink', 'border-hairline');
+      });
+      successEl.classList.add('hidden');
+      form.classList.remove('hidden');
+      progressWrap.classList.remove('hidden');
+      fetchCsrf();
+      goToStep(1);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSeafarerWizard, { once: true });
+  } else {
+    initSeafarerWizard();
+  }
+</script>

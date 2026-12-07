@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CrewMatrix from '../../components/CrewMatrix.astro';
+import Icon from '../../components/Icon.astro';
+import credentials from '../../data/credentials.json';
+
+const waPrefill =
+  'Hi SSSI Operations, I am inquiring about vetted Filipino crew for our Cruise Ship / Private Yacht fleet.';
+const waHref = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}?text=${encodeURIComponent(waPrefill)}`;
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'For Ship Principals', path: '/principals/' },
+  { name: 'Cruise Ships & Private Yachts', path: '/fleet/cruise-yacht/' },
+];
+
+const faqItems = [
+  {
+    question: 'Do your cruise and yacht crew hold STCW Crowd & Crisis certificates?',
+    answer:
+      'Yes. We verify STCW V/2 Crowd Management, Crisis Management, Passenger Safety, and MLC 2006 food hygiene / HACCP certificates before presenting candidates.',
+  },
+  {
+    question: 'How do you prevent turnaround visa delays in Europe and the Caribbean?',
+    answer:
+      'Our standby pool prioritizes deck/engine officers, hotel directors, chief stewards, and catering staff who already hold valid US C1/D and Schengen visas.',
+  },
+  {
+    question: 'How do you keep crew returning season after season?',
+    answer:
+      'Over 21 years in Manila, dedicated family support, and zero placement fees (RA 12021 Sec. 31) keep experienced cruise and yacht crew loyal to your fleet.',
+  },
+];
+---
+
+<BaseLayout
+  title="Philippines Cruise Ship & Private Yacht Crewing Agency | US C1/D & Schengen Ready | SSSI"
+  description="ISO 9001 Manila manning agency for European Cruise Lines & Private Yachts. Deploy vetted Filipino deck, engine, and hotel/catering crew with STCW Crowd & Crisis certificates."
+  canonicalPath="/fleet/cruise-yacht/"
+  breadcrumbs={breadcrumbs}
+  faqItems={faqItems}
+  whatsappPrefill={waPrefill}
+>
+  <!-- Wave 3 Hero -->
+  <section class="pt-12 pb-14 bg-offwhite border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-subtle flex items-center gap-2">
+        <a href="/" class="hover:text-sssiRed">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/principals/" class="hover:text-sssiRed">For Ship Principals</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink font-semibold">Cruise Ships &amp; Private Yachts</span>
+      </nav>
+
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+          <span>WAVE 3 HOSPITALITY &bull; US C1/D &amp; SCHENGEN READY</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
+          Deploy Vetted Crews for Cruise Ships &amp; Private Yachts.
+        </h1>
+
+        <p class="mt-4 text-base sm:text-lg text-muted leading-relaxed">
+          Deliver high guest standards and full vessel safety together. Hire screened Filipino hotel directors, chief stewards, deck and engine officers, and catering teams ready with STCW Crowd &amp; Crisis tickets.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="#wave3-matrix"
+            class="min-h-[46px] px-6 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-sm inline-flex items-center gap-2 shadow-xs transition-all"
+          >
+            <Icon name="arrow-down" class="w-4 h-4" />
+            <span>View Cruise &amp; Yacht Crew</span>
+          </a>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-dark-social="wave3_whatsapp"
+            class="min-h-[46px] px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm inline-flex items-center gap-2 transition-all"
+          >
+            <Icon name="message" class="w-4 h-4" />
+            <span>Message on WhatsApp</span>
+          </a>
+          <button
+            type="button"
+            data-open-dossier
+            class="min-h-[46px] px-5 py-3 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-sm inline-flex items-center gap-2 transition-all cursor-pointer"
+          >
+            <Icon name="shield-check" class="w-4 h-4 text-sssiRed" />
+            <span>Open Audit Dossier</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Wave 3: 3 Pillars -->
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <article class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 shadow-2xs">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-sssiRed mb-2">
+            01 &bull; Passenger Safety
+          </div>
+          <h2 class="font-display font-bold text-lg text-ink">
+            Verify STCW Crowd &amp; Crisis Tickets
+          </h2>
+          <p class="mt-2.5 text-xs sm:text-sm text-muted leading-relaxed">
+            Every joiner holds verified STCW V/2 Crowd Management, Crisis Management, Passenger Safety, and MLC 2006 food hygiene / HACCP certificates.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6 shadow-2xs">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-ink mb-2">
+            02 &bull; Visa Ready
+          </div>
+          <h2 class="font-display font-bold text-lg text-ink">
+            Board Faster With US C1/D &amp; Schengen Visas
+          </h2>
+          <p class="mt-2.5 text-xs sm:text-sm text-muted leading-relaxed">
+            We prioritize standby crew holding active US C1/D and Schengen visas to meet tight European and Caribbean turnaround schedules.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6 shadow-2xs">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-emeraldLive mb-2">
+            03 &bull; Crew Retention
+          </div>
+          <h2 class="font-display font-bold text-lg text-ink">
+            Keep Loyal Teams Season After Season
+          </h2>
+          <p class="mt-2.5 text-xs sm:text-sm text-muted leading-relaxed">
+            Tenured Manila staff, active family welfare, and zero placement fees (RA 12021 Sec. 31) keep experienced hospitality teams returning.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-Filtered Crew Matrix -->
+  <CrewMatrix
+    sectionId="wave3-matrix"
+    defaultVesselFilter="Cruise & Yacht"
+    bgTone="stone"
+    eyebrow="Wave 3 Standby Pool"
+    heading="Browse Ready Cruise & Private Yacht Crew"
+    subheading="Filtered to Cruise Ships & Private Yachts. Request anonymized CVs for hotel directors, chief stewards, deck/engine officers, and catering staff."
+  />
+
+  <!-- Cruise & Yacht FAQ -->
+  <section class="py-14 bg-offwhite">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display font-bold text-2xl text-ink mb-6">
+        Review Cruise &amp; Yacht Crewing Questions
+      </h2>
+      <div class="space-y-3">
+        {faqItems.map((item) => (
+          <details class="group bg-white rounded-2xl border border-hairline p-5">
+            <summary class="font-display font-bold text-sm text-ink cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>{item.question}</span>
+              <span class="font-mono text-sssiRed text-base shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-hairline text-xs text-muted leading-relaxed">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

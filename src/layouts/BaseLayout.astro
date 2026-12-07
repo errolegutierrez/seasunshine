@@ -1,0 +1,933 @@
+---
+import '../styles/global.css';
+import BrandLogos from '../components/BrandLogos.astro';
+import Icon from '../components/Icon.astro';
+import AuditDossierModal from '../components/AuditDossierModal.astro';
+import CrewingDeskWidget from '../components/CrewingDeskWidget.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import AnalyticsHead from '../components/AnalyticsHead.astro';
+import credentials from '../data/credentials.json';
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  faqItems?: FaqItem[];
+  whatsappPrefill?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage = '/og-default.webp',
+  breadcrumbs = [],
+  faqItems = [],
+  whatsappPrefill,
+  noIndex = false,
+} = Astro.props;
+
+const siteUrl = credentials.siteUrl;
+
+function normalizePath(path: string): string {
+  if (!path || path === '/') return '/';
+  const withLead = path.startsWith('/') ? path : `/${path}`;
+  return withLead.endsWith('/') ? withLead : `${withLead}/`;
+}
+
+const currentPath = normalizePath(canonicalPath ?? Astro.url.pathname);
+const canonicalUrl = `${siteUrl}${currentPath}`;
+const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+
+const isPrincipalsActive =
+  currentPath.startsWith('/principals/') ||
+  currentPath.startsWith('/fleet/') ||
+  currentPath === '/vetting-and-iso/';
+const isSeafarersActive = currentPath.startsWith('/seafarers/');
+
+const principalsLinks = [
+  { label: 'Hire Filipino Crews', href: '/principals/', meta: '150-Day DMW Fast-Track' },
+  { label: 'View Standby Crew List', href: '/principals/crew-matrix/', meta: 'Ready Officers & Ratings' },
+  { label: 'Dry Cargo & Car Carriers', href: '/fleet/dry-cargo/', meta: 'Bulk, Container, PCTC, Wood Chip' },
+  { label: 'Offshore Drilling & Oil Rigs', href: '/fleet/offshore/', meta: 'OPITO & BOSIET Certified' },
+  { label: 'Cruise Ships & Private Yachts', href: '/fleet/cruise-yacht/', meta: 'US C1/D & Schengen Ready' },
+  { label: 'Verify ISO 9001 Screening', href: '/vetting-and-iso/', meta: 'Reg. 53Q19771 • UKAS 5965' },
+];
+
+const seafarersLinks = [
+  { label: 'Explore Seafarer Careers', href: '/seafarers/', meta: 'Cadetship • Zero Placement Fee' },
+  { label: 'Apply in 2 Minutes', href: '/seafarers/apply/', meta: 'Mobile Standby Pool Form' },
+];
+
+function resolveSocialUrl(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.startsWith('PLACEHOLDER_CONFIG_') || !/^https?:\/\//i.test(trimmed)) {
+    return '';
+  }
+  return trimmed;
+}
+
+const socialChannels = [
+  { key: 'instagram', label: 'Instagram', url: resolveSocialUrl(import.meta.env.PUBLIC_SOCIAL_INSTAGRAM_URL) },
+  { key: 'tiktok', label: 'TikTok', url: resolveSocialUrl(import.meta.env.PUBLIC_SOCIAL_TIKTOK_URL) },
+  { key: 'facebook', label: 'Facebook', url: resolveSocialUrl(import.meta.env.PUBLIC_SOCIAL_FACEBOOK_URL) },
+  { key: 'substack', label: 'Substack', url: resolveSocialUrl(import.meta.env.PUBLIC_SOCIAL_SUBSTACK_URL) },
+  { key: 'youtube', label: 'YouTube', url: resolveSocialUrl(import.meta.env.PUBLIC_SOCIAL_YOUTUBE_URL) },
+];
+
+const verifiedSameAs = socialChannels.map((s) => s.url).filter(Boolean);
+
+const jsonLdGraph: Record<string, unknown>[] = [
+  {
+    '@type': ['Organization', 'EmploymentAgency'],
+    '@id': `${siteUrl}/#organization`,
+    name: credentials.legalName,
+    alternateName: credentials.shortName,
+    url: `${siteUrl}/`,
+    slogan: credentials.tagline,
+    description:
+      'ISO 9001:2015 certified Manila maritime manning agency (21+ years) supplying strict-vetted Filipino crews for Dry Bulk Carriers, Containers, Car Carriers, Wood Chip, General Cargo, Offshore Drilling Rigs, and Cruise/Yacht fleets.',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: credentials.headquarters.streetAddress,
+      addressLocality: credentials.headquarters.city,
+      postalCode: credentials.headquarters.postalCode,
+      addressCountry: credentials.headquarters.country,
+    },
+    telephone: credentials.contacts.landlines[0],
+    email: credentials.contacts.emails.manning,
+    ...(verifiedSameAs.length > 0 ? { sameAs: verifiedSameAs } : {}),
+    identifier: [
+      {
+        '@type': 'PropertyValue',
+        name: 'DMW / POEA License',
+        value: credentials.registrations.dmwPoeaLicense.code,
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'ISO 9001:2015 Registration Number',
+        value: `${credentials.registrations.iso9001.regNo} (GlobalGROUP / UKAS ${credentials.registrations.iso9001.ukasCode})`,
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'MARINA Tracking Circular',
+        value: credentials.registrations.marina.code,
+      },
+    ],
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'B2B Ship Principal Operations',
+        telephone: credentials.contacts.b2bMobile.display,
+        email: credentials.contacts.emails.manning,
+        areaServed: ['GR', 'SG', 'GB', 'EU', 'CN', 'PH'],
+        availableLanguage: ['English'],
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'Seafarer Recruitment Desk',
+        telephone: credentials.contacts.b2cMobile.display,
+        email: credentials.contacts.emails.apply,
+        areaServed: 'PH',
+        availableLanguage: ['English', 'Tagalog'],
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'Data Protection Officer',
+        email: credentials.contacts.emails.dpo,
+        areaServed: ['PH', 'EU', 'GB'],
+        availableLanguage: ['English'],
+      },
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    url: `${siteUrl}/`,
+    name: credentials.legalName,
+    publisher: { '@id': `${siteUrl}/#organization` },
+    inLanguage: 'en',
+  },
+];
+
+if (breadcrumbs.length > 0) {
+  jsonLdGraph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: `${siteUrl}${normalizePath(crumb.path)}`,
+    })),
+  });
+}
+
+if (faqItems.length > 0) {
+  jsonLdGraph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  });
+}
+
+const jsonLdString = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': jsonLdGraph,
+});
+
+const faviconDataUri =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF9F6'/%3E%3Ccircle cx='35' cy='18' r='10' fill='%23A80000'/%3E%3Cpath d='M8 38 L15 38 L15 27 L19 27 L21 24 L25 24 L25 40 L52 40 L54 38 L58 38 L52 48 L14 48 Z' fill='none' stroke='%230F1C26' stroke-width='2.6' stroke-linejoin='round'/%3E%3Crect x='28' y='32' width='6' height='8' fill='none' stroke='%230F1C26' stroke-width='2.2'/%3E%3Crect x='36' y='32' width='6' height='8' fill='none' stroke='%230F1C26' stroke-width='2.2'/%3E%3Crect x='44' y='32' width='6' height='8' fill='none' stroke='%230F1C26' stroke-width='2.2'/%3E%3C/svg%3E";
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Inline SVG Favicon: Official SSSI Crimson Sun & Cargo Ship Mark -->
+    <link rel="icon" type="image/svg+xml" href={faviconDataUri} />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_PH" />
+    <meta property="og:site_name" content={credentials.legalName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <!-- TODO: Supply verified 1200x630 OpenGraph preview asset at public/og-default.webp -->
+    <meta property="og:image" content={resolvedOgImage} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    <!-- Google Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (Data/Reg Codes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org JSON-LD (Verified Fact Registry Only) -->
+    <script type="application/ld+json" set:html={jsonLdString} />
+
+    <!-- Consent-Gated Analytics & Google Consent Mode v2 -->
+    <AnalyticsHead />
+
+    <slot name="head" />
+  </head>
+
+  <body id="top" class="bg-offwhite text-ink font-sans antialiased selection:bg-sssiRedTint selection:text-sssiRed overflow-x-hidden">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-sssiRed focus:text-white focus:text-xs focus:font-semibold"
+    >
+      Skip to main content
+    </a>
+
+    <!-- =========================================================
+         1. STICKY HEADER
+    ========================================================== -->
+    <header class="sticky top-0 z-40 bg-offwhite/95 backdrop-blur-md border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="py-3 flex items-center justify-between gap-4">
+          <!-- Left: Official SSSI Horizontal SVG Logo -->
+          <a href="/" class="flex items-center gap-3 shrink-0 group" aria-label="Sea Sunshine Shipping Inc. Home">
+            <BrandLogos variant="header" />
+            <div class="leading-tight">
+              <div class="font-display font-bold text-base sm:text-lg tracking-tight text-sssiRed group-hover:text-sssiRedHover transition-colors">
+                Sea Sunshine Shipping Inc.
+              </div>
+              <div class="font-mono text-[10px] text-subtle uppercase tracking-wider hidden sm:block">
+                Manila &bull; ISO 9001 &bull; DMW Licensed
+              </div>
+            </div>
+          </a>
+
+          <!-- Center Desktop Navigation -->
+          <nav aria-label="Primary" class="hidden lg:flex items-center gap-6 text-xs font-semibold text-muted">
+            <!-- Principals Dropdown -->
+            <div class="relative" data-nav-dropdown>
+              <button
+                type="button"
+                aria-expanded="false"
+                aria-controls="nav-principals-menu"
+                data-nav-dropdown-trigger
+                class:list={[
+                  'inline-flex items-center gap-1 py-1.5 transition-colors cursor-pointer hover:text-sssiRed',
+                  isPrincipalsActive ? 'text-sssiRed font-bold' : 'text-muted',
+                ]}
+              >
+                <span>Principals</span>
+                <svg class="w-3.5 h-3.5 transition-transform" data-nav-chevron viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div
+                id="nav-principals-menu"
+                data-nav-dropdown-panel
+                class="hidden absolute left-0 top-full pt-2 w-72 z-50"
+              >
+                <ul class="bg-white rounded-2xl border border-hairline shadow-xl p-2 space-y-0.5">
+                  {principalsLinks.map((item) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        aria-current={currentPath === item.href ? 'page' : undefined}
+                        class="block px-3 py-2.5 rounded-xl hover:bg-offwhite transition-colors group"
+                      >
+                        <div class="text-xs font-semibold text-ink group-hover:text-sssiRed">{item.label}</div>
+                        <div class="font-mono text-[10px] text-subtle mt-0.5">{item.meta}</div>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Seafarers Dropdown -->
+            <div class="relative" data-nav-dropdown>
+              <button
+                type="button"
+                aria-expanded="false"
+                aria-controls="nav-seafarers-menu"
+                data-nav-dropdown-trigger
+                class:list={[
+                  'inline-flex items-center gap-1 py-1.5 transition-colors cursor-pointer hover:text-sssiRed',
+                  isSeafarersActive ? 'text-sssiRed font-bold' : 'text-muted',
+                ]}
+              >
+                <span>Seafarers</span>
+                <svg class="w-3.5 h-3.5 transition-transform" data-nav-chevron viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div
+                id="nav-seafarers-menu"
+                data-nav-dropdown-panel
+                class="hidden absolute left-0 top-full pt-2 w-72 z-50"
+              >
+                <ul class="bg-white rounded-2xl border border-hairline shadow-xl p-2 space-y-0.5">
+                  {seafarersLinks.map((item) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        aria-current={currentPath === item.href ? 'page' : undefined}
+                        class="block px-3 py-2.5 rounded-xl hover:bg-offwhite transition-colors group"
+                      >
+                        <div class="text-xs font-semibold text-ink group-hover:text-sssiRed">{item.label}</div>
+                        <div class="font-mono text-[10px] text-subtle mt-0.5">{item.meta}</div>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <a
+              href="/insights/"
+              aria-current={currentPath === '/insights/' ? 'page' : undefined}
+              class="hover:text-sssiRed transition-colors py-1.5"
+            >
+              MARINA Hub
+            </a>
+            <a
+              href="/about/"
+              aria-current={currentPath === '/about/' ? 'page' : undefined}
+              class="hover:text-sssiRed transition-colors py-1.5"
+            >
+              About
+            </a>
+          </nav>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              data-open-concierge="eu"
+              class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-xs transition-all cursor-pointer"
+            >
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+              <Icon name="message" class="w-3.5 h-3.5 text-emeraldLive" />
+              <span>Message Desk</span>
+            </button>
+            <a
+              href="/seafarers/apply/"
+              class="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all shadow-xs"
+            >
+              <span>Apply Now</span>
+              <Icon name="arrow-right" class="w-3.5 h-3.5" />
+            </a>
+            <!-- Mobile Hamburger -->
+            <button
+              type="button"
+              id="mobile-menu-toggle"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+              aria-label="Toggle Navigation Menu"
+              class="lg:hidden min-w-[40px] min-h-[40px] p-2 rounded-xl bg-white border border-hairline text-ink hover:bg-stone flex items-center justify-center cursor-pointer"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div
+          id="mobile-menu"
+          class="hidden lg:hidden pb-5 pt-3 border-t border-hairline space-y-3 text-sm"
+        >
+          <div>
+            <div class="px-3 font-mono text-[10px] font-bold uppercase tracking-wider text-sssiRed mb-1">
+              For Ship Principals
+            </div>
+            <ul class="space-y-0.5 font-semibold text-ink">
+              {principalsLinks.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={currentPath === item.href ? 'page' : undefined}
+                    class="block px-3 py-2.5 rounded-lg hover:bg-stone"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <div class="px-3 font-mono text-[10px] font-bold uppercase tracking-wider text-ink mb-1">
+              For Filipino Seafarers
+            </div>
+            <ul class="space-y-0.5 font-semibold text-ink">
+              {seafarersLinks.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={currentPath === item.href ? 'page' : undefined}
+                    class="block px-3 py-2.5 rounded-lg hover:bg-stone"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="pt-2 border-t border-hairline space-y-0.5 font-semibold text-ink">
+            <a href="/insights/" class="block px-3 py-2.5 rounded-lg hover:bg-stone">MARINA &amp; DMW Hub</a>
+            <a href="/about/" class="block px-3 py-2.5 rounded-lg hover:bg-stone">About Sea Sunshine Shipping</a>
+            <a href="/legal/" class="block px-3 py-2.5 rounded-lg hover:bg-stone">Legal, DMW Rules &amp; DPO</a>
+          </div>
+
+          <button
+            type="button"
+            data-open-concierge="eu"
+            data-close-mobile-menu
+            class="w-full min-h-[44px] text-left px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-xs font-semibold flex items-center gap-2 cursor-pointer"
+          >
+            <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            <span>Open Live Crewing Desk (WhatsApp / WeChat)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <!-- =========================================================
+         THREE-TIER COMPLIANCE & CERTIFICATION SHOWCASE FOOTER
+    ========================================================== -->
+    <footer id="compliance-footer" class="bg-stone text-muted pt-16 pb-24 lg:pb-14 border-t border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- TIER 1: VERIFIED ACCREDITATIONS & REGULATORY COMPLIANCE PANEL -->
+        <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 sm:p-8 lg:p-10 shadow-xs mb-14">
+          <!-- Tier 1 Header & Action Bar -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-7 mb-7 border-b border-hairline">
+            <div>
+              <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+                <span>Audited Licenses &amp; Standing</span>
+              </div>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                Verify Our Accreditations &amp; Licenses
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                data-copy-all-reg
+                class="min-h-[42px] px-4 py-2.5 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs transition-all flex items-center gap-2 cursor-pointer"
+              >
+                <Icon name="copy" class="w-3.5 h-3.5 text-muted" />
+                <span>Copy All License Codes</span>
+              </button>
+              <button
+                type="button"
+                data-open-dossier
+                class="min-h-[42px] px-4 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all flex items-center gap-2 shadow-2xs cursor-pointer"
+              >
+                <Icon name="shield-check" class="w-3.5 h-3.5" />
+                <span>Open Audit Dossier</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tier 1 Asymmetric 2-Column Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+            <!-- Left Column: Faithful Inline SVG GlobalGROUP ISO 9001 + UKAS 5965 -->
+            <button
+              type="button"
+              data-open-dossier
+              class="lg:col-span-5 text-left bg-offwhite hover:bg-white border border-hairline hover:border-sssiRedBorder rounded-xl p-6 transition-all cursor-pointer flex flex-col justify-between"
+            >
+              <div class="w-full">
+                <div class="bg-white rounded-xl border border-hairline p-4 flex items-center justify-center shadow-2xs mb-5">
+                  <BrandLogos variant="iso-ukas" />
+                </div>
+
+                <!-- Structured Audit Metadata -->
+                <div class="space-y-2 text-xs">
+                  <div class="flex items-center justify-between gap-2 pb-2 border-b border-hairline">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-subtle">Audit Status</span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[10px] font-bold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                      {credentials.registrations.iso9001.status}
+                    </span>
+                  </div>
+                  <div class="flex items-start justify-between gap-3">
+                    <span class="text-muted shrink-0">Scope:</span>
+                    <span class="font-semibold text-ink text-right">{credentials.registrations.iso9001.scope}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="text-muted shrink-0">Standard:</span>
+                    <span class="font-semibold text-ink text-right">{credentials.registrations.iso9001.standard}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="text-muted shrink-0">Accreditation Body:</span>
+                    <span class="font-semibold text-ink text-right">
+                      UKAS {credentials.registrations.iso9001.ukasCode} ({credentials.registrations.iso9001.certifier})
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </button>
+
+            <!-- Right Column: 2x2 Clickable Statutory Compliance Cards -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Card 1 -->
+              <button
+                type="button"
+                data-open-dossier
+                class="text-left bg-offwhite hover:bg-white border border-hairline hover:border-sssiRedBorder rounded-xl p-5 transition-all cursor-pointer group flex flex-col justify-between"
+              >
+                <div class="w-full">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-sssiRedTint text-sssiRed border border-sssiRedBorder">
+                      {credentials.registrations.dmwPoeaLicense.code}
+                    </span>
+                    <svg class="w-4 h-4 text-muted group-hover:text-sssiRed shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 7h10v10" />
+                      <path d="M7 17 17 7" />
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-sm text-ink">DMW / POEA License</h3>
+                  <p class="text-xs text-muted mt-2 leading-relaxed">
+                    {credentials.registrations.dmwPoeaLicense.summary}
+                  </p>
+                </div>
+                <div class="w-full mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">
+                  Inspect Credential &rarr;
+                </div>
+              </button>
+
+              <!-- Card 2 -->
+              <button
+                type="button"
+                data-open-dossier
+                class="text-left bg-offwhite hover:bg-white border border-hairline hover:border-sssiRedBorder rounded-xl p-5 transition-all cursor-pointer group flex flex-col justify-between"
+              >
+                <div class="w-full">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-white text-ink border border-hairline">
+                      {credentials.registrations.mlcStcw.code}
+                    </span>
+                    <svg class="w-4 h-4 text-muted group-hover:text-sssiRed shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 7h10v10" />
+                      <path d="M7 17 17 7" />
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-sm text-ink">{credentials.registrations.mlcStcw.label}</h3>
+                  <p class="text-xs text-muted mt-2 leading-relaxed">
+                    {credentials.registrations.mlcStcw.summary}
+                  </p>
+                </div>
+                <div class="w-full mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">
+                  Inspect Credential &rarr;
+                </div>
+              </button>
+
+              <!-- Card 3 -->
+              <button
+                type="button"
+                data-open-dossier
+                class="text-left bg-offwhite hover:bg-white border border-hairline hover:border-sssiRedBorder rounded-xl p-5 transition-all cursor-pointer group flex flex-col justify-between"
+              >
+                <div class="w-full">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-white text-ink border border-hairline">
+                      {credentials.registrations.marina.code}
+                    </span>
+                    <svg class="w-4 h-4 text-muted group-hover:text-sssiRed shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 7h10v10" />
+                      <path d="M7 17 17 7" />
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-sm text-ink">{credentials.registrations.marina.label}</h3>
+                  <p class="text-xs text-muted mt-2 leading-relaxed">
+                    {credentials.registrations.marina.summary}
+                  </p>
+                </div>
+                <div class="w-full mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">
+                  Inspect Credential &rarr;
+                </div>
+              </button>
+
+              <!-- Card 4 -->
+              <button
+                type="button"
+                data-open-dossier
+                class="text-left bg-offwhite hover:bg-white border border-hairline hover:border-sssiRedBorder rounded-xl p-5 transition-all cursor-pointer group flex flex-col justify-between"
+              >
+                <div class="w-full">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-white text-ink border border-hairline">
+                      {credentials.registrations.ra12021AndDpa.code}
+                    </span>
+                    <svg class="w-4 h-4 text-muted group-hover:text-sssiRed shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 7h10v10" />
+                      <path d="M7 17 17 7" />
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-sm text-ink">RA 12021 &amp; RA 10173</h3>
+                  <p class="text-xs text-muted mt-2 leading-relaxed">
+                    {credentials.registrations.ra12021AndDpa.summary}
+                  </p>
+                </div>
+                <div class="w-full mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">
+                  Inspect Credential &rarr;
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIER 2: CORPORATE DIRECTORY (4 COLUMNS) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
+          <!-- Col 1: Full Stacked Official SSSI SVG Logo & Heritage -->
+          <div class="space-y-3">
+            <a href="/" class="inline-block" aria-label="Sea Sunshine Shipping Inc. Home">
+              <BrandLogos variant="footer" />
+            </a>
+            <p class="text-xs italic text-ink font-medium leading-relaxed">
+              &ldquo;{credentials.tagline}&rdquo;
+            </p>
+            <p class="text-xs text-muted leading-relaxed">
+              Over {credentials.operatingHeritage} of ISO 9001-certified maritime manning in Manila, backed by tenured industry pioneers dedicated to {credentials.coreValues.join(', ')}.
+            </p>
+          </div>
+
+          <!-- Col 2: Manila Headquarters -->
+          <div class="space-y-2.5 text-xs">
+            <div class="font-mono text-ink font-bold uppercase tracking-wider mb-3">Manila Headquarters</div>
+            <p class="text-ink leading-relaxed font-medium">
+              {credentials.headquarters.line1}<br />
+              {credentials.headquarters.line2}<br />
+              {credentials.headquarters.line3}
+            </p>
+            <div class="pt-1 font-mono text-[11px] text-subtle">
+              {credentials.headquarters.officeHours}<br />
+              {credentials.headquarters.emergencyDesk}
+            </div>
+
+            <!-- Official Social Media Channels -->
+            <!-- TODO: Supply verified official SSSI Instagram, TikTok, Facebook, Substack, and YouTube URLs in .env -->
+            <div class="pt-3">
+              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-2">
+                Official Channels
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                {socialChannels.map((channel) => {
+                  const commonClass =
+                    'w-9 h-9 rounded-xl bg-white hover:bg-sssiRed hover:text-white border border-hairline hover:border-sssiRed text-ink inline-flex items-center justify-center transition-all shadow-2xs cursor-pointer';
+                  const iconSvg =
+                    channel.key === 'instagram' ? (
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                      </svg>
+                    ) : channel.key === 'tiktok' ? (
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.05A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                      </svg>
+                    ) : channel.key === 'facebook' ? (
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.7v3h2.6v8h3.2z" />
+                      </svg>
+                    ) : channel.key === 'substack' ? (
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20 3H4v2.5h16V3zm0 4.8H4v2.5h16V7.8zM4 12.6V21l8-4.5L20 21v-8.4H4z" />
+                      </svg>
+                    ) : (
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.4-1.9.5-3.8.5-5.8s-.1-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                      </svg>
+                    );
+
+                  return channel.url ? (
+                    <a
+                      href={channel.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Sea Sunshine Shipping on ${channel.label}`}
+                      class={commonClass}
+                    >
+                      {iconSvg}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      data-social-pending={channel.label}
+                      aria-label={`${channel.label} (Official URL pending configuration)`}
+                      class={commonClass}
+                    >
+                      {iconSvg}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 3: Direct Contacts -->
+          <div class="space-y-2.5 text-xs">
+            <div class="font-mono text-ink font-bold uppercase tracking-wider mb-3">Direct Contacts</div>
+            <div class="font-mono text-[11px] space-y-1.5">
+              <div>
+                <span class="text-ink font-semibold">Landlines:</span><br />
+                {credentials.contacts.landlines.join(' / ')}
+              </div>
+              <div>
+                <span class="text-ink font-semibold">Mobile:</span><br />
+                {credentials.contacts.b2bMobile.display} ({credentials.contacts.b2bMobile.carrier})<br />
+                {credentials.contacts.b2cMobile.display} ({credentials.contacts.b2cMobile.carrier})
+              </div>
+              <div class="pt-1">
+                <a href={`mailto:${credentials.contacts.emails.manning}`} class="text-sssiRed hover:underline block">
+                  {credentials.contacts.emails.manning}
+                </a>
+                <a href={`mailto:${credentials.contacts.emails.apply}`} class="text-ink hover:underline block mt-0.5">
+                  {credentials.contacts.emails.apply}
+                </a>
+                <a href={`mailto:${credentials.contacts.emails.dpo}`} class="text-subtle hover:text-sssiRed hover:underline block mt-0.5">
+                  {credentials.contacts.emails.dpo}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 4: Navigation Links -->
+          <div class="space-y-2.5 text-xs">
+            <div class="font-mono text-ink font-bold uppercase tracking-wider mb-3">Platform Navigation</div>
+            <ul class="space-y-2 font-medium">
+              <li><a href="/principals/" class="hover:text-sssiRed transition-colors">Principals Overview</a></li>
+              <li><a href="/principals/crew-matrix/" class="hover:text-sssiRed transition-colors">Live Standby Crew Matrix</a></li>
+              <li><a href="/fleet/dry-cargo/" class="hover:text-sssiRed transition-colors">Dry Cargo, Offshore &amp; Cruise</a></li>
+              <li><a href="/vetting-and-iso/" class="hover:text-sssiRed transition-colors">ISO 9001 Vetting &amp; Video Hub</a></li>
+              <li><a href="/seafarers/apply/" class="hover:text-sssiRed transition-colors">Seafarer 2-Min Application</a></li>
+              <li><a href="/insights/" class="hover:text-sssiRed transition-colors">MARINA &amp; DMW Hub</a></li>
+              <li><a href="/about/" class="hover:text-sssiRed transition-colors">About &amp; Manila Heritage</a></li>
+              <li>
+                <button type="button" data-open-dossier class="text-sssiRed hover:underline font-semibold cursor-pointer">
+                  Inspect Audit Dossier
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TIER 3: STATUTORY LEGAL STRIP -->
+        <div class="pt-6 border-t border-hairline flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs">
+          <div class="space-y-1">
+            <div class="text-ink font-semibold">&copy; 2026 {credentials.legalName} All rights reserved.</div>
+            <div class="font-mono text-[11px] text-subtle">
+              {credentials.registrations.dmwPoeaLicense.code} &bull; ISO 9001: {credentials.registrations.iso9001.regNo} &bull; UKAS {credentials.registrations.iso9001.ukasCode}
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted">
+            <a href="/legal/#zero-placement-fee" class="font-semibold text-ink hover:text-sssiRed transition-colors">
+              RA 12021 Sec. 31: No placement fee shall be charged to any Filipino seafarer
+            </a>
+            <span class="text-hairline hidden sm:inline" aria-hidden="true">|</span>
+            <a href="/legal/#privacy-policy" class="text-sssiRed hover:underline font-semibold">
+              RA 10173 Data Privacy Policy &amp; DPO Contact
+            </a>
+            <span class="text-hairline hidden sm:inline" aria-hidden="true">|</span>
+            <a href="/legal/#dmw-rules" class="hover:text-ink transition-colors">
+              2026 DMW In-House Recruitment Disclosure
+            </a>
+            <span class="text-hairline hidden sm:inline" aria-hidden="true">|</span>
+            <button type="button" data-open-consent class="underline hover:text-ink cursor-pointer">
+              Cookie Preferences
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <CrewingDeskWidget whatsappPrefill={whatsappPrefill} />
+    <AuditDossierModal />
+    <ConsentBanner />
+
+    <script>
+      function initHeaderNavigation() {
+        const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-dropdown]'));
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        const closeAllDropdowns = () => {
+          dropdowns.forEach((dd) => {
+            const trigger = dd.querySelector<HTMLButtonElement>('[data-nav-dropdown-trigger]');
+            const panel = dd.querySelector<HTMLElement>('[data-nav-dropdown-panel]');
+            const chevron = dd.querySelector<SVGElement>('[data-nav-chevron]');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            if (panel) panel.classList.add('hidden');
+            if (chevron) chevron.classList.remove('rotate-180');
+          });
+        };
+
+        dropdowns.forEach((dd) => {
+          const trigger = dd.querySelector<HTMLButtonElement>('[data-nav-dropdown-trigger]');
+          const panel = dd.querySelector<HTMLElement>('[data-nav-dropdown-panel]');
+          const chevron = dd.querySelector<SVGElement>('[data-nav-chevron]');
+          if (!trigger || !panel) return;
+
+          const setOpen = (open: boolean) => {
+            if (open) closeAllDropdowns();
+            trigger.setAttribute('aria-expanded', String(open));
+            panel.classList.toggle('hidden', !open);
+            chevron?.classList.toggle('rotate-180', open);
+          };
+
+          trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isHidden = panel.classList.contains('hidden');
+            setOpen(isHidden);
+          });
+
+          if (window.matchMedia('(hover: hover)').matches) {
+            dd.addEventListener('pointerenter', (e) => {
+              if (e.pointerType !== 'touch') setOpen(true);
+            });
+            dd.addEventListener('pointerleave', (e) => {
+              if (e.pointerType !== 'touch') setOpen(false);
+            });
+          }
+
+          dd.addEventListener('focusout', (e) => {
+            const nextTarget = e.relatedTarget as Node | null;
+            if (nextTarget && !dd.contains(nextTarget)) {
+              setOpen(false);
+            }
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          const target = e.target as HTMLElement | null;
+          if (!target) return;
+
+          const pendingSocial = target.closest<HTMLElement>('[data-social-pending]');
+          if (pendingSocial) {
+            const label = pendingSocial.dataset.socialPending ?? 'Social';
+            const w = window as unknown as { sssiShowToast?: (msg: string) => void };
+            w.sssiShowToast?.(`Official SSSI ${label} URL pending configuration in .env`);
+            return;
+          }
+
+          const insideAny = dropdowns.some((dd) => dd.contains(target));
+          if (!insideAny) closeAllDropdowns();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeAllDropdowns();
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+              mobileMenu.classList.add('hidden');
+              mobileToggle?.setAttribute('aria-expanded', 'false');
+              mobileToggle?.focus();
+            }
+          }
+        });
+
+        if (mobileToggle && mobileMenu) {
+          mobileToggle.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            mobileToggle.setAttribute('aria-expanded', String(isHidden));
+          });
+
+          mobileMenu.addEventListener('click', (e) => {
+            const target = e.target as HTMLElement | null;
+            if (target?.closest('a') || target?.closest('[data-close-mobile-menu]')) {
+              mobileMenu.classList.add('hidden');
+              mobileToggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHeaderNavigation, { once: true });
+      } else {
+        initHeaderNavigation();
+      }
+    </script>
+  </body>
+</html>

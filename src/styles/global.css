@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@config "../../tailwind.config.mjs";
+
+@theme {
+  --color-offwhite: #FAF9F6;
+  --color-stone: #F2F0EC;
+  --color-hairline: #E5E2DC;
+  --color-ink: #0F1C26;
+  --color-muted: #4A5568;
+  --color-subtle: #64748B;
+  --color-sssiRed: #A80000;
+  --color-sssiRedHover: #850000;
+  --color-sssiRedTint: #FDF2F2;
+  --color-sssiRedBorder: #F0D4D4;
+  --color-emeraldLive: #0F766E;
+
+  --font-display: "Plus Jakarta Sans", Inter, sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #FAF9F6;
+    color: #0F1C26;
+    scroll-behavior: smooth;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #A80000;
+    outline-offset: 2px;
+  }
+
+  /* Native <dialog> modal scroll containment and backdrop styling */
+  dialog:modal {
+    overscroll-behavior: contain;
+    margin: auto;
+    max-width: calc(100dvw - 2rem);
+    max-height: calc(100dvh - 2rem);
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  dialog::backdrop {
+    background: rgb(15 28 38 / 0.45);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Subtle scrollbar for modals and wide data tables */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: #F2F0EC;
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Active navigation indicator (never color alone) */
+header nav a[aria-current="page"] {
+  color: #A80000;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+}

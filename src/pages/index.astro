@@ -1,0 +1,586 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CrewMatrix from '../components/CrewMatrix.astro';
+import VideoFacade from '../components/VideoFacade.astro';
+import Icon from '../components/Icon.astro';
+import credentials from '../data/credentials.json';
+import insightsPosts from '../data/insights-posts.json';
+
+const featuredInsights = insightsPosts.slice(0, 4);
+
+const ytVetting = import.meta.env.PUBLIC_YT_VETTING_WALKTHROUGH_ID ?? '';
+const ytHqTour = import.meta.env.PUBLIC_YT_MANILA_HQ_TOUR_ID ?? '';
+const ytDmwFast = import.meta.env.PUBLIC_YT_DMW_FAST_TRACK_ID ?? '';
+---
+
+<BaseLayout
+  title="Sea Sunshine Shipping, Inc. (SSSI) — ISO 9001 Maritime Manning & Crewing Manila"
+  description="Over 21 years of ISO 9001 maritime manning in Manila. Deploy vetted Filipino crews for Bulk Carriers, Containers, Car Carriers, General Cargo, Offshore Rigs, and Cruise Ships."
+  canonicalPath="/"
+>
+  <!-- =========================================================
+       1. SPLIT-FUNNEL EDITORIAL HERO (OFF-WHITE)
+  ========================================================== -->
+  <section class="pt-12 pb-10 sm:pt-16 sm:pb-14 bg-offwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-hairline shadow-2xs mb-6">
+          <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span class="font-mono text-[11px] font-semibold text-ink tracking-tight">
+            Manila Crewing Desk Online &bull; Replies Under 45 Minutes
+          </span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-ink tracking-tight leading-[1.12]">
+          Deploy Vetted Filipino Crews.<br class="hidden sm:inline" />
+          Pass Every Port Inspection.
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-muted max-w-3xl mx-auto leading-relaxed">
+          {credentials.operatingHeritage} of ISO 9001 manning in Manila. We supply full crews and senior officers for
+          <strong class="text-ink font-semibold">
+            Bulk Carriers, Containers, Car Carriers, General Cargo, Offshore Rigs, and Cruise Ships
+          </strong>.
+        </p>
+      </div>
+
+      <!-- Dual Side-by-Side Pure White Action Cards -->
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <!-- Card A: For Ship Principals & Managers -->
+        <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-sssiRed">
+                <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+                For Ship Principals &amp; Managers
+              </span>
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-stone text-muted">
+                GR &bull; SG &bull; UK &bull; EU
+              </span>
+            </div>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-ink tracking-tight">
+              Hire Vetted Officers or Full Ship Crews
+            </h2>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Review ready Filipino officers cleared to join within 14 days. Every hire follows our ISO 9001 checks and qualifies for the 150-day DMW provisional onboarding window.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a
+              href="/principals/crew-matrix/"
+              class="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-sm transition-all shadow-xs"
+            >
+              <Icon name="table" class="w-4 h-4 shrink-0" />
+              <span>View Standby Crew</span>
+            </a>
+            <button
+              type="button"
+              data-open-concierge="eu"
+              class="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-sm transition-all cursor-pointer"
+            >
+              <Icon name="message" class="w-4 h-4 text-emeraldLive shrink-0" />
+              <span>Message Desk</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card B: For Filipino Seafarers -->
+        <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-ink">
+                <span class="w-1.5 h-1.5 rounded-full bg-ink" aria-hidden="true"></span>
+                For Filipino Seafarers
+              </span>
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                Zero Placement Fee
+              </span>
+            </div>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-ink tracking-tight">
+              Board Your Next Vessel Contract
+            </h2>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Join our Manila standby pool in 2 minutes from your phone. Zero placement fees under RA 12021, clear written contracts, and structured cadetship promotion.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a
+              href="/seafarers/apply/"
+              class="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ink hover:bg-slate-800 text-white font-semibold text-sm transition-all shadow-xs"
+            >
+              <Icon name="smartphone" class="w-4 h-4 shrink-0" />
+              <span>Apply in 2 Minutes</span>
+            </a>
+            <button
+              type="button"
+              data-open-concierge="seafarer"
+              class="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-sm transition-all cursor-pointer"
+            >
+              <Icon name="send" class="w-4 h-4 text-emeraldLive shrink-0" />
+              <span>Message on WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Institutional Trust Strip (JetBrains Mono) -->
+      <div class="mt-10 pt-6 border-t border-hairline">
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 font-mono text-[11px] font-semibold text-muted tracking-wide">
+          <span class="text-ink">21+ YEARS IN MANILA</span>
+          <span class="text-hairline hidden sm:inline" aria-hidden="true">|</span>
+          <span>ISO 9001 (<strong class="text-ink">{credentials.registrations.iso9001.regNo}</strong>)</span>
+          <span class="text-hairline hidden sm:inline" aria-hidden="true">|</span>
+          <span>UKAS <strong class="text-ink">{credentials.registrations.iso9001.ukasCode}</strong></span>
+          <span class="text-hairline hidden sm:inline" aria-hidden="true">|</span>
+          <span>{credentials.registrations.dmwPoeaLicense.code}</span>
+          <span class="text-hairline hidden sm:inline" aria-hidden="true">|</span>
+          <span class="text-sssiRed">150-DAY DMW FAST-TRACK</span>
+          <span class="text-hairline hidden sm:inline" aria-hidden="true">|</span>
+          <span class="text-emeraldLive">ZERO PLACEMENT FEE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. LIVE ANONYMIZED STANDBY CREW MATRIX
+  ========================================================== -->
+  <CrewMatrix defaultVesselFilter="All" bgTone="stone" />
+
+  <!-- =========================================================
+       3. FLEET SPECIALIZATION WAVES
+  ========================================================== -->
+  <section id="fleet-waves" class="py-16 bg-offwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+          <span>Core Fleet Capabilities</span>
+        </div>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+          Crew Three Core Vessel Verticals
+        </h2>
+        <p class="mt-2 text-sm text-muted leading-relaxed">
+          Select a fleet type below to review matching officers, required safety tickets, and standby availability.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Wave 1: Dry Cargo & Car Carriers -->
+        <article class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 sm:p-7 flex flex-col justify-between shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-sssiRedTint text-sssiRed border border-sssiRedBorder">
+                Wave 1 &bull; Core Fleet
+              </span>
+              <Icon name="ship" class="w-5 h-5 text-ink" />
+            </div>
+            <h3 class="font-display font-bold text-xl text-ink">Dry Cargo &amp; Car Carriers</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Full crews and senior officers for <strong class="text-ink">Capesize, Panamax, and Supramax Bulk Carriers, Wood Chip Carriers, Containers, General Cargo, and PCTC Car Carriers</strong>.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-muted">
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="w-3.5 h-3.5 text-sssiRed shrink-0 mt-0.5" />
+                <span>RightShip and Paris/Tokyo MoU inspection ready</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="w-3.5 h-3.5 text-sssiRed shrink-0 mt-0.5" />
+                <span>Engineers trained on MAN B&amp;W ME-C and RT-flex engines</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="w-3.5 h-3.5 text-sssiRed shrink-0 mt-0.5" />
+                <span>Built for Greek, Singaporean, and European fleet standards</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 flex flex-col gap-2">
+            <a
+              href="/fleet/dry-cargo/"
+              class="min-h-[42px] w-full py-2.5 px-4 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all flex items-center justify-center gap-2"
+            >
+              <Icon name="ship" class="w-4 h-4" />
+              <span>View Dry Cargo Crew</span>
+            </a>
+            <button
+              type="button"
+              data-filter-matrix-vessel="Bulk / Capesize"
+              class="min-h-[40px] w-full py-2 px-4 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Icon name="sliders" class="w-3.5 h-3.5 text-sssiRed" />
+              <span>Filter Standby Pool</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Wave 2: Offshore Drilling & Oil Rigs -->
+        <article class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6 sm:p-7 flex flex-col justify-between shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-stone text-ink border border-hairline">
+                Wave 2 &bull; Energy
+              </span>
+              <Icon name="hard-hat" class="w-5 h-5 text-ink" />
+            </div>
+            <h3 class="font-display font-bold text-xl text-ink">Offshore Drilling &amp; Oil Rigs</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Safety-cleared technical officers, ETOs, crane operators, and rig ratings for Jack-Up, Semi-Submersible, and DP3 units.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-muted">
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="w-3.5 h-3.5 text-sssiRed shrink-0 mt-0.5" />
+                <span>Verified OPITO, BOSIET, FOET, and HUET certificates</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="w-3.5 h-3.5 text-sssiRed shrink-0 mt-0.5" />
+                <span>Current H2S, Rigging/Slinging, and OGUK medicals</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="w-3.5 h-3.5 text-sssiRed shrink-0 mt-0.5" />
+                <span>Verified incident-free offshore work history</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 flex flex-col gap-2">
+            <a
+              href="/fleet/offshore/"
+              class="min-h-[42px] w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-slate-800 text-white font-semibold text-xs transition-all flex items-center justify-center gap-2"
+            >
+              <Icon name="hard-hat" class="w-4 h-4" />
+              <span>View Offshore Crew</span>
+            </a>
+            <button
+              type="button"
+              data-filter-matrix-vessel="Offshore Rigs"
+              class="min-h-[40px] w-full py-2 px-4 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Icon name="sliders" class="w-3.5 h-3.5 text-sssiRed" />
+              <span>Filter Standby Pool</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Wave 3: Cruise Ships & Private Yachts -->
+        <article class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6 sm:p-7 flex flex-col justify-between shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-stone text-ink border border-hairline">
+                Wave 3 &bull; Hospitality
+              </span>
+              <Icon name="compass" class="w-5 h-5 text-ink" />
+            </div>
+            <h3 class="font-display font-bold text-xl text-ink">Cruise Ships &amp; Private Yachts</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Experienced deck officers, marine engineers, hotel directors, chief stewards, and catering teams for European cruise lines and private yachts.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-muted">
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="w-3.5 h-3.5 text-sssiRed shrink-0 mt-0.5" />
+                <span>Verified STCW Crowd &amp; Crisis Management tickets</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="w-3.5 h-3.5 text-sssiRed shrink-0 mt-0.5" />
+                <span>Valid US C1/D and Schengen visas ready to fly</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="w-3.5 h-3.5 text-sssiRed shrink-0 mt-0.5" />
+                <span>Tested English fluency and hospitality references</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 flex flex-col gap-2">
+            <a
+              href="/fleet/cruise-yacht/"
+              class="min-h-[42px] w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-slate-800 text-white font-semibold text-xs transition-all flex items-center justify-center gap-2"
+            >
+              <Icon name="compass" class="w-4 h-4" />
+              <span>View Cruise &amp; Yacht Crew</span>
+            </a>
+            <button
+              type="button"
+              data-filter-matrix-vessel="Cruise & Yacht"
+              class="min-h-[40px] w-full py-2 px-4 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Icon name="sliders" class="w-3.5 h-3.5 text-sssiRed" />
+              <span>Filter Standby Pool</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. ISO 9001 VETTING & VIDEO HUB
+  ========================================================== -->
+  <section id="vetting" class="py-16 bg-stone border-y border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+            <span>ISO 9001:2015 Screening &bull; Reg. {credentials.registrations.iso9001.regNo}</span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+            Verify Every Officer Before Boarding
+          </h2>
+          <p class="mt-2 text-sm text-muted leading-relaxed">
+            Every seafarer clears five documented Manila checks before we send a single CV. That keeps your vessels free of port detentions, medical claims, and avoidable crew turnover.
+          </p>
+        </div>
+        <a
+          href="/vetting-and-iso/"
+          class="self-start md:self-auto min-h-[42px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-offwhite border border-hairline text-ink font-semibold text-xs transition-all"
+        >
+          <Icon name="shield-check" class="w-4 h-4 text-sssiRed" />
+          <span>Review 5-Stage Screening</span>
+        </a>
+      </div>
+
+      <!-- 4 Core Checks -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="bg-white rounded-xl border border-hairline p-5">
+          <div class="w-9 h-9 rounded-lg bg-sssiRedTint border border-sssiRedBorder text-sssiRed flex items-center justify-center mb-3.5 font-mono text-xs font-bold">
+            01
+          </div>
+          <h3 class="font-display font-bold text-sm text-ink">Pass Port Inspections</h3>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">
+            Pre-departure technical briefings match Paris MoU, Tokyo MoU, and RightShip inspection checklists.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-hairline p-5">
+          <div class="w-9 h-9 rounded-lg bg-sssiRedTint border border-sssiRedBorder text-sssiRed flex items-center justify-center mb-3.5 font-mono text-xs font-bold">
+            02
+          </div>
+          <h3 class="font-display font-bold text-sm text-ink">Cut Medical &amp; P&amp;I Claims</h3>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">
+            Accredited PEME medical checks and clean RA 12021 contract records protect shipowners.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-hairline p-5">
+          <div class="w-9 h-9 rounded-lg bg-sssiRedTint border border-sssiRedBorder text-sssiRed flex items-center justify-center mb-3.5 font-mono text-xs font-bold">
+            03
+          </div>
+          <h3 class="font-display font-bold text-sm text-ink">Confirm Every License</h3>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">
+            We verify MARINA certificates, past employer references, and Marlins/CES exam scores directly.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-hairline p-5">
+          <div class="w-9 h-9 rounded-lg bg-sssiRedTint border border-sssiRedBorder text-sssiRed flex items-center justify-center mb-3.5 font-mono text-xs font-bold">
+            04
+          </div>
+          <h3 class="font-display font-bold text-sm text-ink">Retain Reliable Crew</h3>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">
+            Tenured Manila staff, cadet promotion tracks, and active family welfare keep officers returning.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Click-to-Load Official SSSI Video Facades -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <VideoFacade
+          id="home-vetting"
+          title="Watch Our ISO 9001 Screening Process"
+          duration="2:45"
+          badge="Principal Brief"
+          summary="See how our Manila desk verifies licenses, sea records, and medicals before shortlisting."
+          description="Our Head of Operations walks ship principals through SSSI's 5-stage officer screening, MARINA verification, and pre-departure inspection checks."
+          youtubeId={ytVetting}
+          envKeyName="PUBLIC_YT_VETTING_WALKTHROUGH_ID"
+        />
+        <VideoFacade
+          id="home-hq"
+          title="Tour Our Manila Headquarters"
+          duration="3:10"
+          badge="Office Tour"
+          summary="Step inside our Port Area operations desk, documentation team, and crew briefing rooms."
+          description="Walk through our 3rd Floor Delgado Building office in Port Area, Manila and meet our crewing, documentation, and pre-departure briefing teams."
+          youtubeId={ytHqTour}
+          envKeyName="PUBLIC_YT_MANILA_HQ_TOUR_ID"
+        />
+        <VideoFacade
+          id="home-dmw"
+          title="Understand the 150-Day DMW Rule"
+          duration="2:15"
+          badge="2026 DMW Rules"
+          summary="Learn how foreign ship managers deploy trial crews in weeks under provisional accreditation."
+          description="A short breakdown showing how European, UK, and Singaporean ship managers onboard rapidly under the 2026 DMW 150-day provisional accreditation window."
+          youtubeId={ytDmwFast}
+          envKeyName="PUBLIC_YT_DMW_FAST_TRACK_ID"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. 150-DAY DMW FAST-TRACK TIMELINE
+  ========================================================== -->
+  <section id="dmw-fast-track" class="py-16 bg-offwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+            <span>2026 DMW Provisional Track</span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+            Onboard Your Fleet in Weeks, Not Quarters
+          </h2>
+          <p class="mt-2 text-sm text-muted leading-relaxed">
+            Move from your first inquiry to signed-on crew using the 2026 DMW 150-day provisional accreditation rule while full accreditation runs in parallel.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a
+            href="/principals/"
+            class="min-h-[42px] px-4 py-2.5 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-2 transition-all"
+          >
+            <Icon name="file-text" class="w-4 h-4 text-sssiRed" />
+            <span>View Onboarding Steps</span>
+          </a>
+          <button
+            type="button"
+            data-open-concierge="eu"
+            class="min-h-[42px] px-4 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center gap-2 transition-all cursor-pointer"
+          >
+            <Icon name="calendar" class="w-4 h-4" />
+            <span>Book a 15-Min Briefing</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Step Horizontal Timeline -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl border border-hairline p-6">
+          <div class="font-mono text-xs font-bold text-sssiRed mb-3">STEP 01 &bull; DAY 1–3</div>
+          <h3 class="font-display font-bold text-base text-ink">Send Your Vessel Specs</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">
+            Message our desk on WhatsApp or WeChat. Receive vetted, anonymized officer CVs within 24 hours.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-hairline p-6">
+          <div class="font-mono text-xs font-bold text-sssiRed mb-3">STEP 02 &bull; DAY 4–10</div>
+          <h3 class="font-display font-bold text-base text-ink">File Provisional DMW</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">
+            We file your Manning Agreement under the 2026 DMW 150-day provisional accreditation window.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-hairline p-6">
+          <div class="font-mono text-xs font-bold text-sssiRed mb-3">STEP 03 &bull; DAY 11–21</div>
+          <h3 class="font-display font-bold text-base text-ink">Interview &amp; Clear Crew</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">
+            Your Fleet Manager interviews shortlisted officers while we complete flag documents, visas, and medicals.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6">
+          <div class="font-mono text-xs font-bold text-emeraldLive mb-3">STEP 04 &bull; DAY 22+</div>
+          <h3 class="font-display font-bold text-base text-ink">Deploy &amp; Scale Your Fleet</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">
+            Your crew joins the vessel on schedule while regular accreditation finishes in parallel.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. B2C SEAFARER STANDBY POOL ROUTER
+  ========================================================== -->
+  <section class="py-16 bg-stone border-y border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-emeraldLive mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            <span>RA 12021 Sec. 31 &bull; Zero Placement Fee</span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+            Join Our Manila Standby Pool in 2 Minutes
+          </h2>
+          <p class="mt-2 text-sm text-muted leading-relaxed">
+            Submit your rank, vessel experience, valid documents, and CV straight from your phone. We recruit directly for Dry Bulk, Container, Car Carrier, Wood Chip, General Cargo, Offshore Rig, and Cruise vessels with zero placement fees.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+          <a
+            href="/seafarers/apply/"
+            class="min-h-[46px] px-6 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 shadow-xs"
+          >
+            <Icon name="smartphone" class="w-4 h-4" />
+            <span>Start 2-Minute Application</span>
+          </a>
+          <a
+            href="/seafarers/"
+            class="min-h-[44px] px-6 py-2.5 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs transition-all flex items-center justify-center gap-2"
+          >
+            <Icon name="users" class="w-4 h-4 text-ink" />
+            <span>Explore Seafarer Welfare</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. MARINA & DMW COMPLIANCE HUB PREVIEW
+  ========================================================== -->
+  <section id="insights" class="py-16 bg-offwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+            <span>Regulatory Briefings</span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+            Read Current MARINA &amp; DMW Updates
+          </h2>
+        </div>
+        <a
+          href="/insights/"
+          class="self-start md:self-auto min-h-[42px] px-4 py-2.5 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-2 transition-all"
+        >
+          <Icon name="book-open" class="w-4 h-4 text-sssiRed" />
+          <span>Read All 6 Briefs</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {featuredInsights.map((post) => (
+          <article class="bg-white rounded-2xl border border-hairline p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span
+                  class:list={[
+                    'font-mono text-[10px] font-bold px-2 py-0.5 rounded',
+                    post.audience === 'Principals'
+                      ? 'bg-sssiRedTint text-sssiRed border border-sssiRedBorder'
+                      : 'bg-stone text-ink',
+                  ]}
+                >
+                  For {post.audience}
+                </span>
+                <span class="font-mono text-[10px] text-subtle">{post.category}</span>
+              </div>
+              <h3 class="font-display font-bold text-sm text-ink leading-snug">{post.title}</h3>
+              <p class="text-xs text-muted mt-2 leading-relaxed">{post.summary}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-hairline font-mono text-[10px] text-sssiRed font-semibold">
+              {post.badgeDate}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

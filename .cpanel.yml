@@ -1,0 +1,29 @@
+---
+# Sea Sunshine Shipping, Inc. (seasunshineshipping.com.ph)
+# cPanel Git Version Control Deployment Descriptor (Phase 1 + Phase 2 Mission Control)
+#
+# SETUP BEFORE FIRST DEPLOY:
+# 1. Replace PLACEHOLDER_CONFIG_CPANEL_USER below with your live cPanel username.
+# 2. Ensure dist/ is built and place live secrets strictly outside webroot at
+#    /home/<cpanel_user>/sssi_config/config.php (0640).
+# 3. Ensure /home/<cpanel_user>/sssi_uploads/ (0750), /home/<cpanel_user>/sssi_logs/ (0750),
+#    and /home/<cpanel_user>/sssi_backups_tmp/ (0750) exist.
+
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/PLACEHOLDER_CONFIG_CPANEL_USER/public_html/
+    - /bin/mkdir -p $DEPLOYPATH $DEPLOYPATH/api $DEPLOYPATH/scripts $DEPLOYPATH/database $DEPLOYPATH/mission-control $DEPLOYPATH/shortlist
+    - /bin/cp -R dist/* $DEPLOYPATH
+    - /bin/cp cpanel-backend/.htaccess $DEPLOYPATH/.htaccess
+    - /bin/cp cpanel-backend/api/*.php $DEPLOYPATH/api/
+    - /bin/cp cpanel-backend/scripts/*.php $DEPLOYPATH/scripts/
+    - /bin/cp cpanel-backend/database/schema.sql $DEPLOYPATH/database/
+    - /bin/cp cpanel-backend/database/seed_admin.php $DEPLOYPATH/database/
+    - /bin/cp cpanel-backend/database/.htaccess $DEPLOYPATH/database/.htaccess
+    - /bin/cp -R cpanel-backend/mission-control/* $DEPLOYPATH/mission-control/
+    - /bin/cp cpanel-backend/mission-control/.htaccess $DEPLOYPATH/mission-control/.htaccess
+    - /bin/cp -R cpanel-backend/shortlist/* $DEPLOYPATH/shortlist/
+    - /bin/cp cpanel-backend/shortlist/.htaccess $DEPLOYPATH/shortlist/.htaccess
+    - /bin/rm -f $DEPLOYPATH/config.php $DEPLOYPATH/config.sample.php $DEPLOYPATH/.env $DEPLOYPATH/.gitkeep
+    - /usr/bin/find $DEPLOYPATH -type d -exec /bin/chmod 755 {} +
+    - /usr/bin/find $DEPLOYPATH -type f -exec /bin/chmod 644 {} +

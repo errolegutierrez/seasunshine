@@ -1,0 +1,413 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandLogos from '../components/BrandLogos.astro';
+import Icon from '../components/Icon.astro';
+import credentials from '../data/credentials.json';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Legal, DMW Rules & Privacy Policy', path: '/legal/' },
+];
+
+const faqItems = [
+  {
+    question: 'How long do you keep uploaded seafarer CVs?',
+    answer:
+      'Seafarer CVs and application logs stay outside public web folders for active crew pooling only. We delete them on written request to dpo@seasunshineshipping.com.ph or automatically after 24 months of inactivity.',
+  },
+  {
+    question: 'How do I request access, changes, or deletion of my records?',
+    answer:
+      'Submit the DPO Privacy Request form on /legal/#privacy-policy or email dpo@seasunshineshipping.com.ph directly.',
+  },
+];
+---
+
+<BaseLayout
+  title="Legal, 2026 DMW Rules, RA 12021 Zero Placement Fee & RA 10173 Privacy Policy | SSSI"
+  description="Read official disclosures for Sea Sunshine Shipping, Inc. (POEA-043-SB-060221-R-MLC): 2026 DMW rules, RA 12021 Sec. 31 Zero Placement Fee, RA 10173 / GDPR Privacy Policy, DPO Portal, and ISO 9001 Policy."
+  canonicalPath="/legal/"
+  breadcrumbs={breadcrumbs}
+  faqItems={faqItems}
+>
+  <!-- Hero & Quick Anchor Navigation -->
+  <section class="pt-12 pb-10 bg-offwhite border-b border-hairline">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-subtle flex items-center gap-2">
+        <a href="/" class="hover:text-sssiRed">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink font-semibold">Legal &amp; Privacy</span>
+      </nav>
+
+      <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+        <span>Licenses, Rights &amp; Data Privacy &bull; {credentials.registrations.dmwPoeaLicense.code}</span>
+      </div>
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
+        Review Our Licenses, Seafarer Rights &amp; Privacy Policy.
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">
+        Official disclosures governing Sea Sunshine Shipping, Inc. under Philippine maritime law (DMW, MARINA, RA 12021), the Data Privacy Act (RA 10173), EU/UK GDPR, and ISO 9001:2015.
+      </p>
+
+      <!-- Anchor Navigation -->
+      <nav aria-label="Legal Sections" class="mt-6 flex flex-wrap gap-2">
+        <a href="#dmw-rules" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-stone border border-hairline text-xs font-semibold text-ink inline-flex items-center gap-1.5">
+          <Icon name="file-text" class="w-3.5 h-3.5 text-sssiRed" />
+          <span>1. 2026 DMW Rules</span>
+        </a>
+        <a href="#zero-placement-fee" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-stone border border-hairline text-xs font-semibold text-ink inline-flex items-center gap-1.5">
+          <Icon name="shield-check" class="w-3.5 h-3.5 text-emeraldLive" />
+          <span>2. Zero Placement Fee</span>
+        </a>
+        <a href="#privacy-policy" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-sssiRedTint border border-sssiRedBorder text-xs font-semibold text-sssiRed inline-flex items-center gap-1.5">
+          <Icon name="lock" class="w-3.5 h-3.5" />
+          <span>3. Privacy &amp; DPO Portal</span>
+        </a>
+        <a href="#iso-quality-policy" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-stone border border-hairline text-xs font-semibold text-ink inline-flex items-center gap-1.5">
+          <Icon name="check-circle" class="w-3.5 h-3.5 text-ink" />
+          <span>4. ISO 9001 Policy</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Main Statutory Sections -->
+  <div class="py-14 bg-stone">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+      <!-- SECTION 1: #dmw-rules -->
+      <section id="dmw-rules" class="scroll-mt-24 bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 sm:p-8 shadow-xs space-y-4">
+        <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed">
+          Section 01 &bull; DMW &amp; MARINA Standing
+        </div>
+        <h2 class="font-display font-bold text-2xl text-ink">
+          2026 DMW Rules &amp; Official Recruitment Channels
+        </h2>
+        <div class="space-y-3 text-xs sm:text-sm text-muted leading-relaxed">
+          <p>
+            <strong class="text-ink">{credentials.legalName}</strong> holds active DMW / POEA License <strong class="font-mono text-ink">{credentials.registrations.dmwPoeaLicense.code}</strong> and tracks MARINA standards under <strong class="font-mono text-ink">{credentials.registrations.marina.code}</strong>, in line with MLC 2006 and IMO STCW rules.
+          </p>
+          <p>
+            <strong class="text-ink">150-Day Provisional Accreditation:</strong> Under the 2026 DMW Seabased Rules, we file Manning Agreements under the 150-day provisional accreditation window while regular accreditation runs in parallel, subject to DMW review.
+          </p>
+          <p>
+            <strong class="text-ink">In-House Media Only:</strong> Every job notice and video on <span class="font-mono text-ink">seasunshineshipping.com.ph</span> is published directly by Sea Sunshine Shipping, Inc. We do not use third-party recruitment vloggers or informal agents. Official recruitment happens only through our Manila office ({credentials.headquarters.fullAddress}), <span class="font-mono text-ink">{credentials.contacts.emails.apply}</span>, and <span class="font-mono text-ink">{credentials.contacts.b2cMobile.display}</span>.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 2: #zero-placement-fee -->
+      <section id="zero-placement-fee" class="scroll-mt-24 bg-white rounded-2xl border border-hairline border-t-2 border-t-emeraldLive p-6 sm:p-8 shadow-xs space-y-4">
+        <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-emeraldLive">
+          Section 02 &bull; Magna Carta of Filipino Seafarers
+        </div>
+        <h2 class="font-display font-bold text-2xl text-ink">
+          RA 12021 Sec. 31 Zero Placement Fee Policy
+        </h2>
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold text-sm">
+          {credentials.registrations.ra12021AndDpa.zeroPlacementFeeNotice}
+        </div>
+        <div class="space-y-3 text-xs sm:text-sm text-muted leading-relaxed">
+          <p>
+            Sea Sunshine Shipping, Inc. charges <strong class="text-ink">zero placement fees</strong> under Republic Act No. 12021, Section 31, and MLC 2006.
+          </p>
+          <p>
+            We never collect application payments online or through third parties. Report any fee demand immediately to our Manila landlines (<span class="font-mono text-ink">{credentials.contacts.landlines.join(' / ')}</span>) or <a href={`mailto:${credentials.contacts.emails.apply}`} class="text-sssiRed font-semibold underline">{credentials.contacts.emails.apply}</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 3: #privacy-policy -->
+      <section id="privacy-policy" class="scroll-mt-24 bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 sm:p-8 shadow-xs space-y-6">
+        <div>
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed mb-1.5">
+            Section 03 &bull; RA 10173 &amp; EU / UK GDPR
+          </div>
+          <h2 class="font-display font-bold text-2xl text-ink">
+            Data Privacy Policy &amp; DPO Request Portal
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-offwhite border border-hairline space-y-1.5">
+            <div class="font-display font-bold text-sm text-ink">1. Secure Off-Webroot Storage</div>
+            <p class="text-muted leading-relaxed">
+              We collect only the details needed for crew matching and principal inquiries. Uploaded CVs (PDF/JPG/PNG &le; 5MB) are file-verified, renamed with random IDs, and stored outside public web folders.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-offwhite border border-hairline space-y-1.5">
+            <div class="font-display font-bold text-sm text-ink">2. Anonymized Public Crew List</div>
+            <p class="text-muted leading-relaxed">
+              Our Standby Crew Matrix shows Crew IDs, ranks, ship experience, certificates, vetting scores, and join windows only. Names, emails, phones, and passport numbers are stripped automatically.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-offwhite border border-hairline space-y-1.5">
+            <div class="font-display font-bold text-sm text-ink">3. 24-Month Retention Limit</div>
+            <p class="text-muted leading-relaxed">
+              CVs and intake records are used strictly for active crew pooling and purged upon written DPO request or after <strong>24 months of inactivity</strong>.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-offwhite border border-hairline space-y-1.5">
+            <div class="font-display font-bold text-sm text-ink">4. Opt-In Cookie &amp; Ad Controls</div>
+            <p class="text-muted leading-relaxed">
+              Marketing tags (Google Ads, Meta Pixel, TikTok Pixel) stay off until you opt in.{' '}
+              <button type="button" data-open-consent class="text-sssiRed font-semibold underline cursor-pointer">
+                Update Cookie Preferences
+              </button>
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive DPO Privacy Request Form -->
+        <div class="pt-4 border-t border-hairline">
+          <div class="mb-5">
+            <h3 class="font-display font-bold text-lg text-ink">
+              Request Data Access, Updates, or Deletion
+            </h3>
+            <p class="text-xs text-muted mt-0.5">
+              Direct Data Protection Officer email:{' '}
+              <a href={`mailto:${credentials.contacts.emails.dpo}`} class="font-mono font-semibold text-sssiRed hover:underline">
+                {credentials.contacts.emails.dpo}
+              </a>
+            </p>
+          </div>
+
+          <form
+            id="dpo-privacy-form"
+            action="/api/privacy-request.php"
+            method="POST"
+            class="p-5 rounded-2xl bg-offwhite border border-hairline space-y-4 text-xs"
+            data-dpo-email={credentials.contacts.emails.dpo}
+          >
+            <input type="hidden" name="csrf_token" id="dpo-csrf" value="" />
+
+            <!-- Honeypot -->
+            <div class="sr-only" aria-hidden="true">
+              <label for="dpo-website">Website URL</label>
+              <input id="dpo-website" type="text" name="website_url" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="dpo-request-type" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+                  Request Type <span aria-hidden="true" class="text-sssiRed">*</span>
+                </label>
+                <select
+                  id="dpo-request-type"
+                  name="request_type"
+                  required
+                  class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm sm:text-xs font-semibold text-ink focus:outline-none focus:border-sssiRed"
+                >
+                  <option value="Data Erasure / Deletion">Delete My CV &amp; Records</option>
+                  <option value="Data Access">Send Copy of My Records</option>
+                  <option value="Data Correction">Correct My Details</option>
+                  <option value="Consent Withdrawal">Withdraw Consent / Unsubscribe</option>
+                </select>
+              </div>
+              <div>
+                <label for="dpo-ref-id" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+                  Application Reference ID (Optional)
+                </label>
+                <input
+                  id="dpo-ref-id"
+                  name="reference_id"
+                  type="text"
+                  autocorrect="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  placeholder="e.g., SSSI-2026-XXXX"
+                  class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+                />
+              </div>
+              <div>
+                <label for="dpo-name" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+                  Full Name <span aria-hidden="true" class="text-sssiRed">*</span>
+                </label>
+                <input
+                  id="dpo-name"
+                  name="full_name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Your full legal name"
+                  class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+                />
+              </div>
+              <div>
+                <label for="dpo-email" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+                  Email Address <span aria-hidden="true" class="text-sssiRed">*</span>
+                </label>
+                <input
+                  id="dpo-email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  required
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  placeholder="you@email.com"
+                  class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="dpo-details" class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+                  Request Details <span aria-hidden="true" class="text-sssiRed">*</span>
+                </label>
+                <textarea
+                  id="dpo-details"
+                  name="details"
+                  rows="3"
+                  required
+                  placeholder="State which records you want to view, update, or delete."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Mandatory UNCHECKED-by-default Consent Checkbox -->
+            <div class="flex items-start gap-2.5">
+              <input
+                id="dpo-consent"
+                name="dpa_consent"
+                type="checkbox"
+                value="true"
+                required
+                class="mt-0.5 w-4 h-4 accent-sssiRed shrink-0 cursor-pointer"
+              />
+              <label for="dpo-consent" class="text-[11px] text-ink leading-relaxed cursor-pointer">
+                I confirm this request is for my own records (or authorized on behalf of the data subject) and authorize the Data Protection Officer (<span class="font-mono text-[10px]">{credentials.contacts.emails.dpo}</span>) to verify my identity and process it under RA 10173 / GDPR.
+              </label>
+            </div>
+
+            <div
+              id="dpo-status"
+              role="status"
+              aria-live="polite"
+              class="hidden rounded-xl px-4 py-2.5 text-xs font-semibold"
+            ></div>
+
+            <button
+              type="submit"
+              id="dpo-submit"
+              class="min-h-[44px] px-5 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <Icon name="send" class="w-4 h-4" />
+              <span>Send Request to DPO</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SECTION 4: #iso-quality-policy -->
+      <section id="iso-quality-policy" class="scroll-mt-24 bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6 sm:p-8 shadow-xs">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-ink">
+              Section 04 &bull; Quality Management
+            </div>
+            <h2 class="font-display font-bold text-2xl text-ink">
+              ISO 9001:2015 Quality Policy
+            </h2>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              Sea Sunshine Shipping, Inc. operates an audited <strong class="text-ink">ISO 9001:2015 Quality Management System</strong> certified by GlobalGROUP under <strong class="font-mono text-ink">Registration No. {credentials.registrations.iso9001.regNo}</strong> and accredited by <strong class="font-mono text-ink">UKAS Management Systems {credentials.registrations.iso9001.ukasCode}</strong>.
+            </p>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              <strong class="text-ink">Certified Scope:</strong> {credentials.registrations.iso9001.scope}. Every deployment follows verified MARINA/STCW license checks, accredited PEME medical screening, and MLC 2006 welfare standards.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="bg-offwhite rounded-xl border border-hairline p-4 w-full flex items-center justify-center">
+              <BrandLogos variant="iso-ukas" class="w-full max-w-[260px] h-auto" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  function initDpoForm() {
+    const form = document.getElementById('dpo-privacy-form') as HTMLFormElement | null;
+    const csrfInput = document.getElementById('dpo-csrf') as HTMLInputElement | null;
+    const consentBox = document.getElementById('dpo-consent') as HTMLInputElement | null;
+    const statusEl = document.getElementById('dpo-status') as HTMLElement | null;
+    const submitBtn = document.getElementById('dpo-submit') as HTMLButtonElement | null;
+    if (!form || !csrfInput || !consentBox || !statusEl || !submitBtn) return;
+
+    const dpoEmail = form.dataset.dpoEmail ?? 'dpo@seasunshineshipping.com.ph';
+
+    fetch('/api/csrf.php', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.csrf_token === 'string') csrfInput.value = data.csrf_token;
+      })
+      .catch(() => {});
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!consentBox.checked) {
+        statusEl.className =
+          'rounded-xl px-4 py-2.5 text-xs font-semibold bg-sssiRedTint border border-sssiRedBorder text-sssiRed';
+        statusEl.textContent = 'Check the confirmation box before sending your request.';
+        consentBox.focus();
+        return;
+      }
+
+      const fd = new FormData(form);
+      const payload = {
+        csrf_token: String(fd.get('csrf_token') ?? ''),
+        website_url: String(fd.get('website_url') ?? ''),
+        request_type: String(fd.get('request_type') ?? ''),
+        reference_id: String(fd.get('reference_id') ?? '').trim(),
+        full_name: String(fd.get('full_name') ?? '').trim(),
+        email: String(fd.get('email') ?? '').trim(),
+        details: String(fd.get('details') ?? '').trim(),
+        dpa_consent: 'true',
+      };
+
+      submitBtn.disabled = true;
+      const prev = submitBtn.innerHTML;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        const res = await fetch('/api/privacy-request.php', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => null);
+
+        if (res.ok && data?.ok) {
+          statusEl.className =
+            'rounded-xl px-4 py-2.5 text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+          statusEl.textContent = `Request logged (${data.ticket_id ?? 'DPO Queue'}). Our Data Protection Officer will reply by email.`;
+          form.reset();
+        } else {
+          statusEl.className =
+            'rounded-xl px-4 py-2.5 text-xs font-semibold bg-sssiRedTint border border-sssiRedBorder text-sssiRed';
+          statusEl.textContent =
+            data?.error || `Could not submit right now. Email ${dpoEmail} directly.`;
+        }
+      } catch {
+        statusEl.className =
+          'rounded-xl px-4 py-2.5 text-xs font-medium bg-white border border-hairline text-ink';
+        statusEl.textContent = `Live PHP endpoint unavailable in preview. Email ${dpoEmail} directly.`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = prev;
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDpoForm, { once: true });
+  } else {
+    initDpoForm();
+  }
+</script>

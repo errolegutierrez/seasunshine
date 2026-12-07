@@ -1,0 +1,9 @@
+# Sea Sunshine Shipping, Inc. (https://seasunshineshipping.com.ph)
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /scripts/
+Disallow: /mission-control/
+Disallow: /shortlist/
+
+Sitemap: https://seasunshineshipping.com.ph/sitemap-index.xml

@@ -1,0 +1,21 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment & Secrets (NEVER commit live credentials)
+.env
+.env.*
+!.env.example
+cpanel-backend/config.php
+*.log
+
+# Release Archives
+cpanel-release.zip
+.release-stage/
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db

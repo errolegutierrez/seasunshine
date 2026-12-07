@@ -1,0 +1,191 @@
+---
+/**
+ * Sea Sunshine Shipping, Inc. — Consent-Gated Analytics & Conversion Events
+ * Supports Google Consent Mode v2, GTM, GA4, Google Ads, Meta Pixel, and TikTok Pixel.
+ * All marketing pixels remain strictly blocked until explicit visitor opt-in via ConsentBanner.astro.
+ */
+
+function resolveId(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.startsWith('PLACEHOLDER_CONFIG_')) return '';
+  return trimmed;
+}
+
+const gtmId = resolveId(import.meta.env.PUBLIC_GTM_ID);
+const ga4Id = resolveId(import.meta.env.PUBLIC_GA4_ID);
+const googleAdsId = resolveId(import.meta.env.PUBLIC_GOOGLE_ADS_ID);
+const metaPixelId = resolveId(import.meta.env.PUBLIC_META_PIXEL_ID);
+const tiktokPixelId = resolveId(import.meta.env.PUBLIC_TIKTOK_PIXEL_ID);
+
+const analyticsConfig = {
+  gtmId,
+  ga4Id,
+  googleAdsId,
+  metaPixelId,
+  tiktokPixelId,
+};
+---
+
+<!-- Google Consent Mode v2 Defaults (Denied until explicit visitor opt-in) -->
+<script is:inline define:vars={{ analyticsConfig }}>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () {
+      window.dataLayer.push(arguments);
+    };
+
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500,
+    });
+
+    var loaded = {
+      gtm: false,
+      ga4: false,
+      ads: false,
+      meta: false,
+      tiktok: false,
+    };
+
+    function injectScript(src) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = src;
+      document.head.appendChild(s);
+    }
+
+    // Cookieless / Consent-Mode v2 compliant GTM & GA4 bootstrap
+    if (analyticsConfig.gtmId && !loaded.gtm) {
+      loaded.gtm = true;
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      injectScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(analyticsConfig.gtmId));
+    }
+
+    if (analyticsConfig.ga4Id && !loaded.ga4) {
+      loaded.ga4 = true;
+      injectScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(analyticsConfig.ga4Id));
+      window.gtag('js', new Date());
+      window.gtag('config', analyticsConfig.ga4Id, { anonymize_ip: true });
+    }
+
+    // Strictly consent-gated marketing pixels (Google Ads, Meta Pixel, TikTok Pixel)
+    function loadMarketingPixels() {
+      if (analyticsConfig.googleAdsId && !loaded.ads) {
+        loaded.ads = true;
+        if (!loaded.ga4) {
+          injectScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(analyticsConfig.googleAdsId));
+          window.gtag('js', new Date());
+        }
+        window.gtag('config', analyticsConfig.googleAdsId);
+      }
+
+      if (analyticsConfig.metaPixelId && !loaded.meta) {
+        loaded.meta = true;
+        (function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () {
+            n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+          };
+          if (!f._fbq) f._fbq = n;
+          n.push = n;
+          n.loaded = true;
+          n.version = '2.0';
+          n.queue = [];
+          t = b.createElement(e);
+          t.async = true;
+          t.src = v;
+          s = b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t, s);
+        })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        window.fbq('init', analyticsConfig.metaPixelId);
+        window.fbq('track', 'PageView');
+      }
+
+      if (analyticsConfig.tiktokPixelId && !loaded.tiktok) {
+        loaded.tiktok = true;
+        (function (w, d, t) {
+          w.TiktokAnalyticsObject = t;
+          var ttq = (w[t] = w[t] || []);
+          ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie'];
+          ttq.setAndDefer = function (obj, method) {
+            obj[method] = function () {
+              obj.push([method].concat(Array.prototype.slice.call(arguments, 0)));
+            };
+          };
+          for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+          ttq.load = function (id) {
+            var s = d.createElement('script');
+            s.async = true;
+            s.src = 'https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=' + encodeURIComponent(id) + '&lib=' + t;
+            d.head.appendChild(s);
+          };
+          ttq.load(analyticsConfig.tiktokPixelId);
+          ttq.page();
+        })(window, document, 'ttq');
+      }
+    }
+
+    function hasFullConsent() {
+      try {
+        var raw = window.localStorage.getItem('sssi_consent_v2');
+        if (!raw) return false;
+        var parsed = JSON.parse(raw);
+        return parsed && parsed.status === 'all';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    if (hasFullConsent()) {
+      window.gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted',
+      });
+      loadMarketingPixels();
+    }
+
+    window.addEventListener('sssi:consent-updated', function (ev) {
+      if (ev && ev.detail && ev.detail.status === 'all') {
+        loadMarketingPixels();
+      }
+    });
+
+    // 6 Custom Non-PII Conversion & Engagement Events
+    var ALLOWED_EVENTS = {
+      b2b_rfq_submit: { fb: 'Lead', tt: 'SubmitForm' },
+      b2c_seafarer_apply_submit: { fb: 'CompleteRegistration', tt: 'CompleteRegistration' },
+      dark_social_click: { fb: 'Contact', tt: 'Contact' },
+      crew_matrix_filter: { fb: null, tt: null },
+      audit_dossier_copy: { fb: null, tt: null },
+      newsletter_subscribe: { fb: 'Subscribe', tt: 'Subscribe' },
+    };
+
+    window.sssiTrack = function (eventName, params) {
+      if (!eventName || !ALLOWED_EVENTS[eventName]) return;
+      var safeParams = params && typeof params === 'object' ? params : {};
+      window.dataLayer.push(Object.assign({ event: eventName }, safeParams));
+      if (analyticsConfig.ga4Id) {
+        window.gtag('event', eventName, safeParams);
+      }
+
+      // Only fire ad pixels when visitor explicitly opted in
+      if (hasFullConsent()) {
+        var map = ALLOWED_EVENTS[eventName];
+        if (map.fb && typeof window.fbq === 'function') {
+          window.fbq('track', map.fb, { content_name: eventName });
+        }
+        if (map.tt && window.ttq && typeof window.ttq.track === 'function') {
+          window.ttq.track(map.tt, { content_name: eventName });
+        }
+      }
+    };
+  })();
+</script>

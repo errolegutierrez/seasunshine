@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CrewMatrix from '../../components/CrewMatrix.astro';
+import Icon from '../../components/Icon.astro';
+import credentials from '../../data/credentials.json';
+
+const waPrefill =
+  'Hi SSSI Operations, I am inquiring about OPITO/BOSIET-certified Filipino crews for our Offshore Drilling / Rig operations.';
+const waHref = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}?text=${encodeURIComponent(waPrefill)}`;
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'For Ship Principals', path: '/principals/' },
+  { name: 'Offshore Drilling & Oil Rigs', path: '/fleet/offshore/' },
+];
+
+const faqItems = [
+  {
+    question: 'How do you verify OPITO, BOSIET, FOET, and HUET tickets?',
+    answer:
+      'We verify every OPITO, BOSIET, FOET, HUET, H2S, and Stage 3 Rigging certificate directly with issuers before sending any CV to your operations team.',
+  },
+  {
+    question: 'Which offshore units do your Filipino crews serve on?',
+    answer:
+      'Our offshore pool supplies Chief Engineers, 2nd Engineers, High-Voltage ETOs, crane operators, and rig ratings with verified work history on Jack-Up rigs, Semi-Submersibles, and DP3 units.',
+  },
+  {
+    question: 'Do offshore joiners hold current OGUK medicals?',
+    answer:
+      'Yes. Every offshore candidate clears OGUK medical and PEME checks before mobilization, backed by full RA 12021 documentation.',
+  },
+];
+---
+
+<BaseLayout
+  title="Philippines Offshore Rig & Drilling Crew Manning Agency | OPITO & BOSIET Certified | SSSI"
+  description="ISO 9001 Manila crewing partner for Offshore Drilling & Oil Rigs. Deploy Filipino officers, ETOs, and rig ratings with verified OPITO, BOSIET, FOET, and HUET certificates."
+  canonicalPath="/fleet/offshore/"
+  breadcrumbs={breadcrumbs}
+  faqItems={faqItems}
+  whatsappPrefill={waPrefill}
+>
+  <!-- Wave 2 Hero -->
+  <section class="pt-12 pb-14 bg-offwhite border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-subtle flex items-center gap-2">
+        <a href="/" class="hover:text-sssiRed">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/principals/" class="hover:text-sssiRed">For Ship Principals</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink font-semibold">Offshore Drilling &amp; Oil Rigs</span>
+      </nav>
+
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+          <span>WAVE 2 ENERGY &bull; OPITO / BOSIET / FOET VERIFIED</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
+          Deploy Certified Crews for Offshore Drilling &amp; Oil Rigs.
+        </h1>
+
+        <p class="mt-4 text-base sm:text-lg text-muted leading-relaxed">
+          Rig downtime is expensive. Hire incident-free Filipino Chief Engineers, ETOs, crane operators, and rig ratings already verified for OPITO, BOSIET, FOET, HUET, and OGUK medical standards.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="#wave2-matrix"
+            class="min-h-[46px] px-6 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-sm inline-flex items-center gap-2 shadow-xs transition-all"
+          >
+            <Icon name="arrow-down" class="w-4 h-4" />
+            <span>View Offshore Crew</span>
+          </a>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-dark-social="wave2_whatsapp"
+            class="min-h-[46px] px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm inline-flex items-center gap-2 transition-all"
+          >
+            <Icon name="message" class="w-4 h-4" />
+            <span>Message on WhatsApp</span>
+          </a>
+          <button
+            type="button"
+            data-open-dossier
+            class="min-h-[46px] px-5 py-3 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-sm inline-flex items-center gap-2 transition-all cursor-pointer"
+          >
+            <Icon name="shield-check" class="w-4 h-4 text-sssiRed" />
+            <span>Verify ISO 9001 ({credentials.registrations.iso9001.regNo})</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Wave 2: 3 Pillars -->
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <article class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 shadow-2xs">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-sssiRed mb-2">
+            01 &bull; Safety Tickets
+          </div>
+          <h2 class="font-display font-bold text-lg text-ink">
+            Verify Every OPITO Certificate First
+          </h2>
+          <p class="mt-2.5 text-xs sm:text-sm text-muted leading-relaxed">
+            We confirm OPITO, BOSIET, FOET, HUET, H2S, and Stage 3 Rigging certificates directly before presenting a single candidate.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6 shadow-2xs">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-ink mb-2">
+            02 &bull; Rig Technical Bench
+          </div>
+          <h2 class="font-display font-bold text-lg text-ink">
+            Hire High-Voltage, DP3 &amp; Jack-Up Crew
+          </h2>
+          <p class="mt-2.5 text-xs sm:text-sm text-muted leading-relaxed">
+            Deploy Filipino ETOs, Chief Engineers, and technicians with verified service on Jack-Up rigs, Semi-Submersibles, and DP3 units.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6 shadow-2xs">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-emeraldLive mb-2">
+            03 &bull; Medical Clearance
+          </div>
+          <h2 class="font-display font-bold text-lg text-ink">
+            Clear OGUK Medicals Before Mobilization
+          </h2>
+          <p class="mt-2.5 text-xs sm:text-sm text-muted leading-relaxed">
+            ISO 9001 medical checks and clean RA 12021 records cut offshore medevac risk and protect operators from liability.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-Filtered Crew Matrix -->
+  <CrewMatrix
+    sectionId="wave2-matrix"
+    defaultVesselFilter="Offshore Rigs"
+    bgTone="stone"
+    eyebrow="Wave 2 Standby Pool"
+    heading="Browse Ready Offshore Rig Personnel"
+    subheading="Filtered to Offshore Rigs. Request anonymized CVs for Chief Engineers, ETOs, crane operators, and rig ratings."
+  />
+
+  <!-- Offshore FAQ -->
+  <section class="py-14 bg-offwhite">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display font-bold text-2xl text-ink mb-6">
+        Review Offshore Crewing Questions
+      </h2>
+      <div class="space-y-3">
+        {faqItems.map((item) => (
+          <details class="group bg-white rounded-2xl border border-hairline p-5">
+            <summary class="font-display font-bold text-sm text-ink cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>{item.question}</span>
+              <span class="font-mono text-sssiRed text-base shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-hairline text-xs text-muted leading-relaxed">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

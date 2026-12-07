@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SeafarerWizard from '../../components/SeafarerWizard.astro';
+import Icon from '../../components/Icon.astro';
+import credentials from '../../data/credentials.json';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'For Filipino Seafarers', path: '/seafarers/' },
+  { name: '2-Minute Mobile Application', path: '/seafarers/apply/' },
+];
+---
+
+<BaseLayout
+  title="2-Minute Mobile Seafarer Application — Zero Placement Fee | Sea Sunshine Shipping"
+  description="Apply directly from your phone to join Sea Sunshine Shipping's Manila standby pool. Zero placement fees under RA 12021 Sec. 31 and secure CV upload."
+  canonicalPath="/seafarers/apply/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="py-10 sm:py-14 bg-stone border-b border-hairline">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-5 font-mono text-[11px] text-subtle flex items-center gap-2">
+        <a href="/" class="hover:text-sssiRed">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/seafarers/" class="hover:text-sssiRed">For Filipino Seafarers</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink font-semibold">Apply</span>
+      </nav>
+
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
+          <span>Mobile Application &bull; Direct to Manila Desk</span>
+        </div>
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-ink tracking-tight">
+          Apply to Our Standby Pool in 2 Minutes.
+        </h1>
+        <p class="mt-2.5 text-sm text-muted max-w-xl mx-auto leading-relaxed">
+          Select your rank, vessel type, and valid documents below. Attach your CV from your phone if ready.
+        </p>
+        <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[11px] font-bold">
+          <span>{credentials.registrations.ra12021AndDpa.zeroPlacementFeeNotice}</span>
+        </div>
+      </div>
+
+      <SeafarerWizard />
+
+      <!-- Direct Manila Recruitment Support Strip -->
+      <div class="mt-6 bg-white rounded-2xl border border-hairline p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+        <div>
+          <div class="font-display font-bold text-ink">Need Help With Your Documents?</div>
+          <p class="text-muted mt-0.5">
+            Call or message our Manila Recruitment Desk at <span class="font-mono font-semibold text-ink">{credentials.contacts.b2cMobile.display}</span> (Globe) or <a href={`mailto:${credentials.contacts.emails.apply}`} class="text-sssiRed font-semibold underline">{credentials.contacts.emails.apply}</a>.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-open-concierge="seafarer"
+          class="min-h-[42px] px-4 py-2 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold shrink-0 inline-flex items-center gap-2 cursor-pointer"
+        >
+          <Icon name="message" class="w-4 h-4 text-emeraldLive" />
+          <span>Message Recruitment Desk</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

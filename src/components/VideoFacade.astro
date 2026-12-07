@@ -1,0 +1,183 @@
+---
+export interface Props {
+  id: string;
+  title: string;
+  duration: string;
+  badge: string;
+  summary: string;
+  description: string;
+  youtubeId?: string;
+  envKeyName: string;
+}
+
+const {
+  id,
+  title,
+  duration,
+  badge,
+  summary,
+  description,
+  youtubeId = '',
+  envKeyName,
+} = Astro.props;
+
+const isValidYoutubeId = /^[A-Za-z0-9_-]{11}$/.test(youtubeId);
+---
+
+<div
+  class="group bg-white rounded-2xl border border-hairline overflow-hidden shadow-2xs hover:border-sssiRedBorder transition-all flex flex-col"
+  data-video-facade
+  data-video-key={id}
+  data-video-id={isValidYoutubeId ? youtubeId : ''}
+  data-video-title={title}
+  data-video-duration={duration}
+  data-video-desc={description}
+>
+  {!isValidYoutubeId && (
+    <Fragment set:html={`<!-- TODO: Configure ${envKeyName} with official in-house SSSI YouTube video ID in .env -->`} />
+  )}
+
+  <div class="relative aspect-video bg-ink overflow-hidden" data-video-stage>
+    <button
+      type="button"
+      data-video-trigger
+      aria-label={`Play ${title} (${duration})`}
+      class="w-full h-full relative flex items-center justify-center cursor-pointer text-left"
+    >
+      {isValidYoutubeId ? (
+        <img
+          src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
+          alt={`${title} video thumbnail`}
+          width="480"
+          height="360"
+          loading="lazy"
+          class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-90 transition-opacity"
+        />
+      ) : (
+        <div class="absolute inset-0 bg-gradient-to-tr from-ink via-slate-800 to-slate-700 opacity-95"></div>
+      )}
+      <span class="relative z-10 w-14 h-14 rounded-full bg-sssiRed group-hover:bg-sssiRedHover text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
+        <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="6 3 20 12 6 21 6 3" />
+        </svg>
+      </span>
+      <span class="absolute bottom-3 right-3 z-10 font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-ink/85 text-white">
+        {duration}
+      </span>
+      <span class="absolute top-3 left-3 z-10 font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-white/15 text-white backdrop-blur-xs">
+        {badge}
+      </span>
+    </button>
+  </div>
+
+  <div class="p-4 flex-1 flex flex-col justify-between">
+    <div>
+      <h3 class="font-display font-bold text-sm text-ink group-hover:text-sssiRed transition-colors">
+        {title}
+      </h3>
+      <p class="text-xs text-muted mt-1 leading-relaxed">{summary}</p>
+    </div>
+    <div class="mt-3 pt-2.5 border-t border-hairline font-mono text-[10px] text-subtle flex items-center justify-between">
+      <span>Official SSSI Video</span>
+      <span class="text-sssiRed font-semibold inline-flex items-center gap-1">
+        <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" /></svg>
+        <span>Watch Video</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Native Preview Dialog fallback when live YouTube ID is pending -->
+  <dialog
+    id={`video-dialog-${id}`}
+    data-video-dialog
+    closedby="any"
+    aria-labelledby={`video-dialog-title-${id}`}
+    class="w-[92vw] max-w-2xl"
+  >
+    <div class="bg-white rounded-2xl border border-hairline shadow-2xl overflow-hidden text-left">
+      <div class="px-5 py-3.5 bg-offwhite border-b border-hairline flex items-center justify-between gap-3">
+        <div>
+          <div class="font-mono text-[10px] font-bold uppercase text-sssiRed">
+            {duration} &bull; SSSI Official In-House Channel
+          </div>
+          <h4 id={`video-dialog-title-${id}`} class="font-display font-bold text-base text-ink">
+            {title}
+          </h4>
+        </div>
+        <form method="dialog">
+          <button
+            type="submit"
+            class="min-w-[38px] min-h-[38px] rounded-xl text-muted hover:text-ink hover:bg-stone flex items-center justify-center cursor-pointer"
+            aria-label="Close Video Preview"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div class="aspect-video bg-ink flex flex-col items-center justify-center p-6 text-center text-white">
+        <div class="w-16 h-16 rounded-full bg-sssiRed/90 flex items-center justify-center mb-4">
+          <svg class="w-7 h-7 fill-current ml-0.5" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="6 3 20 12 6 21 6 3" />
+          </svg>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-200 max-w-md leading-relaxed">{description}</p>
+        <div class="mt-4 font-mono text-[10px] text-slate-400">
+          In-House Verified SSSI Media &bull; Privacy-Enhanced youtube-nocookie.com Ready
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  function initVideoFacades() {
+    document.querySelectorAll<HTMLElement>('[data-video-facade]').forEach((card) => {
+      const trigger = card.querySelector<HTMLButtonElement>('[data-video-trigger]');
+      const stage = card.querySelector<HTMLElement>('[data-video-stage]');
+      const dialog = card.querySelector<HTMLDialogElement>('[data-video-dialog]');
+      const title = card.dataset.videoTitle ?? 'SSSI Official Video';
+
+      if (!trigger || !stage) return;
+
+      if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e: PointerEvent) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = isOutside(e);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && isOutside(e)) dialog.close();
+        });
+      }
+
+      trigger.addEventListener('click', () => {
+        const videoId = card.dataset.videoId ?? '';
+        if (videoId && /^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+          iframe.title = title;
+          iframe.className = 'w-full h-full border-0';
+          iframe.allow =
+            'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          iframe.allowFullscreen = true;
+          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          stage.replaceChildren(iframe);
+        } else if (dialog && !dialog.open) {
+          dialog.showModal();
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initVideoFacades, { once: true });
+  } else {
+    initVideoFacades();
+  }
+</script>

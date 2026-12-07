@@ -1,0 +1,173 @@
+---
+export interface Props {
+  variant: 'header' | 'footer' | 'modal' | 'favicon' | 'iso-ukas';
+  class?: string;
+}
+
+const { variant, class: className } = Astro.props;
+---
+
+{variant === 'header' && (
+  <svg
+    class={className ?? 'h-10 w-auto'}
+    viewBox="0 0 116 56"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-hidden="true"
+  >
+    <!-- Solid Deep Crimson Sun -->
+    <circle cx="62" cy="14" r="10.5" fill="#A80000" />
+    <!-- Uniform-Stroke Charcoal-Navy Right-Facing Cargo Ship Hull -->
+    <path
+      d="M6 37 L18 37 L18 22 L23 22 L25 19 L31 19 L31 40 L98 40 L101 37 L112 37 L101 49 L16 49 Z"
+      stroke="#0F1C26"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <!-- 4 Rectangular Container Blocks -->
+    <rect x="37" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" stroke-linejoin="round" />
+    <rect x="52" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" stroke-linejoin="round" />
+    <rect x="67" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" stroke-linejoin="round" />
+    <rect x="82" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" stroke-linejoin="round" />
+  </svg>
+)}
+
+{variant === 'footer' && (
+  <svg
+    class={className ?? 'h-20 w-auto'}
+    viewBox="0 0 240 112"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="Sea Sunshine Shipping Inc."
+  >
+    <circle cx="128" cy="24" r="18" fill="#A80000" />
+    <path
+      d="M22 61 L42 61 L42 38 L50 38 L53 33 L62 33 L62 66 L192 66 L197 61 L219 61 L199 81 L39 81 Z"
+      stroke="#0F1C26"
+      stroke-width="3.2"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <rect x="74" y="49" width="21" height="17" stroke="#0F1C26" stroke-width="3" stroke-linejoin="round" />
+    <rect x="103" y="49" width="21" height="17" stroke="#0F1C26" stroke-width="3" stroke-linejoin="round" />
+    <rect x="132" y="49" width="21" height="17" stroke="#0F1C26" stroke-width="3" stroke-linejoin="round" />
+    <rect x="161" y="49" width="21" height="17" stroke="#0F1C26" stroke-width="3" stroke-linejoin="round" />
+    <text
+      x="120"
+      y="103"
+      text-anchor="middle"
+      font-family="'Plus Jakarta Sans', Inter, sans-serif"
+      font-size="18"
+      font-weight="600"
+      fill="#A80000"
+      letter-spacing="-0.2"
+    >
+      Sea Sunshine Shipping Inc.
+    </text>
+  </svg>
+)}
+
+{variant === 'modal' && (
+  <svg
+    class={className ?? 'h-7 w-auto shrink-0'}
+    viewBox="0 0 116 56"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <circle cx="62" cy="14" r="10.5" fill="#A80000" />
+    <path
+      d="M6 37 L18 37 L18 22 L23 22 L25 19 L31 19 L31 40 L98 40 L101 37 L112 37 L101 49 L16 49 Z"
+      stroke="#0F1C26"
+      stroke-width="2.6"
+      stroke-linejoin="round"
+    />
+    <rect x="37" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" />
+    <rect x="52" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" />
+    <rect x="67" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" />
+    <rect x="82" y="30" width="11.5" height="10" stroke="#0F1C26" stroke-width="2.2" />
+  </svg>
+)}
+
+{variant === 'favicon' && (
+  <svg
+    class={className ?? 'h-8 w-8'}
+    viewBox="0 0 64 64"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="Sea Sunshine Shipping Inc. Mark"
+  >
+    <rect width="64" height="64" rx="14" fill="#FAF9F6" />
+    <circle cx="35" cy="18" r="10" fill="#A80000" />
+    <path
+      d="M8 38 L15 38 L15 27 L19 27 L21 24 L25 24 L25 40 L52 40 L54 38 L58 38 L52 48 L14 48 Z"
+      fill="none"
+      stroke="#0F1C26"
+      stroke-width="2.6"
+      stroke-linejoin="round"
+    />
+    <rect x="28" y="32" width="6" height="8" fill="none" stroke="#0F1C26" stroke-width="2.2" />
+    <rect x="36" y="32" width="6" height="8" fill="none" stroke="#0F1C26" stroke-width="2.2" />
+    <rect x="44" y="32" width="6" height="8" fill="none" stroke="#0F1C26" stroke-width="2.2" />
+  </svg>
+)}
+
+{variant === 'iso-ukas' && (
+  <svg
+    class={className ?? 'w-full max-w-[300px] h-auto'}
+    viewBox="0 0 360 250"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="GlobalGROUP ISO 9001 and UKAS Management Systems 5965 Registration No. 53Q19771"
+  >
+    <!-- Outer Dark Navy-Slate Frame -->
+    <rect x="8" y="8" width="344" height="206" fill="#FFFFFF" stroke="#2C2E4A" stroke-width="4.5" />
+    <!-- Left Mark: GlobalGROUP Circle + Stylized G (6 white blocks + 1 orange middle-left block) -->
+    <g>
+      <circle cx="100" cy="88" r="66" fill="#2C2E4A" />
+      <rect x="68" y="34" width="28" height="46" fill="#FFFFFF" />
+      <rect x="100" y="34" width="28" height="28" fill="#FFFFFF" />
+      <rect x="68" y="84" width="28" height="28" fill="#F29120" />
+      <rect x="100" y="84" width="28" height="28" fill="#FFFFFF" />
+      <rect x="68" y="116" width="28" height="28" fill="#FFFFFF" />
+      <rect x="100" y="116" width="28" height="28" fill="#FFFFFF" />
+      <text x="150" y="32" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#2C2E4A">&reg;</text>
+      <text x="100" y="177" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" letter-spacing="-0.5">
+        <tspan fill="#2C2E4A">global</tspan><tspan fill="#F29120">group</tspan>
+      </text>
+      <line x1="34" y1="184" x2="166" y2="184" stroke="#6B7280" stroke-width="1.8" />
+      <text x="100" y="203" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0.8" fill="#4B5563">ISO 9001</text>
+    </g>
+    <!-- Right Mark: UKAS Management Systems 5965 -->
+    <g>
+      <rect x="200" y="22" width="134" height="162" fill="#2C2E4A" />
+      <!-- White UKAS Crown -->
+      <g stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="267" y1="30" x2="267" y2="38" />
+        <line x1="263" y1="34" x2="271" y2="34" />
+        <path d="M245 58 C242 44, 255 38, 267 44 C279 38, 292 44, 289 58" />
+        <path d="M251 58 C252 46, 261 42, 267 46 C273 42, 282 46, 283 58" />
+        <rect x="247" y="58" width="40" height="7" rx="1.5" fill="#FFFFFF" stroke="none" />
+        <circle cx="249" cy="48" r="1.4" fill="#FFFFFF" stroke="none" />
+        <circle cx="256" cy="42" r="1.4" fill="#FFFFFF" stroke="none" />
+        <circle cx="278" cy="42" r="1.4" fill="#FFFFFF" stroke="none" />
+        <circle cx="285" cy="48" r="1.4" fill="#FFFFFF" stroke="none" />
+      </g>
+      <!-- White UKAS Checkmark -->
+      <polygon points="242,84 261,105 301,56 301,75 261,126 242,104" fill="#FFFFFF" />
+      <text x="267" y="152" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" letter-spacing="2.5" fill="#FFFFFF">UKAS</text>
+      <text x="267" y="167" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="600" letter-spacing="0.6" fill="#FFFFFF">MANAGEMENT</text>
+      <text x="267" y="179" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="600" letter-spacing="0.6" fill="#FFFFFF">SYSTEMS</text>
+      <text x="267" y="205" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1" fill="#2C2E4A">5965</text>
+    </g>
+    <!-- Outside Bottom Frame: REGISTRATION NO. 53Q19771 -->
+    <text x="180" y="239" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="1.2" fill="#0F1C26">
+      REGISTRATION NO. 53Q19771
+    </text>
+  </svg>
+)}

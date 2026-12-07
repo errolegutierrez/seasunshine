@@ -1,0 +1,80 @@
+[
+  {
+    "id": "marina-coc-cop-revalidation",
+    "audience": "Seafarers",
+    "category": "MARINA COC/COP",
+    "title": "Renew Your MARINA COC & COP Before Joining",
+    "summary": "Follow current MARINA MC DS-2020-02 timelines for license renewal and safety refreshers so your join date stays on schedule.",
+    "badgeDate": "Updated Q4 2026",
+    "keyPoints": [
+      "Prepare sea-service records and STCW refresher certificates 90 days before joining.",
+      "Check your SIRB and MARINA online profile early to avoid last-minute holds.",
+      "Bring original licenses to our Manila desk for verification before departure."
+    ]
+  },
+  {
+    "id": "dmw-150-day-provisional",
+    "audience": "Principals",
+    "category": "2026 DMW Rules",
+    "title": "Onboard Faster With the 150-Day DMW Provisional Rule",
+    "summary": "File your Manning Agreement under the 2026 DMW provisional window to deploy trial crews in weeks while full accreditation runs in parallel.",
+    "badgeDate": "Effective July 2026",
+    "keyPoints": [
+      "Submit your Manning Agreement and ship certificates through our licensed Manila office (POEA-043-SB-060221-R-MLC).",
+      "Deploy initial trial vessel crews under the 150-day provisional window.",
+      "Keep full DMW, MLC 2006, and RA 12021 documentation in place from day one."
+    ]
+  },
+  {
+    "id": "ra-12021-magna-carta-rights",
+    "audience": "Seafarers",
+    "category": "RA 12021",
+    "title": "Know Your Rights Under the Magna Carta of Filipino Seafarers",
+    "summary": "RA 12021 guarantees zero placement fees (Sec. 31), written contracts before departure, and clear medical check standards.",
+    "badgeDate": "Statutory Advisory",
+    "keyPoints": [
+      "RA 12021 Sec. 31 bans agencies from charging any placement fee to Filipino seafarers.",
+      "Review and sign a clear written contract aligned with DMW and MLC 2006 rules before joining.",
+      "Receive accredited PEME medical checks and Manila family allotment support."
+    ]
+  },
+  {
+    "id": "dry-bulk-psc-pre-vetting",
+    "audience": "Principals",
+    "category": "Dry-Bulk PSC",
+    "title": "Prevent Dry-Bulk Port Detentions Through Pre-Vetting",
+    "summary": "ISO 9001 officer screening and RightShip pre-departure briefings cut Paris/Tokyo MoU findings, off-hire days, and P&I claims.",
+    "badgeDate": "Fleet Operations Brief",
+    "keyPoints": [
+      "Confirm sea-service history, MARINA license validity, and past employer references before shortlisting.",
+      "Brief senior officers on hatch covers, cargo holds, and electronic engine upkeep.",
+      "Apply ISO 9001:2015 checklists (Reg. No. 53Q19771 / UKAS 5965) before every joiner flies out."
+    ]
+  },
+  {
+    "id": "offshore-opito-bosiet-audit",
+    "audience": "Principals",
+    "category": "Offshore Energy",
+    "title": "Verify OPITO, BOSIET & OGUK Medicals Before Rig Mobilization",
+    "summary": "Check every offshore safety certificate and OGUK medical before sending officers and ETOs to Jack-Up, Semi-Submersible, or DP3 units.",
+    "badgeDate": "Wave 2 Technical Brief",
+    "keyPoints": [
+      "Verify OPITO, BOSIET, FOET, HUET, and Stage 3 Rigging certificates directly with issuers.",
+      "Confirm high-voltage and DP3 or Jack-Up service for Chief Engineers and ETOs.",
+      "Clear OGUK medicals and PEME checks before mobilization to reduce medevac risk."
+    ]
+  },
+  {
+    "id": "ra-10173-seafarer-data-privacy",
+    "audience": "Seafarers",
+    "category": "RA 10173 Privacy",
+    "title": "Protect Your Sea-Service Records Under RA 10173",
+    "summary": "We store uploaded CVs outside public web folders, hide personal details on public crew lists, and delete records on request.",
+    "badgeDate": "DPO Compliance Notice",
+    "keyPoints": [
+      "Public standby lists show Crew IDs only, never your name, phone number, or passport number.",
+      "Uploaded CVs stay outside public web directories for crew matching only.",
+      "Request data access, updates, or deletion anytime via dpo@seasunshineshipping.com.ph."
+    ]
+  }
+]

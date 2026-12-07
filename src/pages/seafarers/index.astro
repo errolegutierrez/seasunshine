@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import credentials from '../../data/credentials.json';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'For Filipino Seafarers', path: '/seafarers/' },
+];
+
+const faqItems = [
+  {
+    question: 'Do I pay any placement fee to apply or join a vessel?',
+    answer:
+      'No. Under RA 12021 Sec. 31, no placement fee shall be charged to any Filipino seafarer. Sea Sunshine Shipping, Inc. charges zero placement fees for all ranks and vessel types.',
+  },
+  {
+    question: 'Do I need to print or mail a PDF application form?',
+    answer:
+      'No. Apply online in under 2 minutes from your phone at /seafarers/apply/. You can attach a PDF, JPG, or PNG copy of your CV up to 5MB.',
+  },
+  {
+    question: 'Which ships are hiring officers, ratings, and cadets?',
+    answer:
+      'We deploy Filipino crew across Bulk Carriers, Wood Chip Carriers, Container Ships, PCTC Car Carriers, General Cargo ships, Offshore Drilling Rigs, and Cruise Ships & Private Yachts.',
+  },
+  {
+    question: 'How do you protect my CV and personal information?',
+    answer:
+      'Under RA 10173, uploaded CVs stay outside public web folders. Public crew lists show Crew IDs only, and you can request access, updates, or deletion anytime via dpo@seasunshineshipping.com.ph.',
+  },
+];
+
+const b2cWaHref = `https://wa.me/${credentials.contacts.b2cMobile.waNumber}?text=${encodeURIComponent(
+  'Hi SSSI Recruitment Desk, I would like to inquire about standby pool openings and document requirements.',
+)}`;
+---
+
+<BaseLayout
+  title="Filipino Seafarer Careers, Cadetship & Family Welfare — Zero Placement Fee | SSSI"
+  description="Apply in 2 minutes from your phone with Sea Sunshine Shipping, Inc. (POEA-043-SB-060221-R-MLC). Zero placement fees under RA 12021 Sec. 31, cadetship tracks, and family welfare."
+  canonicalPath="/seafarers/"
+  breadcrumbs={breadcrumbs}
+  faqItems={faqItems}
+>
+  <!-- Hero -->
+  <section class="pt-12 pb-14 bg-offwhite border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-subtle flex items-center gap-2">
+        <a href="/" class="hover:text-sssiRed">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink font-semibold">For Filipino Seafarers</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-emeraldLive mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            <span>RA 12021 Sec. 31 &bull; Zero Placement Fee &bull; {credentials.registrations.dmwPoeaLicense.code}</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
+            Join Verified International Ships. Pay Zero Placement Fees.
+          </h1>
+
+          <p class="mt-4 text-base sm:text-lg text-muted leading-relaxed max-w-3xl">
+            For over {credentials.operatingHeritage}, we have deployed Filipino officers, engineers, ETOs, ratings, hotel staff, and cadets to global principals. Our Manila office works by three values: <strong class="text-ink">{credentials.coreValues.join(', ')}</strong>.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href="/seafarers/apply/"
+              class="min-h-[48px] px-6 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-sm inline-flex items-center gap-2 shadow-xs transition-all"
+            >
+              <Icon name="smartphone" class="w-4 h-4" />
+              <span>Apply in 2 Minutes</span>
+            </a>
+            <a
+              href={b2cWaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-dark-social="seafarer_portal_whatsapp"
+              class="min-h-[48px] px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm inline-flex items-center gap-2 transition-all"
+            >
+              <Icon name="message" class="w-4 h-4" />
+              <span>Message Recruitment Desk</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- RA 12021 Sec. 31 Box -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-hairline border-t-2 border-t-emeraldLive p-6 shadow-xs space-y-3">
+          <div class="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+            Seafarer Protection
+          </div>
+          <h2 class="font-display font-bold text-base text-ink">
+            {credentials.registrations.ra12021AndDpa.zeroPlacementFeeNotice}
+          </h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Report any fee request right away to our Manila office ({credentials.contacts.landlines[0]}) or read our <a href="/legal/#zero-placement-fee" class="text-sssiRed font-semibold underline">Zero Placement Fee Policy</a>.
+          </p>
+          <div class="pt-3 border-t border-hairline font-mono text-[11px] space-y-1">
+            <div class="text-ink font-semibold">Recruitment Desk (Globe): {credentials.contacts.b2cMobile.display}</div>
+            <a href={`mailto:${credentials.contacts.emails.apply}`} class="text-sssiRed hover:underline block">
+              {credentials.contacts.emails.apply}
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet Pools, Cadetship & Welfare -->
+  <section class="py-16 bg-stone border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+          Active Standby Pools
+        </div>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+          Apply Across Three Core Ship Types
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+        <article class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6">
+          <div class="font-mono text-[10px] font-bold uppercase text-sssiRed mb-2">Dry Cargo &amp; PCTC</div>
+          <h3 class="font-display font-bold text-lg text-ink">Bulk, Container, Car Carrier &amp; Wood Chip</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">
+            Roles for Masters, Chief Officers, Chief and 2nd Engineers (MAN B&amp;W ME-C and RT-flex), ETOs, Bosuns, ABs, Fitters, and Cooks.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6">
+          <div class="font-mono text-[10px] font-bold uppercase text-ink mb-2">Offshore Energy</div>
+          <h3 class="font-display font-bold text-lg text-ink">Offshore Drilling &amp; Oil Rigs</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">
+            Roles for Chief Engineers, ETOs, crane operators, and rig crew with valid OPITO, BOSIET, FOET, HUET, H2S, and OGUK medical certificates.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-hairline border-t-2 border-t-ink p-6">
+          <div class="font-mono text-[10px] font-bold uppercase text-ink mb-2">Cruise &amp; Yachting</div>
+          <h3 class="font-display font-bold text-lg text-ink">Cruise Ships &amp; Private Yachts</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">
+            Roles for deck and engine officers, hotel directors, chief stewards, and catering crew with STCW Crowd &amp; Crisis tickets and US C1/D or Schengen visas.
+          </p>
+        </article>
+      </div>
+
+      <!-- Cadetship & Family Welfare -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-hairline p-6 sm:p-7">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-sssiRed mb-2">
+            Promotion Path
+          </div>
+          <h3 class="font-display font-bold text-xl text-ink">Grow Through Deck &amp; Engine Cadetship</h3>
+          <p class="text-xs sm:text-sm text-muted mt-2.5 leading-relaxed">
+            Advance from Deck or Engine Cadet to licensed officer and senior command with MARINA MC DS-2020-02 renewal guidance from our Manila team.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-hairline p-6 sm:p-7">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-emeraldLive mb-2">
+            Family Support
+          </div>
+          <h3 class="font-display font-bold text-xl text-ink">Count on Clear Contracts &amp; Allotment Care</h3>
+          <p class="text-xs sm:text-sm text-muted mt-2.5 leading-relaxed">
+            Every contract meets MLC 2006 and RA 12021 standards, with on-time monthly family allotments, accredited PEME clinics, and direct Manila office support.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seafarer FAQs -->
+  <section class="py-16 bg-offwhite">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+            Applicant FAQ
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+            Check Common Application Questions
+          </h2>
+        </div>
+        <a
+          href="/insights/"
+          class="min-h-[40px] px-4 py-2 rounded-xl bg-white hover:bg-stone border border-hairline font-mono text-xs font-semibold text-sssiRed inline-flex items-center gap-1.5"
+        >
+          <Icon name="book-open" class="w-4 h-4" />
+          <span>Read MARINA Renewal Guides</span>
+        </a>
+      </div>
+
+      <div class="space-y-3">
+        {faqItems.map((item) => (
+          <details class="group bg-white rounded-2xl border border-hairline p-5">
+            <summary class="font-display font-bold text-sm text-ink cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>{item.question}</span>
+              <span class="font-mono text-sssiRed text-base shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-hairline text-xs text-muted leading-relaxed">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
