@@ -177,7 +177,12 @@ function mc_render_header(
           <div style="color:var(--muted);">Manila Crewing Operations</div>
         </div>
         <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;" class="font-mono-data">
-          <a href="/" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:var(--crimson);text-decoration:none;font-weight:700;">Public Website &nearr;</a>
+          <?php
+            $mcPublicBase = mc_public_site_url();
+            $mcPublicHomeUrl = $mcPublicBase !== '' ? $mcPublicBase . '/' : '/';
+            $mcPublicMatrixUrl = $mcPublicBase . '/principals/crew-matrix/';
+          ?>
+          <a href="<?= htmlspecialchars($mcPublicHomeUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:var(--crimson);text-decoration:none;font-weight:700;">Public Website &nearr;</a>
           <span style="font-size:10px;color:var(--muted);">SSSI HQ</span>
         </div>
       </div>
@@ -213,7 +218,7 @@ function mc_render_header(
             <span>Quick Jump</span>
             <kbd class="font-mono-data" style="font-size:10px;padding:1px 5px;border:1px solid var(--hairline);border-radius:4px;background:var(--canvas);">&#8984;K</kbd>
           </button>
-          <a href="/principals/crew-matrix/" target="_blank" rel="noopener noreferrer" class="mc-btn">Public Crew Matrix &nearr;</a>
+          <a href="<?= htmlspecialchars($mcPublicMatrixUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" class="mc-btn">Public Crew Matrix &nearr;</a>
           <form method="post" action="logout.php" style="margin:0;">
             <input type="hidden" name="csrf_token" value="<?= $safeCsrf ?>" />
             <button type="submit" class="mc-btn mc-btn-danger">Sign Out</button>

@@ -522,7 +522,7 @@ if ($action === 'create_shortlist_room') {
     sssi_json_response(201, [
         'ok' => true,
         'token' => $token,
-        'url' => '/shortlist/?token=' . $token,
+        'url' => mc_public_site_url() . '/shortlist/?token=' . $token,
         'expires_at' => $expiresAt,
         'officer_count' => count($eligibleIds),
     ]);
