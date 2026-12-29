@@ -136,7 +136,20 @@ foreach ($approvedSeafarers as $rawSf) {
 usort($docExpiryRows, static fn (array $a, array $b): int => ($a['min_days'] ?? 9999) <=> ($b['min_days'] ?? 9999));
 
 // 3. 2026 DMW 150-Day Provisional Accreditations
-$dmwRaw = $pdo->query('SELECT * FROM dmw_accreditations ORDER BY deadline_150_day ASC, id DESC')->fetchAll();
+try {
+    $dmwRaw = $pdo->query(
+        'SELECT d.*,
+                p.id AS principal_application_id,
+                p.app_code AS principal_app_code,
+                p.dd_score AS principal_dd_score,
+                p.dd_risk_tier AS principal_dd_risk_tier
+         FROM dmw_accreditations d
+         LEFT JOIN principal_applications p ON p.dmw_accreditation_id = d.id
+         ORDER BY d.deadline_150_day ASC, d.id DESC'
+    )->fetchAll();
+} catch (Throwable) {
+    $dmwRaw = $pdo->query('SELECT * FROM dmw_accreditations ORDER BY deadline_150_day ASC, id DESC')->fetchAll();
+}
 $dmwRows = [];
 $dmwActiveCount = 0;
 $dmwCriticalCount = 0;
@@ -800,10 +813,13 @@ mc_render_header($user, 'compliance', 'Compliance, Audits & Security Dashboard',
         <h3>2026 DMW 150-Day Discretionary Provisional Principal Accreditation Tracker</h3>
         <div style="font-size:11px;color:var(--muted);">Live statutory countdown: Green &gt;45d &bull; Amber 15&ndash;45d &bull; Red &lt;15d before provisional authority expires.</div>
       </div>
-      <button type="button" class="mc-btn mc-btn-primary mc-btn-sm" onclick="openCompDmwModal()">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        <span>Track New Principal</span>
-      </button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <a href="principals.php" class="mc-btn mc-btn-sm">Open Principal Onboarding &rarr;</a>
+        <button type="button" class="mc-btn mc-btn-primary mc-btn-sm" onclick="openCompDmwModal()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Track New Principal</span>
+        </button>
+      </div>
     </div>
     <div id="comp-dmw-table-wrap" class="mc-table-wrap"></div>
   </div>
@@ -1056,7 +1072,7 @@ mc_render_header($user, 'compliance', 'Compliance, Audits & Security Dashboard',
                 $cat = 'dpo';
             } elseif (str_starts_with($act, 'RA12021_')) {
                 $cat = 'medical';
-            } elseif (str_starts_with($act, 'DMW_')) {
+            } elseif (str_starts_with($act, 'DMW_') || str_starts_with($act, 'PRINCIPAL_')) {
                 $cat = 'dmw';
             } elseif (str_contains($act, 'INTAKE') || str_contains($act, 'SEAFARER') || str_contains($act, 'CV') || str_contains($act, 'SHORTLIST')) {
                 $cat = 'crew';
@@ -1333,6 +1349,7 @@ function renderCompDmwTable() {
               <td>${tierBadge}</td>
               <td><span class="mc-badge">${mcEscapeHtml(String(r.stage || '').replace('_', ' ').toUpperCase())}</span></td>
               <td style="text-align:right;white-space:nowrap;">
+                ${r.principal_application_id ? `<a href="principals.php?id=${Number(r.principal_application_id)}" class="mc-btn mc-btn-sm" style="margin-right:4px;">DD Dossier (${mcEscapeHtml(r.principal_app_code || 'Open')})</a>` : ''}
                 <button type="button" class="mc-btn mc-btn-sm" onclick="openCompDmwModal(${Number(r.id)})">Update Stage</button>
               </td>
             </tr>

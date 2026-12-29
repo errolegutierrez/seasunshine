@@ -106,6 +106,34 @@ if ($can('rfq.view_match')) {
 
 $openRfqTotal = $can('rfq.view_match') ? count($openRfqs) : ($openRfqCount ?? 0);
 
+$canPrincipals = $can('rfq.view_match') || $can('compliance.manage');
+$prnStageStats = ['intake' => 0, 'dd' => 0, 'provisional' => 0, 'full' => 0];
+$recentPrincipals = [];
+if ($canPrincipals) {
+    try {
+        $pAll = $pdo->query(
+            'SELECT id, app_code, company_name, country_region, onboarding_track, track_stage, dd_score, dd_risk_tier, created_at
+             FROM principal_applications
+             ORDER BY created_at DESC, id DESC'
+        )->fetchAll();
+        foreach ($pAll as $pa) {
+            $ps = (string) ($pa['track_stage'] ?? 'intake_submitted');
+            if ($ps === 'intake_submitted') {
+                $prnStageStats['intake']++;
+            } elseif ($ps === 'due_diligence' || $ps === 'provisional_filing') {
+                $prnStageStats['dd']++;
+            } elseif ($ps === 'provisional_active' || $ps === 'audit_review') {
+                $prnStageStats['provisional']++;
+            } elseif ($ps === 'full_accredited') {
+                $prnStageStats['full']++;
+            }
+        }
+        $recentPrincipals = array_slice($pAll, 0, 5);
+    } catch (Throwable) {
+        $recentPrincipals = [];
+    }
+}
+
 $stageDisplayLabels = [
     'intake' => 'New Intake',
     'doc_audit' => 'Document Check',
@@ -256,6 +284,62 @@ mc_render_header($user, 'overview', 'Executive Overview', $pendingOpsCount);
                 </div>
               </div>
               <a href="rfqs.php?rfq_id=<?= (int) $rfq['id'] ?>" class="mc-btn mc-btn-primary mc-btn-sm">Match Crew</a>
+            </div>
+          <?php endforeach; endif; ?>
+        </div>
+      </div>
+    <?php endif; ?>
+
+    <?php if ($canPrincipals): ?>
+      <div class="mc-card">
+        <div class="mc-card-head">
+          <div>
+            <h3>Principal Onboarding &amp; 150-Day Provisional Track</h3>
+            <div style="font-size:11px;color:var(--muted);">Self-registered ship principals in ISO 9001 due diligence and 2026 DMW filing.</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <a href="<?= htmlspecialchars(mc_public_site_url() . '/principal-portal/', ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sm">Public Portal &nearr;</a>
+            <a href="principals.php" class="mc-btn mc-btn-sm">Open Principal Onboarding &rarr;</a>
+          </div>
+        </div>
+        <div style="padding:12px 18px;border-bottom:1px solid var(--hairline);background:var(--canvas);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center;">
+          <div>
+            <div class="font-mono-data" style="font-size:18px;font-weight:800;"><?= $prnStageStats['intake'] ?></div>
+            <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">New Intake</div>
+          </div>
+          <div>
+            <div class="font-mono-data" style="font-size:18px;font-weight:800;"><?= $prnStageStats['dd'] ?></div>
+            <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">Due Diligence</div>
+          </div>
+          <div>
+            <div class="font-mono-data" style="font-size:18px;font-weight:800;color:var(--emerald);"><?= $prnStageStats['provisional'] ?></div>
+            <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">150d Active</div>
+          </div>
+          <div>
+            <div class="font-mono-data" style="font-size:18px;font-weight:800;"><?= $prnStageStats['full'] ?></div>
+            <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">Accredited</div>
+          </div>
+        </div>
+        <div>
+          <?php if ($recentPrincipals === []): ?>
+            <div style="padding:18px;font-size:12px;color:var(--muted);text-align:center;">No principal onboarding dossiers yet.</div>
+          <?php else: foreach ($recentPrincipals as $rp):
+            $rpTier = (string) ($rp['dd_risk_tier'] ?? 'unassessed');
+            $rpBadge = $rpTier === 'low' ? 'mc-badge-green' : ($rpTier === 'medium' ? 'mc-badge-amber' : (in_array($rpTier, ['high', 'blocked'], true) ? 'mc-badge-red' : ''));
+          ?>
+            <div style="padding:11px 18px;border-bottom:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-size:13px;"><?= htmlspecialchars((string) $rp['company_name'], ENT_QUOTES, 'UTF-8') ?></strong>
+                  <span class="mc-badge <?= $rpBadge ?>">DD <?= (int) ($rp['dd_score'] ?? 0) ?>/100</span>
+                </div>
+                <div class="font-mono-data" style="font-size:10.5px;color:var(--muted);margin-top:2px;">
+                  <?= htmlspecialchars((string) $rp['app_code'], ENT_QUOTES, 'UTF-8') ?> &bull;
+                  <?= htmlspecialchars((string) $rp['country_region'], ENT_QUOTES, 'UTF-8') ?> &bull;
+                  <?= htmlspecialchars(strtoupper(str_replace('_', ' ', (string) $rp['track_stage'])), ENT_QUOTES, 'UTF-8') ?>
+                </div>
+              </div>
+              <a href="principals.php?id=<?= (int) $rp['id'] ?>" class="mc-btn mc-btn-sm">Review Dossier</a>
             </div>
           <?php endforeach; endif; ?>
         </div>

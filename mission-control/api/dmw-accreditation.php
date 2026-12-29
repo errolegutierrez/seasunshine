@@ -35,7 +35,20 @@ $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 
 if ($method === 'GET') {
     require_permission('compliance.manage', true, $pdo);
-    $rows = $pdo->query('SELECT * FROM dmw_accreditations ORDER BY deadline_150_day ASC, id DESC')->fetchAll();
+    try {
+        $rows = $pdo->query(
+            'SELECT d.*,
+                    p.id AS principal_application_id,
+                    p.app_code AS principal_app_code,
+                    p.dd_score AS principal_dd_score,
+                    p.dd_risk_tier AS principal_dd_risk_tier
+             FROM dmw_accreditations d
+             LEFT JOIN principal_applications p ON p.dmw_accreditation_id = d.id
+             ORDER BY d.deadline_150_day ASC, d.id DESC'
+        )->fetchAll();
+    } catch (Throwable) {
+        $rows = $pdo->query('SELECT * FROM dmw_accreditations ORDER BY deadline_150_day ASC, id DESC')->fetchAll();
+    }
     sssi_json_response(200, ['ok' => true, 'accreditations' => array_map('mc_format_dmw_row', $rows)]);
 }
 

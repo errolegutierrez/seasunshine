@@ -51,7 +51,7 @@ $selectedId = (int) ($_GET['id'] ?? ($principalsList[0]['id'] ?? 0));
 mc_render_header($user, 'principals', 'Principal Onboarding & Due Diligence', $pendingOpsCount);
 ?>
 
-<div class="mc-grid-4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px;">
+<div class="mc-grid-4" style="margin-bottom:18px;">
   <div class="mc-card mc-card-pad" style="border-top:2px solid var(--crimson);">
     <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted);">New Applications</div>
     <div class="font-mono-data" style="font-size:26px;font-weight:800;margin-top:4px;"><?= $kpiPending ?></div>
@@ -93,7 +93,7 @@ mc_render_header($user, 'principals', 'Principal Onboarding & Due Diligence', $p
     </select>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <a href="/principal-portal/" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sm">Public Self-Registration &nearr;</a>
+    <a href="<?= htmlspecialchars(mc_public_site_url() . '/principal-portal/', ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-sm">Public Self-Registration &nearr;</a>
     <button type="button" class="mc-btn mc-btn-primary mc-btn-sm" onclick="openInvitePrincipalModal()">+ Invite / Register Principal</button>
   </div>
 </div>
