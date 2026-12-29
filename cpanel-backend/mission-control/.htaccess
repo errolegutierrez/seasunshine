@@ -16,6 +16,11 @@ DirectoryIndex index.php
   RewriteRule ^_core(/|$) - [F,L]
   RewriteRule ^database(/|$) - [F,L]
 
+  # Redirect subpath /mission-control/ visits on public domains to dedicated mc subdomain
+  RewriteCond %{HTTP_HOST} !^mc\. [NC]
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteRule ^ https://mc.seasunshineshipping.com.ph/ [R=301,L]
+
   # Force HTTPS on production host
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
