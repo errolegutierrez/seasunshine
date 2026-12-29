@@ -17,7 +17,10 @@ if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 
-require_once dirname(__DIR__) . '/mission-control/_auth.php';
+$authPath = is_file(dirname(__DIR__) . '/_auth.php')
+    ? dirname(__DIR__) . '/_auth.php'
+    : dirname(__DIR__) . '/mission-control/_auth.php';
+require_once $authPath;
 
 $options = getopt('', ['email::', 'name::', 'password::', 'reset-admin']);
 $email = is_string($options['email'] ?? null) && trim($options['email']) !== ''

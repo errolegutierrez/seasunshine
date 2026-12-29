@@ -70,12 +70,17 @@
   background: #94A3B8;
 }
 
-/* Active navigation indicator (never color alone) */
-header nav a[aria-current="page"] {
+/* Active navigation indicator: subtle highlight without underline */
+header a[aria-current="page"] {
   color: #A80000;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+  background-color: #FDF2F2;
+  box-shadow: inset 0 0 0 1px #F0D4D4;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+header [data-nav-dropdown-panel] a[aria-current="page"] > div:first-child {
+  color: #A80000;
 }
 
 @media (prefers-reduced-motion: reduce) {

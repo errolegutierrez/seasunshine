@@ -20,7 +20,10 @@ if (PHP_SAPI !== 'cli' && basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_auth
     exit;
 }
 
-require_once dirname(__DIR__) . '/api/_bootstrap.php';
+$bootstrapPath = is_file(__DIR__ . '/_core/_bootstrap.php')
+    ? __DIR__ . '/_core/_bootstrap.php'
+    : dirname(__DIR__) . '/api/_bootstrap.php';
+require_once $bootstrapPath;
 
 const MC_PERMISSIONS = [
     'intake.review_approve' => 'Review, approve, or reject/purge quarantined self-registrations',
@@ -81,6 +84,27 @@ function mc_is_https_request(): bool
     );
 }
 
+function mc_is_subpath_mode(): bool
+{
+    $scriptName = (string) ($_SERVER['SCRIPT_NAME'] ?? '');
+    return str_starts_with($scriptName, '/mission-control/');
+}
+
+function mc_cookie_path(): string
+{
+    return mc_is_subpath_mode() ? '/mission-control/' : '/';
+}
+
+function mc_public_site_url(): string
+{
+    if (mc_is_subpath_mode()) {
+        return '';
+    }
+    $config = sssi_load_config();
+    $configured = rtrim(trim((string) ($config['PUBLIC_SITE_URL'] ?? 'https://seasunshineshipping.com.ph')), '/');
+    return $configured !== '' ? $configured : 'https://seasunshineshipping.com.ph';
+}
+
 function mc_enforce_https(): void
 {
     if (PHP_SAPI === 'cli') {
@@ -92,7 +116,7 @@ function mc_enforce_https(): void
         return;
     }
     if (!mc_is_https_request()) {
-        $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/mission-control/');
+        $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
         header('Location: https://' . $host . $uri, true, 301);
         exit;
     }
@@ -116,7 +140,7 @@ function mc_start_session(): void
     session_name('SSSI_MC_SID');
     session_set_cookie_params([
         'lifetime' => 0,
-        'path' => '/mission-control/',
+        'path' => mc_cookie_path(),
         'domain' => '',
         'secure' => $isHttps,
         'httponly' => true,
@@ -143,7 +167,7 @@ function mc_destroy_session(): void
             '',
             [
                 'expires' => time() - 42000,
-                'path' => (string) ($params['path'] ?? '/mission-control/'),
+                'path' => (string) ($params['path'] ?? mc_cookie_path()),
                 'domain' => (string) ($params['domain'] ?? ''),
                 'secure' => (bool) ($params['secure'] ?? false),
                 'httponly' => (bool) ($params['httponly'] ?? true),
@@ -167,7 +191,7 @@ function mc_csrf_token(): string
 function mc_is_json_request(): bool
 {
     $uri = (string) ($_SERVER['REQUEST_URI'] ?? '');
-    if (str_contains($uri, '/mission-control/api/')) {
+    if (str_contains($uri, '/mission-control/api/') || str_starts_with($uri, '/api/')) {
         return true;
     }
     $accept = strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? ''));

@@ -41,6 +41,11 @@ const {
 } = Astro.props;
 
 const siteUrl = credentials.siteUrl;
+const rawMcUrl = String(import.meta.env.PUBLIC_MC_URL ?? '').trim();
+const mcLoginUrl =
+  rawMcUrl && !rawMcUrl.startsWith('PLACEHOLDER_CONFIG_') && /^https?:\/\//i.test(rawMcUrl)
+    ? rawMcUrl
+    : 'https://mc.seasunshineshipping.com.ph/';
 
 function normalizePath(path: string): string {
   if (!path || path === '/') return '/';
@@ -274,7 +279,7 @@ const faviconDataUri =
           </a>
 
           <!-- Center Desktop Navigation -->
-          <nav aria-label="Primary" class="hidden lg:flex items-center gap-6 text-xs font-semibold text-muted">
+          <nav aria-label="Primary" class="hidden lg:flex items-center gap-2 text-xs font-semibold text-muted">
             <!-- Principals Dropdown -->
             <div class="relative" data-nav-dropdown>
               <button
@@ -283,8 +288,10 @@ const faviconDataUri =
                 aria-controls="nav-principals-menu"
                 data-nav-dropdown-trigger
                 class:list={[
-                  'inline-flex items-center gap-1 py-1.5 transition-colors cursor-pointer hover:text-sssiRed',
-                  isPrincipalsActive ? 'text-sssiRed font-bold' : 'text-muted',
+                  'inline-flex items-center gap-1 px-3 py-1.5 rounded-lg transition-colors cursor-pointer hover:text-sssiRed',
+                  isPrincipalsActive
+                    ? 'text-sssiRed font-bold bg-sssiRedTint ring-1 ring-inset ring-sssiRedBorder'
+                    : 'text-muted hover:bg-stone/70',
                 ]}
               >
                 <span>Principals</span>
@@ -322,8 +329,10 @@ const faviconDataUri =
                 aria-controls="nav-seafarers-menu"
                 data-nav-dropdown-trigger
                 class:list={[
-                  'inline-flex items-center gap-1 py-1.5 transition-colors cursor-pointer hover:text-sssiRed',
-                  isSeafarersActive ? 'text-sssiRed font-bold' : 'text-muted',
+                  'inline-flex items-center gap-1 px-3 py-1.5 rounded-lg transition-colors cursor-pointer hover:text-sssiRed',
+                  isSeafarersActive
+                    ? 'text-sssiRed font-bold bg-sssiRedTint ring-1 ring-inset ring-sssiRedBorder'
+                    : 'text-muted hover:bg-stone/70',
                 ]}
               >
                 <span>Seafarers</span>
@@ -356,14 +365,14 @@ const faviconDataUri =
             <a
               href="/insights/"
               aria-current={currentPath === '/insights/' ? 'page' : undefined}
-              class="hover:text-sssiRed transition-colors py-1.5"
+              class="px-3 py-1.5 rounded-lg hover:bg-stone/70 hover:text-sssiRed transition-colors"
             >
               MARINA Hub
             </a>
             <a
               href="/about/"
               aria-current={currentPath === '/about/' ? 'page' : undefined}
-              class="hover:text-sssiRed transition-colors py-1.5"
+              class="px-3 py-1.5 rounded-lg hover:bg-stone/70 hover:text-sssiRed transition-colors"
             >
               About
             </a>
@@ -449,9 +458,9 @@ const faviconDataUri =
           </div>
 
           <div class="pt-2 border-t border-hairline space-y-0.5 font-semibold text-ink">
-            <a href="/insights/" class="block px-3 py-2.5 rounded-lg hover:bg-stone">MARINA &amp; DMW Hub</a>
-            <a href="/about/" class="block px-3 py-2.5 rounded-lg hover:bg-stone">About Sea Sunshine Shipping</a>
-            <a href="/legal/" class="block px-3 py-2.5 rounded-lg hover:bg-stone">Legal, DMW Rules &amp; DPO</a>
+            <a href="/insights/" aria-current={currentPath === '/insights/' ? 'page' : undefined} class="block px-3 py-2.5 rounded-lg hover:bg-stone">MARINA &amp; DMW Hub</a>
+            <a href="/about/" aria-current={currentPath === '/about/' ? 'page' : undefined} class="block px-3 py-2.5 rounded-lg hover:bg-stone">About Sea Sunshine Shipping</a>
+            <a href="/legal/" aria-current={currentPath === '/legal/' ? 'page' : undefined} class="block px-3 py-2.5 rounded-lg hover:bg-stone">Legal, DMW Rules &amp; DPO</a>
           </div>
 
           <button
@@ -807,8 +816,9 @@ const faviconDataUri =
             </ul>
             <div class="pt-3">
               <a
-                href="/mission-control/"
-                rel="nofollow"
+                href={mcLoginUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
                 class="group min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-ink hover:text-white border border-hairline hover:border-ink text-ink font-semibold text-xs inline-flex items-center gap-2 transition-all shadow-2xs"
               >
                 <Icon name="lock" class="w-3.5 h-3.5 text-sssiRed group-hover:text-white transition-colors" />

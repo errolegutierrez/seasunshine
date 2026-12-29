@@ -14,7 +14,9 @@ cpanel-backend/config.php
 
 # Release Archives
 cpanel-release.zip
+mc-release.zip
 .release-stage/
+.mc-stage/
 
 # OS & Editor artifacts
 .DS_Store

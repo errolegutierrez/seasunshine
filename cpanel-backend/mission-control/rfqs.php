@@ -297,7 +297,7 @@ async function createShortlistRoom(rfqId) {
   });
   const data = await res.json();
   if (!res.ok || !data.ok) { mcShowToast(data.error || 'Failed to generate shortlist link.', 'error'); return; }
-  const fullUrl = `${window.location.origin}${data.url}`;
+  const fullUrl = /^https?:\/\//i.test(data.url) ? data.url : `${window.location.origin}${data.url}`;
   await navigator.clipboard?.writeText(fullUrl).catch(() => {});
   mcOpenModal(`
     <div class="mc-card-head">
@@ -309,7 +309,7 @@ async function createShortlistRoom(rfqId) {
       <div class="font-mono-data" style="padding:10px;border:1px solid var(--hairline);border-radius:8px;background:var(--canvas);word-break:break-all;margin-bottom:10px;">${mcEscapeHtml(fullUrl)}</div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button type="button" class="mc-btn" onclick="navigator.clipboard?.writeText(${JSON.stringify(fullUrl)}); mcShowToast('Copied shortlist link.');">Copy URL</button>
-        <a href="${mcEscapeHtml(data.url)}" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-primary">Open Room &nearr;</a>
+        <a href="${mcEscapeHtml(fullUrl)}" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-primary">Open Room &nearr;</a>
       </div>
     </div>
   `, '580px');

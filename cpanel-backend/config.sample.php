@@ -17,12 +17,17 @@ declare(strict_types=1);
  */
 
 return [
+    // Canonical public website URL used by Mission Control links & shortlist URLs.
+    // On staging, set to 'https://dev.seasunshineshipping.com.ph'.
+    'PUBLIC_SITE_URL' => 'https://seasunshineshipping.com.ph',
+
     // Canonical allowed browser origins for Origin / Referer verification.
-    // For staging deployments, add your staging origin (e.g., 'https://staging.seasunshineshipping.com.ph').
+    // For staging deployments, add your staging origin (e.g., 'https://dev.seasunshineshipping.com.ph').
     // Note: _bootstrap.php also permits https://<HTTP_HOST> automatically.
     'ALLOWED_ORIGINS' => [
         'https://seasunshineshipping.com.ph',
         'https://www.seasunshineshipping.com.ph',
+        'https://mc.seasunshineshipping.com.ph',
     ],
 
     // Outside-webroot isolated storage paths

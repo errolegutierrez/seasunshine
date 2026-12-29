@@ -12,6 +12,9 @@ DirectoryIndex index.php
 
   # Block direct HTTP access to internal PHP partials (_auth.php, _layout.php, etc.)
   RewriteRule ^_.*\.php$ - [F,L]
+  # Block direct HTTP access to shared core libraries and CLI database scripts (subdomain mode)
+  RewriteRule ^_core(/|$) - [F,L]
+  RewriteRule ^database(/|$) - [F,L]
 
   # Force HTTPS on production host
   RewriteCond %{HTTPS} !=on
