@@ -317,7 +317,7 @@ mc_render_header($user, 'compliance', 'Compliance, Audits & Security Dashboard',
       </span>
     </div>
     <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">
-      Unified oversight for <strong>RA 10173 (DPA/GDPR)</strong>, <strong>RA 12021 (Sec. 31 &amp; 57)</strong>, <strong>2026 DMW 150-Day Rules</strong>, <strong>ISO 9001 (53Q19771 / UKAS 5965)</strong>, <strong>MARINA MC DS-2020-02</strong>, and system security.
+      Unified oversight for <strong>RA 10173 (DPA/GDPR)</strong>, <strong>RA 12021 (Sec. 31 &amp; 57)</strong>, <strong>2026 DMW 150-Day Rules</strong>, <strong>ISO 9001 (PH187-QC / TQCSI &bull; JAS-ANZ)</strong>, <strong>MARINA MC DS-2020-02</strong>, and system security.
     </div>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -470,7 +470,7 @@ mc_render_header($user, 'compliance', 'Compliance, Audits & Security Dashboard',
 
           <div class="comp-check-row">
             <div>
-              <strong>ISO 9001:2015 (53Q19771 / UKAS 5965) &amp; MARINA MC DS-2020-02</strong>
+              <strong>ISO 9001:2015 (PH187-QC / TQCSI &bull; JAS-ANZ) &amp; MARINA MC DS-2020-02</strong>
               <div style="font-size:11.5px;color:var(--muted);">
                 Ops Quarantine isolates <strong><?= $quarantineCount ?></strong> unapproved intake record(s). Public Matrix exposes <strong><?= $matrixEligibleCount ?></strong> zero-PII verified standby crew; <strong><?= $redDocsCount ?></strong> crew auto-hidden for &lt;30d expiring docs.
               </div>
@@ -507,8 +507,8 @@ mc_render_header($user, 'compliance', 'Compliance, Audits & Security Dashboard',
           </div>
           <div style="padding:10px 12px;background:var(--canvas);border:1px solid var(--hairline);border-radius:8px;">
             <div class="mc-kpi-label" style="font-size:10px;">ISO 9001:2015 Quality Management</div>
-            <div class="font-mono-data" style="font-weight:700;margin-top:2px;">GlobalGROUP Reg. No. 53Q19771</div>
-            <div style="font-size:11px;color:var(--muted);">UKAS Management Systems 5965</div>
+            <div class="font-mono-data" style="font-weight:700;margin-top:2px;">TQCSI Reg. No. PH187-QC</div>
+            <div style="font-size:11px;color:var(--muted);">JAS-ANZ &amp; IAF Accredited &bull; Valid 23 Oct 2026 &ndash; 23 Oct 2029</div>
           </div>
           <div style="padding:10px 12px;background:var(--canvas);border:1px solid var(--hairline);border-radius:8px;">
             <div class="mc-kpi-label" style="font-size:10px;">MARINA Regulatory Tracking</div>

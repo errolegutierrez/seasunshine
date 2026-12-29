@@ -90,7 +90,7 @@ try {
             'Please submit your renewed document to our Manila Documentation Desk to keep your Standby Pool status active.',
             'Reminder (RA 12021 Sec. 31): SSSI charges ZERO placement fees.',
             '',
-            '— Sea Sunshine Shipping, Inc. | ISO 9001: 53Q19771 | POEA-043-SB-060221-R-MLC',
+            '— Sea Sunshine Shipping, Inc. | ISO 9001: PH187-QC | POEA-043-SB-060221-R-MLC',
         ]);
 
         if (!$dryRun) {

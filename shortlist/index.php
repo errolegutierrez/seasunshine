@@ -225,7 +225,7 @@ $hoursLeft = max(1, (int) ceil(((strtotime((string) $room['expires_at'] . ' UTC'
       </div>
       <div style="text-align:right;">
         <span class="badge badge-red">ZERO PII EXPOSED (RA 10173 / GDPR)</span>
-        <div class="mono" style="font-size:11px;color:#64748B;margin-top:4px;">Link expires in ~<?= $hoursLeft ?>h &bull; ISO 9001: 53Q19771</div>
+        <div class="mono" style="font-size:11px;color:#64748B;margin-top:4px;">Link expires in ~<?= $hoursLeft ?>h &bull; ISO 9001: PH187-QC</div>
       </div>
     </header>
 
@@ -280,7 +280,7 @@ $hoursLeft = max(1, (int) ceil(((strtotime((string) $room['expires_at'] . ' UTC'
     </div>
 
     <footer class="mono" style="margin-top:28px;padding-top:16px;border-top:1px solid #E5E2DC;font-size:11px;color:#64748B;text-align:center;">
-      Sea Sunshine Shipping, Inc. &bull; ISO 9001: 53Q19771 &bull; UKAS 5965 &bull; POEA-043-SB-060221-R-MLC &bull; 3rd Floor Delgado Building, Port Area, Manila 1018
+      Sea Sunshine Shipping, Inc. &bull; ISO 9001: PH187-QC &bull; TQCSI / JAS-ANZ &bull; POEA-043-SB-060221-R-MLC &bull; 3rd Floor Delgado Building, Port Area, Manila 1018
     </footer>
   </div>
 </body>
