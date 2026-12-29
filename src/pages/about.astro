@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandLogos from '../components/BrandLogos.astro';
 import Icon from '../components/Icon.astro';
+import HeroBackdrop from '../components/HeroBackdrop.astro';
 import credentials from '../data/credentials.json';
 
 const breadcrumbs = [
@@ -37,34 +38,52 @@ const valueCards = [
   canonicalPath="/about/"
   breadcrumbs={breadcrumbs}
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/images/hero-banner-about-1600.webp"
+    imagesrcset="/images/hero-banner-about-960.webp 960w, /images/hero-banner-about-1600.webp 1600w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
+
   <!-- Editorial Hero -->
-  <section class="pt-12 pb-14 bg-offwhite border-b border-hairline">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-subtle flex items-center gap-2">
-        <a href="/" class="hover:text-sssiRed">Home</a>
+  <section class="relative overflow-hidden bg-ink border-b border-hairline">
+    <HeroBackdrop
+      srcDesktop="/images/hero-banner-about-1600.webp"
+      srcMobile="/images/hero-banner-about-960.webp"
+      width={1600}
+      height={900}
+      objectPosition="object-[50%_62%]"
+      desktopScrimClass="lg:bg-gradient-to-r lg:from-[#0F1C26]/92 lg:via-[#0F1C26]/78 lg:to-[#0F1C26]/52"
+    />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-offwhite/75 flex items-center gap-2">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
         <span aria-hidden="true">/</span>
-        <span class="text-ink font-semibold">About Us</span>
+        <span class="text-white font-semibold">About Us</span>
       </nav>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-4 shadow-xs">
             <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
             <span>{credentials.operatingHeritage} Operating in Manila &bull; {credentials.registrations.dmwPoeaLicense.code}</span>
           </div>
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-[1.12]">
             Crewing Global Fleets From Manila for Over 21 Years.
           </h1>
-          <blockquote class="mt-5 pl-4 border-l-2 border-sssiRed text-base sm:text-lg italic font-medium text-ink">
+          <blockquote class="mt-5 pl-4 border-l-2 border-sssiRed text-base sm:text-lg italic font-medium text-white">
             &ldquo;{credentials.tagline}&rdquo;
           </blockquote>
-          <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed">
-            From our Port Area, Manila office, <strong class="text-ink">{credentials.legalName} ({credentials.shortName})</strong> supplies audited Filipino crews for Dry Cargo, Car Carrier, Offshore Drilling, and Cruise/Yacht fleets. Tenured pioneer staff run our ISO 9001:2015 vetting and crew support desk directly.
+          <p class="mt-4 text-sm sm:text-base text-offwhite/90 leading-relaxed">
+            From our Port Area, Manila office, <strong class="text-white">{credentials.legalName} ({credentials.shortName})</strong> supplies audited Filipino crews for Dry Cargo, Car Carrier, Offshore Drilling, and Cruise/Yacht fleets. Tenured pioneer staff run our ISO 9001:2015 vetting and crew support desk directly.
           </p>
         </div>
 
         <div class="lg:col-span-5">
-          <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 shadow-xs flex flex-col items-center text-center">
+          <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 shadow-xl flex flex-col items-center text-center">
             <BrandLogos variant="footer" class="h-24 w-auto mb-4" />
             <div class="w-full pt-4 border-t border-hairline grid grid-cols-2 gap-3 text-left">
               <div class="p-3 rounded-xl bg-offwhite border border-hairline">
@@ -76,8 +95,8 @@ const valueCards = [
                 <div class="font-mono font-bold text-sm text-sssiRed mt-1">{credentials.registrations.iso9001.regNo}</div>
               </div>
               <div class="p-3 rounded-xl bg-offwhite border border-hairline">
-                <div class="font-mono text-[10px] uppercase text-subtle">UKAS Body</div>
-                <div class="font-mono font-bold text-sm text-ink mt-1">UKAS {credentials.registrations.iso9001.ukasCode}</div>
+                <div class="font-mono text-[10px] uppercase text-subtle">Accreditation</div>
+                <div class="font-mono font-bold text-sm text-ink mt-1">{credentials.registrations.iso9001.certifierShort} / JAS-ANZ</div>
               </div>
               <div class="p-3 rounded-xl bg-offwhite border border-hairline">
                 <div class="font-mono text-[10px] uppercase text-subtle">MARINA Code</div>

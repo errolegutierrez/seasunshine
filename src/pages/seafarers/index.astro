@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
+import HeroBackdrop from '../../components/HeroBackdrop.astro';
 import credentials from '../../data/credentials.json';
 
 const breadcrumbs = [
@@ -43,34 +44,52 @@ const b2cWaHref = `https://wa.me/${credentials.contacts.b2cMobile.waNumber}?text
   breadcrumbs={breadcrumbs}
   faqItems={faqItems}
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/images/hero-banner-seamen-1600.webp"
+    imagesrcset="/images/hero-banner-seamen-960.webp 960w, /images/hero-banner-seamen-1600.webp 1600w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
+
   <!-- Hero -->
-  <section class="pt-12 pb-14 bg-offwhite border-b border-hairline">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-subtle flex items-center gap-2">
-        <a href="/" class="hover:text-sssiRed">Home</a>
+  <section class="relative overflow-hidden bg-ink border-b border-hairline">
+    <HeroBackdrop
+      srcDesktop="/images/hero-banner-seamen-1600.webp"
+      srcMobile="/images/hero-banner-seamen-960.webp"
+      width={1600}
+      height={1067}
+      objectPosition="object-[50%_58%]"
+      desktopScrimClass="lg:bg-gradient-to-r lg:from-[#0F1C26]/88 lg:via-[#0F1C26]/72 lg:to-[#0F1C26]/38"
+    />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-offwhite/75 flex items-center gap-2">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
         <span aria-hidden="true">/</span>
-        <span class="text-ink font-semibold">For Filipino Seafarers</span>
+        <span class="text-white font-semibold">For Filipino Seafarers</span>
       </nav>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div class="lg:col-span-8">
-          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-emeraldLive mb-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 font-mono text-[11px] font-bold uppercase tracking-widest text-emeraldLive mb-4 shadow-xs">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
             <span>RA 12021 Sec. 31 &bull; Zero Placement Fee &bull; {credentials.registrations.dmwPoeaLicense.code}</span>
           </div>
 
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-[1.12]">
             Join Verified International Ships. Pay Zero Placement Fees.
           </h1>
 
-          <p class="mt-4 text-base sm:text-lg text-muted leading-relaxed max-w-3xl">
-            For over {credentials.operatingHeritage}, we have deployed Filipino officers, engineers, ETOs, ratings, hotel staff, and cadets to global principals. Our Manila office works by three values: <strong class="text-ink">{credentials.coreValues.join(', ')}</strong>.
+          <p class="mt-4 text-base sm:text-lg text-offwhite/90 leading-relaxed max-w-3xl">
+            For over {credentials.operatingHeritage}, we have deployed Filipino officers, engineers, ETOs, ratings, hotel staff, and cadets to global principals. Our Manila office works by three values: <strong class="text-white">{credentials.coreValues.join(', ')}</strong>.
           </p>
 
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <a
               href="/seafarers/apply/"
-              class="min-h-[48px] px-6 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-sm inline-flex items-center gap-2 shadow-xs transition-all"
+              class="min-h-[48px] px-6 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-sm inline-flex items-center gap-2 shadow-sm transition-all"
             >
               <Icon name="smartphone" class="w-4 h-4" />
               <span>Apply in 2 Minutes</span>
@@ -80,7 +99,7 @@ const b2cWaHref = `https://wa.me/${credentials.contacts.b2cMobile.waNumber}?text
               target="_blank"
               rel="noopener noreferrer"
               data-dark-social="seafarer_portal_whatsapp"
-              class="min-h-[48px] px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm inline-flex items-center gap-2 transition-all"
+              class="min-h-[48px] px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm inline-flex items-center gap-2 shadow-sm transition-all"
             >
               <Icon name="message" class="w-4 h-4" />
               <span>Message Recruitment Desk</span>
@@ -89,7 +108,7 @@ const b2cWaHref = `https://wa.me/${credentials.contacts.b2cMobile.waNumber}?text
         </div>
 
         <!-- RA 12021 Sec. 31 Box -->
-        <aside class="lg:col-span-4 bg-white rounded-2xl border border-hairline border-t-2 border-t-emeraldLive p-6 shadow-xs space-y-3">
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-hairline border-t-2 border-t-emeraldLive p-6 shadow-xl space-y-3">
           <div class="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
             Seafarer Protection
           </div>

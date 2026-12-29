@@ -49,11 +49,11 @@ const vettingStages = [
 ---
 
 <BaseLayout
-  title="ISO 9001 Vetting Process & Official Video Hub (Reg. 53Q19771 / UKAS 5965) | SSSI"
-  description="Review Sea Sunshine Shipping's GlobalGROUP ISO 9001:2015 (Reg. No. 53Q19771 / UKAS 5965) 5-stage Filipino crew screening process and official Manila video briefings."
+  title="ISO 9001 Vetting Process & Official Video Hub (Reg. PH187-QC / TQCSI) | SSSI"
+  description="Review Sea Sunshine Shipping's TQCSI ISO 9001:2015 (Reg. No. PH187-QC / JAS-ANZ & IAF) 5-stage Filipino crew screening process and official Manila video briefings."
   canonicalPath="/vetting-and-iso/"
   breadcrumbs={breadcrumbs}
-  whatsappPrefill="Hi SSSI Operations, I would like to review your ISO 9001 (53Q19771) vetting dossier and officer screening workflow."
+  whatsappPrefill="Hi SSSI Operations, I would like to review your ISO 9001 (PH187-QC) vetting dossier and officer screening workflow."
 >
   <!-- Hero -->
   <section class="pt-12 pb-14 bg-offwhite border-b border-hairline">
@@ -68,7 +68,7 @@ const vettingStages = [
         <div class="lg:col-span-7">
           <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-3">
             <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
-            <span>GlobalGROUP ISO 9001:2015 &bull; Reg. {credentials.registrations.iso9001.regNo} &bull; UKAS {credentials.registrations.iso9001.ukasCode}</span>
+            <span>TQCSI ISO 9001:2015 &bull; Reg. {credentials.registrations.iso9001.regNo} &bull; {credentials.registrations.iso9001.accreditationShort}</span>
           </div>
           <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
             Verify Every License, Medical &amp; Sea Record.
@@ -98,7 +98,7 @@ const vettingStages = [
         <div class="lg:col-span-5">
           <div class="bg-white rounded-2xl border border-hairline border-t-2 border-t-sssiRed p-6 shadow-xs">
             <div class="bg-offwhite rounded-xl border border-hairline p-4 flex items-center justify-center mb-4">
-              <BrandLogos variant="iso-ukas" />
+              <BrandLogos variant="iso-tqcsi" />
             </div>
             <div class="space-y-2 text-xs">
               <div class="flex items-center justify-between py-1.5 border-b border-hairline">
@@ -107,11 +107,27 @@ const vettingStages = [
               </div>
               <div class="flex items-center justify-between py-1.5 border-b border-hairline">
                 <span class="text-muted">Accreditation Body</span>
-                <span class="font-mono font-bold text-ink">UKAS {credentials.registrations.iso9001.ukasCode} (GlobalGROUP)</span>
+                <span class="font-mono font-bold text-ink text-right">{credentials.registrations.iso9001.accreditationBody} ({credentials.registrations.iso9001.certifierShort})</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-hairline">
+                <span class="text-muted">Validity</span>
+                <span class="font-mono font-semibold text-ink text-right">{credentials.registrations.iso9001.certificateIssued} &ndash; {credentials.registrations.iso9001.expiryDate}</span>
               </div>
               <div class="flex items-center justify-between py-1.5 border-b border-hairline">
                 <span class="text-muted">DMW / POEA License</span>
                 <span class="font-mono font-bold text-ink">{credentials.registrations.dmwPoeaLicense.code}</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-hairline">
+                <span class="text-muted">Certificate (PDF)</span>
+                <a
+                  href={credentials.registrations.iso9001.certificatePdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-sssiRed font-semibold hover:underline inline-flex items-center gap-1"
+                >
+                  <span>View Official PDF</span>
+                  <Icon name="arrow-right" class="w-3.5 h-3.5" />
+                </a>
               </div>
               <div class="flex items-center justify-between pt-1">
                 <span class="text-muted">Quality Policy</span>

@@ -4,6 +4,7 @@ import CrewMatrix from '../components/CrewMatrix.astro';
 import VideoFacade from '../components/VideoFacade.astro';
 import Icon from '../components/Icon.astro';
 import BrandLogos from '../components/BrandLogos.astro';
+import HeroBackdrop from '../components/HeroBackdrop.astro';
 import credentials from '../data/credentials.json';
 
 const ytVetting = import.meta.env.PUBLIC_YT_VETTING_WALKTHROUGH_ID ?? '';
@@ -14,17 +15,32 @@ const ytVetting = import.meta.env.PUBLIC_YT_VETTING_WALKTHROUGH_ID ?? '';
   description="Over 21 years of ISO 9001 maritime manning in Manila. Deploy vetted Filipino crews for Bulk Carriers, Containers, Car Carriers, General Cargo, Offshore Rigs, and Cruise Ships."
   canonicalPath="/"
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/images/hero-banner-home-1600.webp"
+    imagesrcset="/images/hero-banner-home-960.webp 960w, /images/hero-banner-home-1600.webp 1600w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
+
   <!-- =========================================================
        1. HERO: PRINCIPAL-FIRST, WITH THE AUDIT EVIDENCE ON SCREEN
-       TODO: Verified in-house Manila HQ / vessel operations photography
-       (logged in MISSING_ASSETS.md). Place it beside or beneath the
-       certificate panel once supplied. Do not substitute stock imagery.
   ========================================================== -->
-  <section class="pt-12 pb-10 sm:pt-16 sm:pb-12 bg-offwhite">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="relative overflow-hidden bg-ink border-b border-hairline">
+    <HeroBackdrop
+      srcDesktop="/images/hero-banner-home-1600.webp"
+      srcMobile="/images/hero-banner-home-960.webp"
+      width={1600}
+      height={1000}
+      objectPosition="object-[50%_55%]"
+      desktopScrimClass="lg:bg-gradient-to-r lg:from-[#0F1C26]/90 lg:via-[#0F1C26]/75 lg:to-[#0F1C26]/45"
+    />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-7">
-          <p class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-hairline text-ink font-mono text-xs font-semibold mb-6">
+          <p class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-white/25 text-ink font-mono text-xs font-semibold mb-6 shadow-xs">
             <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
               <span class="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emeraldLive opacity-60"></span>
               <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldLive"></span>
@@ -32,18 +48,18 @@ const ytVetting = import.meta.env.PUBLIC_YT_VETTING_WALKTHROUGH_ID ?? '';
             Manila Crewing Desk Online &bull; Avg. B2B reply under 45 min
           </p>
 
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] text-ink tracking-tight leading-[1.1] text-balance">
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] text-white tracking-tight leading-[1.1] text-balance">
             Deploy Vetted Filipino Crews. Pass Every Port Inspection.
           </h1>
 
-          <p class="mt-5 text-base sm:text-lg text-muted max-w-xl leading-relaxed">
+          <p class="mt-5 text-base sm:text-lg text-offwhite/90 max-w-xl leading-relaxed">
             {credentials.operatingHeritage} of ISO 9001 manning in Manila. Full crews and senior officers for bulk carriers, containers, car carriers, general cargo, offshore rigs, and cruise ships.
           </p>
 
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="/principals/crew-matrix/"
-              class="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-sm sm:text-base transition-colors"
+              class="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-sm sm:text-base transition-colors shadow-sm"
             >
               <Icon name="table" class="w-4 h-4 shrink-0" />
               <span>View Standby Crew</span>
@@ -54,7 +70,7 @@ const ytVetting = import.meta.env.PUBLIC_YT_VETTING_WALKTHROUGH_ID ?? '';
               data-rfq-id="Full Vessel Crew Package"
               data-rfq-rank="Multi-Rank Fleet Inquiry"
               data-rfq-vessel="All"
-              class="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emeraldLive hover:bg-[#0D5F59] text-white font-semibold text-sm sm:text-base transition-colors cursor-pointer"
+              class="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emeraldLive hover:bg-[#0D5F59] text-white font-semibold text-sm sm:text-base transition-colors shadow-sm cursor-pointer"
             >
               <Icon name="file-text" class="w-4 h-4 shrink-0" />
               <span>RFQ</span>
@@ -62,7 +78,7 @@ const ytVetting = import.meta.env.PUBLIC_YT_VETTING_WALKTHROUGH_ID ?? '';
             <button
               type="button"
               data-open-concierge="eu"
-              class="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-sm sm:text-base transition-colors cursor-pointer"
+              class="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-offwhite border border-white/80 text-ink font-semibold text-sm sm:text-base transition-colors shadow-sm cursor-pointer"
             >
               <Icon name="message" class="w-4 h-4 shrink-0" />
               <span>Message Desk</span>
@@ -72,9 +88,9 @@ const ytVetting = import.meta.env.PUBLIC_YT_VETTING_WALKTHROUGH_ID ?? '';
 
         <!-- Audit evidence: the page's signature trust artifact -->
         <div class="lg:col-span-5">
-          <div class="bg-white rounded-2xl border border-hairline p-5 sm:p-6 shadow-xs">
+          <div class="bg-white rounded-2xl border border-hairline p-5 sm:p-6 shadow-xl">
             <div class="rounded-xl border border-hairline bg-offwhite p-4 flex items-center justify-center">
-              <BrandLogos variant="iso-ukas" />
+              <BrandLogos variant="iso-tqcsi" />
             </div>
             <dl class="mt-5 divide-y divide-hairline text-sm">
               <div class="flex items-baseline justify-between gap-4 py-2.5">
@@ -82,41 +98,54 @@ const ytVetting = import.meta.env.PUBLIC_YT_VETTING_WALKTHROUGH_ID ?? '';
                 <dd class="font-mono font-semibold text-ink">{credentials.registrations.iso9001.regNo}</dd>
               </div>
               <div class="flex items-baseline justify-between gap-4 py-2.5">
-                <dt class="text-muted">UKAS accreditation</dt>
-                <dd class="font-mono font-semibold text-ink">{credentials.registrations.iso9001.ukasCode}</dd>
+                <dt class="text-muted">Accreditation</dt>
+                <dd class="font-mono font-semibold text-ink text-right">{credentials.registrations.iso9001.certifierShort} &bull; {credentials.registrations.iso9001.accreditationShort}</dd>
               </div>
               <div class="flex items-baseline justify-between gap-4 py-2.5">
                 <dt class="text-muted">DMW / POEA license</dt>
                 <dd class="font-mono font-semibold text-ink text-right break-all">{credentials.registrations.dmwPoeaLicense.code}</dd>
               </div>
             </dl>
-            <button
-              type="button"
-              data-open-dossier
-              class="mt-3 min-h-[44px] inline-flex items-center gap-2 text-sssiRed font-semibold text-sm underline underline-offset-4 decoration-sssiRedBorder hover:decoration-sssiRed cursor-pointer"
-            >
-              <Icon name="shield-check" class="w-4 h-4 shrink-0" />
-              <span>Open the audit dossier</span>
-            </button>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                data-open-dossier
+                class="min-h-[44px] inline-flex items-center gap-2 text-sssiRed font-semibold text-sm underline underline-offset-4 decoration-sssiRedBorder hover:decoration-sssiRed cursor-pointer"
+              >
+                <Icon name="shield-check" class="w-4 h-4 shrink-0" />
+                <span>Open the audit dossier</span>
+              </button>
+              <a
+                href={credentials.registrations.iso9001.certificatePdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[44px] inline-flex items-center gap-1.5 text-ink hover:text-sssiRed font-semibold text-sm underline underline-offset-4 decoration-hairline hover:decoration-sssiRed transition-colors"
+              >
+                <Icon name="file-text" class="w-4 h-4 shrink-0 text-sssiRed" />
+                <span>View certificate (PDF)</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Seafarer path: compact, one tap away -->
-      <div class="mt-10 pt-5 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <p class="text-base text-ink">
-          <span class="font-semibold">Filipino seafarer?</span>
-          <span class="text-muted">Join our Manila standby pool in 2 minutes. Zero placement fee under RA 12021 Sec. 31.</span>
-        </p>
-        <a
-          href="/seafarers/apply/"
-          class="min-h-[44px] inline-flex items-center gap-2 text-sssiRed font-semibold text-base underline underline-offset-4 decoration-sssiRedBorder hover:decoration-sssiRed transition-colors"
-        >
-          <Icon name="smartphone" class="w-4 h-4 shrink-0" />
-          <span>Apply in 2 minutes</span>
-          <Icon name="arrow-right" class="w-4 h-4 shrink-0" />
-        </a>
-      </div>
+  <!-- Seafarer path: compact editorial utility strip below hero -->
+  <section aria-label="Seafarer quick application" class="bg-offwhite border-b border-hairline py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
+      <p class="text-sm sm:text-base text-ink">
+        <span class="font-semibold">Filipino seafarer?</span>
+        <span class="text-muted"> Join our Manila standby pool in 2 minutes. Zero placement fee under RA 12021 Sec. 31.</span>
+      </p>
+      <a
+        href="/seafarers/apply/"
+        class="min-h-[44px] inline-flex items-center gap-2 text-sssiRed font-semibold text-sm sm:text-base underline underline-offset-4 decoration-sssiRedBorder hover:decoration-sssiRed transition-colors shrink-0"
+      >
+        <Icon name="smartphone" class="w-4 h-4 shrink-0" />
+        <span>Apply in 2 minutes</span>
+        <Icon name="arrow-right" class="w-4 h-4 shrink-0" />
+      </a>
     </div>
   </section>
 

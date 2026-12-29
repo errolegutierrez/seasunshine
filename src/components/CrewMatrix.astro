@@ -302,7 +302,7 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
       <!-- Privacy & Source Footnote -->
       <div class="px-4 py-3 bg-offwhite border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[10px] text-subtle">
         <span>Anonymized Standby Pool &bull; Zero Seafarer PII Exposed (RA 10173 / GDPR)</span>
-        <span data-sync-badge>Live Standby Pool &bull; ISO 9001: 53Q19771</span>
+        <span data-sync-badge>Live Standby Pool &bull; ISO 9001: PH187-QC</span>
       </div>
     </div>
   </div>
@@ -1383,19 +1383,19 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
         if (sanitized.length > 0) {
           crewData = sanitized;
           if (syncBadge) {
-            syncBadge.textContent = 'Live Standby Pool Active • ISO 9001: 53Q19771';
+            syncBadge.textContent = 'Live Standby Pool Active • ISO 9001: PH187-QC';
           }
           renderRows(false);
         } else if (data?.ok) {
           crewData = [];
           if (syncBadge) {
-            syncBadge.textContent = 'Live Standby Pool Connected • ISO 9001: 53Q19771';
+            syncBadge.textContent = 'Live Standby Pool Connected • ISO 9001: PH187-QC';
           }
           renderRows(false);
         } else {
           crewData = [];
           if (syncBadge) {
-            syncBadge.textContent = 'Live Standby Pool • ISO 9001: 53Q19771';
+            syncBadge.textContent = 'Live Standby Pool • ISO 9001: PH187-QC';
           }
           renderRows(false);
         }
@@ -1403,7 +1403,7 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
       .catch(() => {
         crewData = [];
         if (syncBadge) {
-          syncBadge.textContent = 'Live Standby Pool • ISO 9001: 53Q19771';
+          syncBadge.textContent = 'Live Standby Pool • ISO 9001: PH187-QC';
         }
         renderRows(false);
       });

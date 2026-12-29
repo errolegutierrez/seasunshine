@@ -5,7 +5,7 @@ import credentials from '../data/credentials.json';
 
 const regSummary = [
   `${credentials.legalName} (${credentials.shortName}) — Verified Registrations`,
-  `${credentials.registrations.iso9001.standard} (${credentials.registrations.iso9001.certifier} / UKAS ${credentials.registrations.iso9001.ukasCode}): Reg. No. ${credentials.registrations.iso9001.regNo}`,
+  `${credentials.registrations.iso9001.standard} (${credentials.registrations.iso9001.certifierShort} / ${credentials.registrations.iso9001.accreditationBody}): Reg. No. ${credentials.registrations.iso9001.regNo} (Valid ${credentials.registrations.iso9001.certificateIssued} – ${credentials.registrations.iso9001.expiryDate})`,
   `DMW / POEA License: ${credentials.registrations.dmwPoeaLicense.code}`,
   `MLC 2006 & IMO STCW: Compliant SRPS`,
   `MARINA Registration: ${credentials.registrations.marina.code}`,
@@ -55,18 +55,29 @@ const regSummary = [
             {credentials.registrations.iso9001.label}
           </div>
           <div class="text-muted mt-0.5">
-            {credentials.registrations.iso9001.certifier} &bull; {credentials.registrations.iso9001.accreditationBody} {credentials.registrations.iso9001.ukasCode}
+            {credentials.registrations.iso9001.certifierShort} &bull; {credentials.registrations.iso9001.accreditationBody} &bull; Valid until {credentials.registrations.iso9001.expiryDate}
           </div>
         </div>
-        <button
-          type="button"
-          data-copy-value={credentials.registrations.iso9001.regNo}
-          data-copy-label="ISO 9001 Reg. No."
-          class="self-start sm:self-center shrink-0 min-h-[40px] px-3 py-2 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline font-mono text-[11px] font-bold text-sssiRed transition-all flex items-center gap-1.5 cursor-pointer"
-        >
-          <span>{credentials.registrations.iso9001.regNo}</span>
-          <Icon name="copy" class="w-3.5 h-3.5" />
-        </button>
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-center shrink-0">
+          <a
+            href={credentials.registrations.iso9001.certificatePdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[40px] px-3 py-2 rounded-lg bg-white hover:bg-stone border border-hairline text-ink text-[11px] font-semibold transition-all inline-flex items-center gap-1.5"
+          >
+            <Icon name="file-text" class="w-3.5 h-3.5 text-sssiRed" />
+            <span>View PDF Certificate</span>
+          </a>
+          <button
+            type="button"
+            data-copy-value={credentials.registrations.iso9001.regNo}
+            data-copy-label="ISO 9001 Reg. No."
+            class="min-h-[40px] px-3 py-2 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline font-mono text-[11px] font-bold text-sssiRed transition-all flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>{credentials.registrations.iso9001.regNo}</span>
+            <Icon name="copy" class="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
       <div class="p-4 rounded-xl bg-offwhite border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">

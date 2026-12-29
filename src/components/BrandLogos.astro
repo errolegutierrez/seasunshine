@@ -1,6 +1,6 @@
 ---
 export interface Props {
-  variant: 'header' | 'footer' | 'modal' | 'favicon' | 'iso-ukas';
+  variant: 'header' | 'footer' | 'modal' | 'favicon' | 'iso-tqcsi';
   class?: string;
 }
 
@@ -116,58 +116,39 @@ const { variant, class: className } = Astro.props;
   </svg>
 )}
 
-{variant === 'iso-ukas' && (
-  <svg
-    class={className ?? 'w-full max-w-[300px] h-auto'}
-    viewBox="0 0 360 250"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    role="img"
-    aria-label="GlobalGROUP ISO 9001 and UKAS Management Systems 5965 Registration No. 53Q19771"
+{variant === 'iso-tqcsi' && (
+  <div
+    class={className ?? 'w-full max-w-[320px]'}
+    role="group"
+    aria-label="TQCSI ISO 9001:2015 Quality Certified — JAS-ANZ and IAF Accredited — Registration No. PH187-QC"
   >
-    <!-- Outer Dark Navy-Slate Frame -->
-    <rect x="8" y="8" width="344" height="206" fill="#FFFFFF" stroke="#2C2E4A" stroke-width="4.5" />
-    <!-- Left Mark: GlobalGROUP Circle + Stylized G (6 white blocks + 1 orange middle-left block) -->
-    <g>
-      <circle cx="100" cy="88" r="66" fill="#2C2E4A" />
-      <rect x="68" y="34" width="28" height="46" fill="#FFFFFF" />
-      <rect x="100" y="34" width="28" height="28" fill="#FFFFFF" />
-      <rect x="68" y="84" width="28" height="28" fill="#F29120" />
-      <rect x="100" y="84" width="28" height="28" fill="#FFFFFF" />
-      <rect x="68" y="116" width="28" height="28" fill="#FFFFFF" />
-      <rect x="100" y="116" width="28" height="28" fill="#FFFFFF" />
-      <text x="150" y="32" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#2C2E4A">&reg;</text>
-      <text x="100" y="177" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" letter-spacing="-0.5">
-        <tspan fill="#2C2E4A">global</tspan><tspan fill="#F29120">group</tspan>
-      </text>
-      <line x1="34" y1="184" x2="166" y2="184" stroke="#6B7280" stroke-width="1.8" />
-      <text x="100" y="203" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0.8" fill="#4B5563">ISO 9001</text>
-    </g>
-    <!-- Right Mark: UKAS Management Systems 5965 -->
-    <g>
-      <rect x="200" y="22" width="134" height="162" fill="#2C2E4A" />
-      <!-- White UKAS Crown -->
-      <g stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="267" y1="30" x2="267" y2="38" />
-        <line x1="263" y1="34" x2="271" y2="34" />
-        <path d="M245 58 C242 44, 255 38, 267 44 C279 38, 292 44, 289 58" />
-        <path d="M251 58 C252 46, 261 42, 267 46 C273 42, 282 46, 283 58" />
-        <rect x="247" y="58" width="40" height="7" rx="1.5" fill="#FFFFFF" stroke="none" />
-        <circle cx="249" cy="48" r="1.4" fill="#FFFFFF" stroke="none" />
-        <circle cx="256" cy="42" r="1.4" fill="#FFFFFF" stroke="none" />
-        <circle cx="278" cy="42" r="1.4" fill="#FFFFFF" stroke="none" />
-        <circle cx="285" cy="48" r="1.4" fill="#FFFFFF" stroke="none" />
-      </g>
-      <!-- White UKAS Checkmark -->
-      <polygon points="242,84 261,105 301,56 301,75 261,126 242,104" fill="#FFFFFF" />
-      <text x="267" y="152" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" letter-spacing="2.5" fill="#FFFFFF">UKAS</text>
-      <text x="267" y="167" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="600" letter-spacing="0.6" fill="#FFFFFF">MANAGEMENT</text>
-      <text x="267" y="179" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="600" letter-spacing="0.6" fill="#FFFFFF">SYSTEMS</text>
-      <text x="267" y="205" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1" fill="#2C2E4A">5965</text>
-    </g>
-    <!-- Outside Bottom Frame: REGISTRATION NO. 53Q19771 -->
-    <text x="180" y="239" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="1.2" fill="#0F1C26">
-      REGISTRATION NO. 53Q19771
-    </text>
-  </svg>
+    <div class="bg-white border-2 border-ink rounded-xl p-3.5 sm:p-4 flex items-center gap-4 text-left">
+      <img
+        src="/images/tqcsi-iso-9001-mark.webp"
+        alt="TQCSI Quality Certified"
+        width="400"
+        height="355"
+        decoding="async"
+        class="w-16 sm:w-20 h-auto shrink-0"
+      />
+      <div class="min-w-0 flex-1">
+        <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed">
+          Quality Certified
+        </div>
+        <div class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight mt-0.5">
+          ISO 9001:2015
+        </div>
+        <div class="mt-2 pt-2 border-t border-hairline space-y-0.5">
+          <div class="text-[11px] font-semibold text-ink leading-snug">TQCS International</div>
+          <div class="font-mono text-[10px] font-semibold text-muted">JAS-ANZ &bull; IAF Accredited</div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-2.5 text-center font-mono text-xs font-bold tracking-wider text-ink">
+      REGISTRATION NO. PH187-QC
+    </div>
+    <div class="mt-0.5 text-center font-mono text-[10px] text-subtle">
+      Valid 23 Oct 2026 &ndash; 23 Oct 2029
+    </div>
+  </div>
 )}

@@ -18,7 +18,7 @@ Track every external credential, media asset, and live endpoint required before 
 - [ ] Official OpenGraph social preview image (`public/og-default.webp` or `.jpg`, 1200x630)
 - [ ] Official SSSI Social Media Profile URLs in `.env`: `PUBLIC_SOCIAL_INSTAGRAM_URL`, `PUBLIC_SOCIAL_TIKTOK_URL`, `PUBLIC_SOCIAL_FACEBOOK_URL`, `PUBLIC_SOCIAL_SUBSTACK_URL`, `PUBLIC_SOCIAL_YOUTUBE_URL`
 - [ ] Optional B2B Capability Deck PDF (only if supplied by SSSI; do not fabricate)
-- [ ] GlobalGROUP ISO 9001 certificate scan (file present untracked at `reference/PH187-QC Sea Sunshine Shipping Inc. - ISO 9001 Certificate (1).pdf`, excluded from `cpanel-release.zip`; pending approval to publish/link from `public/` on the homepage audit panel and `/vetting-and-iso/`)
+- [x] TQCSI ISO 9001:2015 certificate scan (`PH187-QC`, valid 23 October 2026 – 23 October 2029, published at `public/certificates/PH187-QC-Sea-Sunshine-Shipping-ISO-9001.pdf` with extracted mark at `public/images/tqcsi-iso-9001-mark.webp`)
 - [ ] Verified in-house Manila HQ / vessel operations photography (WebP/AVIF) if replacing editorial cards
 
 ## 3. cPanel PHP 8.1+ Server Configuration (`/home/<cpanel_user>/sssi_config/config.php`)

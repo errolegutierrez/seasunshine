@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
+import HeroBackdrop from '../../components/HeroBackdrop.astro';
 import credentials from '../../data/credentials.json';
 
 const breadcrumbs = [
@@ -15,24 +16,43 @@ const breadcrumbs = [
   canonicalPath="/insights/"
   breadcrumbs={breadcrumbs}
 >
-  <section class="pt-12 pb-16 bg-offwhite">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-subtle flex items-center gap-2">
-        <a href="/" class="hover:text-sssiRed">Home</a>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/images/hero-banner-marinahub-1600.webp"
+    imagesrcset="/images/hero-banner-marinahub-960.webp 960w, /images/hero-banner-marinahub-1600.webp 1600w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
+
+  <!-- Hero Banner -->
+  <section class="relative overflow-hidden bg-ink border-b border-hairline">
+    <HeroBackdrop
+      srcDesktop="/images/hero-banner-marinahub-1600.webp"
+      srcMobile="/images/hero-banner-marinahub-960.webp"
+      width={1600}
+      height={1067}
+      objectPosition="object-[50%_42%]"
+      desktopScrimClass="lg:bg-gradient-to-r lg:from-[#0F1C26]/90 lg:via-[#0F1C26]/74 lg:to-[#0F1C26]/40"
+    />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-offwhite/75 flex items-center gap-2">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
         <span aria-hidden="true">/</span>
-        <span class="text-ink font-semibold">MARINA &amp; DMW Hub</span>
+        <span class="text-white font-semibold">MARINA &amp; DMW Hub</span>
       </nav>
 
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-4 shadow-xs">
             <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
             <span>Regulatory Updates &bull; {credentials.registrations.marina.code}</span>
           </div>
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-[1.12]">
             Read Current MARINA &amp; DMW Updates.
           </h1>
-          <p class="mt-3 text-base text-muted leading-relaxed">
+          <p class="mt-3 text-base text-offwhite/90 leading-relaxed">
             Clear, practical updates from our Manila compliance team for ship principals and Filipino seafarers.
           </p>
         </div>
@@ -41,7 +61,7 @@ const breadcrumbs = [
         <div
           role="tablist"
           aria-label="Filter Briefs by Audience"
-          class="inline-flex bg-stone p-1 rounded-xl border border-hairline self-start md:self-auto"
+          class="inline-flex bg-stone p-1 rounded-xl border border-hairline shadow-lg self-start md:self-auto"
         >
           <button
             type="button"
@@ -72,6 +92,12 @@ const breadcrumbs = [
           </button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Briefings & Newsletter Content -->
+  <section class="py-12 sm:py-16 bg-offwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Live Regulatory Briefs Grid (populated from Mission Control CMS) -->
       <div id="insights-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6"></div>

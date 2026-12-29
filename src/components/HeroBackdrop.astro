@@ -1,0 +1,38 @@
+---
+export interface Props {
+  srcDesktop: string;
+  srcMobile: string;
+  width: number;
+  height: number;
+  objectPosition?: string;
+  desktopScrimClass?: string;
+}
+
+const {
+  srcDesktop,
+  srcMobile,
+  width,
+  height,
+  objectPosition = 'object-center',
+  desktopScrimClass = 'lg:bg-gradient-to-r lg:from-[#0F1C26]/90 lg:via-[#0F1C26]/74 lg:to-[#0F1C26]/42',
+} = Astro.props;
+---
+
+<div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+  <img
+    src={srcDesktop}
+    srcset={`${srcMobile} 960w, ${srcDesktop} 1600w`}
+    sizes="100vw"
+    alt=""
+    width={width}
+    height={height}
+    loading="eager"
+    decoding="async"
+    fetchpriority="high"
+    class:list={['w-full h-full object-cover', objectPosition]}
+  />
+  <!-- Mobile uniform legibility scrim transitioning to directional editorial ink scrim on desktop -->
+  <div class:list={['absolute inset-0 bg-[#0F1C26]/76 lg:bg-transparent', desktopScrimClass]}></div>
+  <!-- Subtle vertical edge framing -->
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0F1C26]/45 via-transparent to-[#0F1C26]/20"></div>
+</div>

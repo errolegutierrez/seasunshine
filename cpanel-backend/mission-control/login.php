@@ -454,7 +454,7 @@ $csrfToken = mc_csrf_token();
     </div>
 
     <div class="meta-footer">
-      ISO 9001: 53Q19771 &bull; UKAS 5965 &bull; POEA-043-SB-060221-R-MLC<br />
+      ISO 9001: PH187-QC &bull; TQCSI / JAS-ANZ &bull; POEA-043-SB-060221-R-MLC<br />
       NOINDEX &bull; 30-Min Idle Timeout &bull; RA 10173 Audited Access
     </div>
   </div>

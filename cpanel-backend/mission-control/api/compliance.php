@@ -115,7 +115,7 @@ if ($action === 'export_compliance_report_csv') {
     if ($out !== false) {
         fputcsv($out, ['Category', 'Reference', 'Subject', 'Status', 'Detail']);
         fputcsv($out, ['STATUTORY', 'POEA-043-SB-060221-R-MLC', 'DMW / POEA License', 'VERIFIED', 'MLC 2006 & STCW SRPS']);
-        fputcsv($out, ['STATUTORY', '53Q19771 / UKAS 5965', 'GlobalGROUP ISO 9001:2015', 'VERIFIED', 'Quality Management System']);
+        fputcsv($out, ['STATUTORY', 'PH187-QC / TQCSI (JAS-ANZ & IAF)', 'TQCSI ISO 9001:2015', 'VERIFIED', 'Provision of crew manning services (Valid until 23 Oct 2029)']);
         fputcsv($out, ['STATUTORY', 'MARINA MC DS-2020-02', 'MARINA Compliance', 'VERIFIED', 'STCW Certification Tracking']);
         fputcsv($out, ['RA_10173', 'DPO-QUEUE', 'Open Data Privacy Tickets', (string) $openDpo, 'dpo@seasunshineshipping.com.ph']);
         fputcsv($out, ['SECURITY', 'AUDIT-CHAIN', 'HMAC-SHA512 Audit Chain', $chain['verified'] ? 'VERIFIED' : 'ALERT', sprintf('%d/%d rows verified', $chain['checked_rows'], $chain['total_rows'])]);

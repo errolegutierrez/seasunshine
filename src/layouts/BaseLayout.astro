@@ -64,7 +64,7 @@ const principalsLinks = [
   { label: 'Dry Cargo & Car Carriers', href: '/fleet/dry-cargo/', meta: 'Bulk, Container, PCTC, Wood Chip' },
   { label: 'Offshore Drilling & Oil Rigs', href: '/fleet/offshore/', meta: 'OPITO & BOSIET Certified' },
   { label: 'Cruise Ships & Private Yachts', href: '/fleet/cruise-yacht/', meta: 'US C1/D & Schengen Ready' },
-  { label: 'Verify ISO 9001 Screening', href: '/vetting-and-iso/', meta: 'Reg. 53Q19771 • UKAS 5965' },
+  { label: 'Verify ISO 9001 Screening', href: '/vetting-and-iso/', meta: 'Reg. PH187-QC • TQCSI / JAS-ANZ' },
 ];
 
 const seafarersLinks = [
@@ -120,7 +120,7 @@ const jsonLdGraph: Record<string, unknown>[] = [
       {
         '@type': 'PropertyValue',
         name: 'ISO 9001:2015 Registration Number',
-        value: `${credentials.registrations.iso9001.regNo} (GlobalGROUP / UKAS ${credentials.registrations.iso9001.ukasCode})`,
+        value: `${credentials.registrations.iso9001.regNo} (${credentials.registrations.iso9001.certifierShort} / ${credentials.registrations.iso9001.accreditationBody})`,
       },
       {
         '@type': 'PropertyValue',
@@ -490,6 +490,15 @@ const faviconDataUri =
               </h2>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                href={credentials.registrations.iso9001.certificatePdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[42px] px-4 py-2.5 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs transition-all inline-flex items-center gap-2"
+              >
+                <Icon name="file-text" class="w-3.5 h-3.5 text-sssiRed" />
+                <span>View Certificate (PDF)</span>
+              </a>
               <button
                 type="button"
                 data-copy-all-reg
@@ -511,7 +520,7 @@ const faviconDataUri =
 
           <!-- Tier 1 Asymmetric 2-Column Layout -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-            <!-- Left Column: Faithful Inline SVG GlobalGROUP ISO 9001 + UKAS 5965 -->
+            <!-- Left Column: TQCSI ISO 9001:2015 Certification Plaque -->
             <button
               type="button"
               data-open-dossier
@@ -519,7 +528,7 @@ const faviconDataUri =
             >
               <div class="w-full">
                 <div class="bg-white rounded-xl border border-hairline p-4 flex items-center justify-center shadow-2xs mb-5">
-                  <BrandLogos variant="iso-ukas" />
+                  <BrandLogos variant="iso-tqcsi" />
                 </div>
 
                 <!-- Structured Audit Metadata -->
@@ -542,7 +551,13 @@ const faviconDataUri =
                   <div class="flex items-center justify-between gap-3">
                     <span class="text-muted shrink-0">Accreditation Body:</span>
                     <span class="font-semibold text-ink text-right">
-                      UKAS {credentials.registrations.iso9001.ukasCode} ({credentials.registrations.iso9001.certifier})
+                      {credentials.registrations.iso9001.accreditationBody} ({credentials.registrations.iso9001.certifierShort})
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="text-muted shrink-0">Validity:</span>
+                    <span class="font-mono font-semibold text-ink text-right">
+                      {credentials.registrations.iso9001.certificateIssued} &ndash; {credentials.registrations.iso9001.expiryDate}
                     </span>
                   </div>
                 </div>
@@ -808,7 +823,7 @@ const faviconDataUri =
           <div class="space-y-1">
             <div class="text-ink font-semibold">&copy; 2026 {credentials.legalName} All rights reserved.</div>
             <div class="font-mono text-[11px] text-subtle">
-              {credentials.registrations.dmwPoeaLicense.code} &bull; ISO 9001: {credentials.registrations.iso9001.regNo} &bull; UKAS {credentials.registrations.iso9001.ukasCode}
+              {credentials.registrations.dmwPoeaLicense.code} &bull; ISO 9001: {credentials.registrations.iso9001.regNo} &bull; {credentials.registrations.iso9001.certifierShort} ({credentials.registrations.iso9001.accreditationShort})
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted">

@@ -312,15 +312,26 @@ const faqItems = [
               ISO 9001:2015 Quality Policy
             </h2>
             <p class="text-xs sm:text-sm text-muted leading-relaxed">
-              Sea Sunshine Shipping, Inc. operates an audited <strong class="text-ink">ISO 9001:2015 Quality Management System</strong> certified by GlobalGROUP under <strong class="font-mono text-ink">Registration No. {credentials.registrations.iso9001.regNo}</strong> and accredited by <strong class="font-mono text-ink">UKAS Management Systems {credentials.registrations.iso9001.ukasCode}</strong>.
+              Sea Sunshine Shipping, Inc. operates an audited <strong class="text-ink">ISO 9001:2015 Quality Management System</strong> certified by {credentials.registrations.iso9001.certifier} under <strong class="font-mono text-ink">Registration No. {credentials.registrations.iso9001.regNo}</strong> and accredited under <strong class="font-mono text-ink">{credentials.registrations.iso9001.accreditationBody}</strong> (valid {credentials.registrations.iso9001.certificateIssued} &ndash; {credentials.registrations.iso9001.expiryDate}).
             </p>
             <p class="text-xs sm:text-sm text-muted leading-relaxed">
               <strong class="text-ink">Certified Scope:</strong> {credentials.registrations.iso9001.scope}. Every deployment follows verified MARINA/STCW license checks, accredited PEME medical screening, and MLC 2006 welfare standards.
             </p>
+            <div class="pt-1">
+              <a
+                href={credentials.registrations.iso9001.certificatePdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[42px] px-4 py-2 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-2 transition-colors"
+              >
+                <Icon name="file-text" class="w-3.5 h-3.5 text-sssiRed" />
+                <span>View Official Certificate (PDF)</span>
+              </a>
+            </div>
           </div>
           <div class="lg:col-span-5 flex justify-center">
             <div class="bg-offwhite rounded-xl border border-hairline p-4 w-full flex items-center justify-center">
-              <BrandLogos variant="iso-ukas" class="w-full max-w-[260px] h-auto" />
+              <BrandLogos variant="iso-tqcsi" class="w-full max-w-[300px] h-auto" />
             </div>
           </div>
         </div>
