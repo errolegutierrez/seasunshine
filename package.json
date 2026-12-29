@@ -9,7 +9,8 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "astro": "ASTRO_TELEMETRY_DISABLED=1 astro",
-    "release:cpanel": "bash scripts/build-cpanel-zip.sh"
+    "release:cpanel": "bash scripts/build-cpanel-zip.sh",
+    "deploy:hostinger": "bash scripts/push-hostinger-branch.sh"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

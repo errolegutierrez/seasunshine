@@ -1,0 +1,108 @@
+name: Deploy to Hostinger Branch
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-push-hostinger:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: none
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint, audit compliance, build Astro, and stage flat webroot
+        env:
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+          PUBLIC_GTM_ID: ${{ vars.PUBLIC_GTM_ID }}
+          PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
+          PUBLIC_GOOGLE_ADS_ID: ${{ vars.PUBLIC_GOOGLE_ADS_ID }}
+          PUBLIC_META_PIXEL_ID: ${{ vars.PUBLIC_META_PIXEL_ID }}
+          PUBLIC_TIKTOK_PIXEL_ID: ${{ vars.PUBLIC_TIKTOK_PIXEL_ID }}
+          PUBLIC_YT_VETTING_WALKTHROUGH_ID: ${{ vars.PUBLIC_YT_VETTING_WALKTHROUGH_ID }}
+          PUBLIC_YT_MANILA_HQ_TOUR_ID: ${{ vars.PUBLIC_YT_MANILA_HQ_TOUR_ID }}
+          PUBLIC_YT_DMW_FAST_TRACK_ID: ${{ vars.PUBLIC_YT_DMW_FAST_TRACK_ID }}
+          PUBLIC_WECHAT_OPS_ID: ${{ vars.PUBLIC_WECHAT_OPS_ID }}
+          PUBLIC_SOCIAL_INSTAGRAM_URL: ${{ vars.PUBLIC_SOCIAL_INSTAGRAM_URL }}
+          PUBLIC_SOCIAL_TIKTOK_URL: ${{ vars.PUBLIC_SOCIAL_TIKTOK_URL }}
+          PUBLIC_SOCIAL_FACEBOOK_URL: ${{ vars.PUBLIC_SOCIAL_FACEBOOK_URL }}
+          PUBLIC_SOCIAL_SUBSTACK_URL: ${{ vars.PUBLIC_SOCIAL_SUBSTACK_URL }}
+          PUBLIC_SOCIAL_YOUTUBE_URL: ${{ vars.PUBLIC_SOCIAL_YOUTUBE_URL }}
+        run: bash scripts/stage-hostinger.sh .release-stage
+
+      - name: Commit and fast-forward push hostinger branch
+        run: |
+          set -euo pipefail
+          WT_DIR="$(mktemp -d)"
+          trap 'git worktree remove --force "$WT_DIR" >/dev/null 2>&1 || rm -rf "$WT_DIR"; rm -rf .release-stage' EXIT
+
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin +refs/heads/*:refs/remotes/origin/*
+
+          if git show-ref --verify --quiet refs/remotes/origin/hostinger; then
+            git worktree add -B hostinger "$WT_DIR" origin/hostinger
+            find "$WT_DIR" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          else
+            git worktree add --detach "$WT_DIR"
+            (
+              cd "$WT_DIR"
+              git checkout --orphan hostinger
+              git rm -rf . >/dev/null 2>&1 || true
+              find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+            )
+          fi
+
+          cp -R .release-stage/. "$WT_DIR/"
+
+          (
+            cd "$WT_DIR"
+            git add -A
+            if git diff --cached --quiet; then
+              echo "No changes to deploy to hostinger branch."
+            else
+              SHORT_SHA="${GITHUB_SHA::7}"
+              git commit -m "Deploy Hostinger build from main (${SHORT_SHA})"
+              git push origin hostinger
+              echo "Pushed hostinger branch cleanly (fast-forward)."
+            fi
+          )
+
+      - name: Trigger Hostinger auto-deploy webhook (optional)
+        env:
+          HOSTINGER_WEBHOOK_URL: ${{ secrets.HOSTINGER_WEBHOOK_URL }}
+        run: |
+          if [ -n "${HOSTINGER_WEBHOOK_URL:-}" ]; then
+            curl -fsS -X POST "$HOSTINGER_WEBHOOK_URL"
+            echo "Hostinger webhook triggered."
+          else
+            echo "HOSTINGER_WEBHOOK_URL secret not set; skipping webhook trigger."
+          fi
