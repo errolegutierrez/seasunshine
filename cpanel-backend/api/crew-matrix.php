@@ -10,6 +10,7 @@ sssi_require_method('GET');
 $config = sssi_load_config();
 $rows = [];
 $source = 'uninitialized';
+$dbConnected = false;
 
 // Primary source: live MySQL Standby Pool (strictly approved, standby, >30d valid, zero PII)
 try {
@@ -44,10 +45,11 @@ try {
         ];
     }
 
+    $dbConnected = true;
+    $source = 'mysql_standby_pool';
     $filteredDbRows = sssi_filter_crew_matrix_rows($candidateRows);
     if ($filteredDbRows !== []) {
         $rows = $filteredDbRows;
-        $source = 'mysql_standby_pool';
     }
 } catch (Throwable $e) {
     sssi_log_event($config, 'crew-matrix-db', 'Database standby query fallback to JSON', [
@@ -66,10 +68,16 @@ if ($rows === []) {
                 $candidateRows = isset($decoded['crew']) && is_array($decoded['crew'])
                     ? $decoded['crew']
                     : $decoded;
-                $rows = sssi_filter_crew_matrix_rows($candidateRows);
-                $source = 'crm_sync';
+                $filteredJsonRows = sssi_filter_crew_matrix_rows($candidateRows);
+                if ($filteredJsonRows !== []) {
+                    $rows = $filteredJsonRows;
+                    $source = 'crm_sync';
+                }
             }
         }
+    }
+    if ($rows === [] && !$dbConnected) {
+        $source = 'uninitialized';
     }
 }
 

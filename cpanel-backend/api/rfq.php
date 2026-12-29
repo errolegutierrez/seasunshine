@@ -26,11 +26,17 @@ sssi_require_dpa_consent($input['dpa_consent'] ?? null);
 
 $name = sssi_sanitize_text($input['name'] ?? '', 120);
 $company = sssi_sanitize_text($input['company'] ?? '', 160);
+$fleetSize = sssi_sanitize_text($input['fleet_size'] ?? '', 64);
 $email = sssi_validate_email($input['email'] ?? '');
-$channel = sssi_sanitize_text($input['delivery_channel'] ?? 'WhatsApp (EU / UK / Greece)', 80);
+$contactNumber = sssi_sanitize_text($input['contact_number'] ?? '', 64);
+$channel = sssi_sanitize_text($input['delivery_channel'] ?? 'Direct Email', 80);
 $crewId = sssi_sanitize_text($input['crew_id'] ?? 'Full Vessel Crew Package', 80);
-$rank = sssi_sanitize_text($input['rank'] ?? 'Multi-Rank Fleet Inquiry', 80);
-$vesselClass = sssi_sanitize_text($input['vessel_class'] ?? 'All', 80);
+$requestedRanksRaw = $input['requested_ranks'] ?? ($input['rank'] ?? 'Full Crew Package');
+$requestedRanks = sssi_sanitize_text($requestedRanksRaw, 500);
+if ($requestedRanks === '') {
+    $requestedRanks = 'Full Crew Package';
+}
+$vesselClass = sssi_sanitize_text($input['vessel_class'] ?? 'Bulk Carrier', 80);
 
 if ($name === '' || $company === '' || $email === null) {
     sssi_json_response(422, [
@@ -40,19 +46,24 @@ if ($name === '' || $company === '' || $email === null) {
 }
 
 $allowedChannels = [
-    'WhatsApp (EU / UK / Greece)',
-    'WeChat (China / Singapore)',
-    'Email (PDF Dossier)',
+    'Direct Email',
+    'WhatsApp Business',
+    'WeChat',
 ];
 if (!in_array($channel, $allowedChannels, true)) {
     $channel = $allowedChannels[0];
 }
 
-if ($vesselClass !== 'All' && !in_array($vesselClass, SSSI_APPROVED_VESSELS, true)) {
-    $vesselClass = 'All';
+$mappedVessel = mc_map_public_vessel_to_db($vesselClass);
+if ($mappedVessel !== null) {
+    $dbVessel = $mappedVessel;
+    $vesselClass = $mappedVessel;
+} else {
+    $dbVessel = 'Bulk Carrier';
+    $vesselClass = 'Bulk Carrier';
 }
 
-if (mc_contains_prohibited_fleet_term($name . ' ' . $company . ' ' . $crewId . ' ' . $rank . ' ' . $vesselClass)) {
+if (mc_contains_prohibited_fleet_term($name . ' ' . $company . ' ' . $fleetSize . ' ' . $crewId . ' ' . $requestedRanks . ' ' . $vesselClass)) {
     sssi_json_response(422, [
         'ok' => false,
         'error' => 'Fleet policy block: SSSI strictly serves Dry Cargo, Offshore Rigs, and Cruise/Yacht fleets.',
@@ -60,16 +71,17 @@ if (mc_contains_prohibited_fleet_term($name . ' ' . $company . ' ' . $crewId . '
 }
 
 $rfqRef = sssi_generate_ref_id('RFQ');
-$dbVessel = $vesselClass === 'All' ? 'Bulk Carrier' : (mc_map_public_vessel_to_db($vesselClass) ?? 'Bulk Carrier');
+$isSpecificCrewRef = ($crewId !== '' && $crewId !== 'Full Vessel Crew Package');
+$storedRanks = $isSpecificCrewRef ? sprintf('%s (Ref: %s)', $requestedRanks, $crewId) : $requestedRanks;
 
 try {
     $pdo = sssi_db($config);
     $ins = $pdo->prepare(
         "INSERT INTO rfq_inquiries (
-            rfq_code, principal_name, company_name, preferred_channel,
+            rfq_code, principal_name, company_name, fleet_size, preferred_channel,
             vessel_class, requested_ranks, notes, status, created_at
          ) VALUES (
-            :rfq_code, :principal_name, :company_name, :preferred_channel,
+            :rfq_code, :principal_name, :company_name, :fleet_size, :preferred_channel,
             :vessel_class, :requested_ranks, :notes, 'new', :created_at
          )"
     );
@@ -77,10 +89,13 @@ try {
         ':rfq_code' => $rfqRef,
         ':principal_name' => $name,
         ':company_name' => $company,
+        ':fleet_size' => $fleetSize !== '' ? $fleetSize : null,
         ':preferred_channel' => $channel,
         ':vessel_class' => $dbVessel,
-        ':requested_ranks' => sprintf('%s | %s', $crewId, $rank),
-        ':notes' => 'Corporate Email: ' . $email,
+        ':requested_ranks' => $storedRanks,
+        ':notes' => $contactNumber !== ''
+            ? sprintf('Corporate Email: %s | Contact Number: %s', $email, $contactNumber)
+            : 'Corporate Email: ' . $email,
         ':created_at' => gmdate('Y-m-d H:i:s'),
     ]);
 } catch (Throwable $e) {
@@ -94,10 +109,13 @@ $record = [
     'submitted_at' => gmdate('c'),
     'name' => $name,
     'company' => $company,
+    'fleet_size' => $fleetSize,
     'email' => $email,
+    'contact_number' => $contactNumber,
     'delivery_channel' => $channel,
     'crew_id' => $crewId,
-    'rank' => $rank,
+    'rank' => $requestedRanks,
+    'requested_ranks' => $storedRanks,
     'vessel_class' => $vesselClass,
     'dpa_consent' => true,
 ];
@@ -118,11 +136,13 @@ $mailBody = implode("\n", [
     'Submitted (UTC): ' . $record['submitted_at'],
     '--------------------------------------------------',
     'Principal Name: ' . $name,
-    'Company & Fleet: ' . $company,
+    'Company: ' . $company,
+    'Fleet Size: ' . ($fleetSize !== '' ? $fleetSize : 'Not specified'),
     'Corporate Email: ' . $email,
+    'Contact Number: ' . ($contactNumber !== '' ? $contactNumber : 'Not provided'),
     'Preferred Channel: ' . $channel,
     'Requested Crew ID: ' . $crewId,
-    'Requested Rank: ' . $rank,
+    'Requested Ranks: ' . $storedRanks,
     'Vessel Class: ' . $vesselClass,
     'RA 10173 / GDPR Consent: Verified (true)',
 ]);
@@ -136,7 +156,7 @@ sssi_send_mail(
 );
 
 $b2bWa = preg_replace('/\D+/', '', (string) ($config['B2B_WHATSAPP_NUMBER'] ?? '639608407698'));
-$waText = rawurlencode("Hi SSSI Operations, I just submitted RFQ {$rfqRef} for {$crewId} ({$rank}) on behalf of {$company}.");
+$waText = rawurlencode("Hi SSSI Operations, I just submitted RFQ {$rfqRef} ({$vesselClass} — {$storedRanks}) on behalf of {$company}.");
 
 sssi_json_response(200, [
     'ok' => true,

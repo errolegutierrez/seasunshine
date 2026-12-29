@@ -75,10 +75,14 @@ function sssi_load_config(): array
     $docRoot = $_SERVER['DOCUMENT_ROOT'] ?? '';
     if (is_string($docRoot) && $docRoot !== '') {
         $candidates[] = dirname(rtrim($docRoot, '/\\')) . '/sssi_config/config.php';
+        // Hostinger subdomain fallback (e.g., /home/<user>/domains/<domain>/public_html/<subdomain>)
+        $candidates[] = dirname(rtrim($docRoot, '/\\'), 2) . '/sssi_config/config.php';
     }
 
     // CLI fallback relative to public_html/scripts/ -> ../../sssi_config/config.php
     $candidates[] = dirname(__DIR__, 2) . '/sssi_config/config.php';
+    // CLI fallback for subdomain docroot -> ../../../sssi_config/config.php
+    $candidates[] = dirname(__DIR__, 3) . '/sssi_config/config.php';
 
     $loaded = [];
     foreach ($candidates as $path) {

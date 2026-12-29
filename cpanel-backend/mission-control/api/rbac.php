@@ -219,7 +219,7 @@ if ($action === 'delete_role') {
         sssi_json_response(404, ['ok' => false, 'error' => 'Role not found.']);
     }
     if ((int) $role['is_system'] === 1) {
-        sssi_json_response(422, ['ok' => false, 'error' => 'System roles (admin, crewing, editor) cannot be deleted.']);
+        sssi_json_response(422, ['ok' => false, 'error' => 'System roles (admin, crewing, editor, compliance) cannot be deleted.']);
     }
 
     $cntStmt = $pdo->prepare('SELECT COUNT(*) FROM users WHERE role_id = :id');

@@ -9,7 +9,123 @@ $pdo = sssi_db($config);
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 
 /**
- * Fetch strictly approved, standby, >30d valid candidates matching an RFQ.
+ * Parse requested_ranks string (e.g. "1x Master, 2x Chief Engineer, 1x ETO")
+ * into structured rank items for explicit matching against standby crew.
+ *
+ * @return array{full_crew: bool, items: list<array{raw: string, label: string, qty: int, aliases: list<string>}>}
+ */
+function mc_parse_requested_ranks(string $raw): array
+{
+    $cleaned = preg_replace('/\(Ref:\s*[^)]+\)/i', '', $raw) ?? $raw;
+    $segments = preg_split('/[,|;]+/', $cleaned) ?: [];
+    $fullCrew = false;
+    $items = [];
+
+    $aliasMap = [
+        'master' => ['master', 'captain', 'capt', 'oim'],
+        'captain' => ['master', 'captain', 'capt'],
+        'oim' => ['oim', 'master', 'offshore installation'],
+        'chief officer' => ['chief officer', 'c/o', 'chief mate'],
+        '2nd officer' => ['2nd officer', '2/o', 'second officer', 'second mate'],
+        '3rd officer' => ['3rd officer', '3/o', 'third officer', 'third mate'],
+        'chief engineer' => ['chief engineer', 'c/e', 'chief eng'],
+        '2nd engineer' => ['2nd engineer', '2/e', 'second engineer'],
+        '3rd engineer' => ['3rd engineer', '3/e', 'third engineer'],
+        'eto' => ['eto', 'electro-technical', 'electrical'],
+        'bosun' => ['bosun', 'boatswain'],
+        'ab' => ['ab', 'able seaman', 'able bodied'],
+        'oiler' => ['oiler', 'motorman', 'wiper'],
+        'fitter' => ['fitter', 'welder', 'machinist'],
+        'cook' => ['cook', 'chief cook', 'galley'],
+        'galley' => ['cook', 'chief cook', 'galley'],
+        'steward' => ['steward', 'chief steward', 'messman'],
+        'hotel director' => ['hotel director', 'hotel manager', 'purser'],
+        'crane operator' => ['crane operator', 'crane'],
+        'rigger' => ['rigger', 'roustabout', 'deck rating'],
+        'deck ratings' => ['ab', 'os', 'bosun', 'rigger', 'deck'],
+    ];
+
+    foreach ($segments as $seg) {
+        $part = trim($seg);
+        if ($part === '') {
+            continue;
+        }
+        $lower = strtolower($part);
+        if (
+            str_contains($lower, 'full crew') ||
+            str_contains($lower, 'full rig') ||
+            str_contains($lower, 'full vessel') ||
+            str_contains($lower, 'multi-rank')
+        ) {
+            $fullCrew = true;
+            continue;
+        }
+
+        $qty = 1;
+        $label = $part;
+        if (preg_match('/^(\d+)\s*[x×]\s*(.+)$/iu', $part, $m)) {
+            $qty = max(1, (int) $m[1]);
+            $label = trim($m[2]);
+        }
+        if ($label === '') {
+            continue;
+        }
+
+        $subParts = array_map('trim', explode('/', strtolower($label)));
+        $aliases = [];
+        foreach ($subParts as $sp) {
+            if ($sp === '') {
+                continue;
+            }
+            $aliases[] = $sp;
+            if (isset($aliasMap[$sp])) {
+                foreach ($aliasMap[$sp] as $al) {
+                    $aliases[] = $al;
+                }
+            }
+        }
+        $items[] = [
+            'raw' => $qty > 1 || preg_match('/^\d+\s*[x×]/iu', $part) ? sprintf('%dx %s', $qty, $label) : $label,
+            'label' => $label,
+            'qty' => $qty,
+            'aliases' => array_values(array_unique($aliases)),
+        ];
+    }
+
+    if ($items === []) {
+        $fullCrew = true;
+    }
+
+    return [
+        'full_crew' => $fullCrew,
+        'items' => $items,
+    ];
+}
+
+function mc_rank_matches_item(string $seafarerRank, array $item): bool
+{
+    $sfLower = strtolower(trim($seafarerRank));
+    if ($sfLower === '') {
+        return false;
+    }
+    foreach ($item['aliases'] as $alias) {
+        if ($alias === '') {
+            continue;
+        }
+        if (strlen($alias) <= 3) {
+            if (preg_match('/(?:^|[\s\/\-])' . preg_quote($alias, '/') . '(?:$|[\s\/\-])/i', $sfLower) === 1) {
+                return true;
+            }
+        } elseif (str_contains($sfLower, $alias) || str_contains($alias, $sfLower)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * Fetch strictly approved, standby, >30d valid candidates matching an RFQ
+ * by both Vessel Class/Wave and Requested Ranks.
  *
  * @param array<string, mixed> $rfq
  * @return array<int, array<string, mixed>>
@@ -30,6 +146,7 @@ function mc_find_eligible_matches(PDO $pdo, array $rfq): array
 
     $targetVessel = (string) ($rfq['vessel_class'] ?? '');
     $targetWave = MC_VESSEL_WAVE_MAP[$targetVessel] ?? 1;
+    $parsedRanks = mc_parse_requested_ranks((string) ($rfq['requested_ranks'] ?? ''));
     $matches = [];
 
     foreach ($stmt->fetchAll() as $row) {
@@ -38,11 +155,31 @@ function mc_find_eligible_matches(PDO $pdo, array $rfq): array
             continue;
         }
         $sfWave = MC_VESSEL_WAVE_MAP[(string) $row['vessel_class']] ?? 1;
-        if ((string) $row['vessel_class'] !== $targetVessel && $sfWave !== $targetWave) {
+        $exactVessel = ((string) $row['vessel_class'] === $targetVessel);
+        if (!$exactVessel && $sfWave !== $targetWave) {
             continue;
         }
 
-        $fitPct = ((string) $row['vessel_class'] === $targetVessel) ? 98 : 91;
+        $rankMatched = $parsedRanks['full_crew'];
+        $matchedLabel = $parsedRanks['full_crew'] ? 'Full Crew Package' : '';
+        if (!$parsedRanks['full_crew']) {
+            foreach ($parsedRanks['items'] as $item) {
+                if (mc_rank_matches_item((string) $row['rank_title'], $item)) {
+                    $rankMatched = true;
+                    $matchedLabel = $item['raw'];
+                    break;
+                }
+            }
+        }
+
+        if ($parsedRanks['full_crew']) {
+            $fitPct = $exactVessel ? 98 : 91;
+        } elseif ($rankMatched) {
+            $fitPct = $exactVessel ? 99 : 94;
+        } else {
+            $fitPct = $exactVessel ? 85 : 76;
+        }
+
         $matches[] = [
             'id' => (int) $row['id'],
             'anon_code' => (string) $row['anon_code'],
@@ -54,20 +191,138 @@ function mc_find_eligible_matches(PDO $pdo, array $rfq): array
             'availability_window' => mc_map_public_availability((string) $row['availability_window']),
             'certs' => mc_build_public_certs_summary($row),
             'fit_pct' => $fitPct,
+            'rank_matched' => $rankMatched,
+            'matched_rank_label' => $matchedLabel,
             'internal_name' => (string) $row['full_name'],
         ];
     }
 
     usort($matches, static function (array $a, array $b): int {
-        return ($b['fit_pct'] <=> $a['fit_pct']) ?: ($b['vetting_score'] <=> $a['vetting_score']);
+        return ((int) $b['rank_matched'] <=> (int) $a['rank_matched'])
+            ?: ($b['fit_pct'] <=> $a['fit_pct'])
+            ?: ($b['vetting_score'] <=> $a['vetting_score']);
     });
 
     return $matches;
 }
 
+/**
+ * Automatically allocate top-scoring standby officers against requested ranks & quantities.
+ *
+ * @param array{full_crew: bool, items: list<array{raw: string, label: string, qty: int, aliases: list<string>}>} $parsedRanks
+ * @param array<int, array<string, mixed>> $matches
+ * @return array{coverage: list<array<string, mixed>>, auto_selected_ids: list<int>, filled_slots: int, requested_slots: int}
+ */
+function mc_build_inventory_allocation(array $parsedRanks, array $matches): array
+{
+    $autoSelected = [];
+    $usedIds = [];
+    $coverage = [];
+    $filledSlots = 0;
+    $requestedSlots = 0;
+
+    if (!empty($parsedRanks['full_crew'])) {
+        $cap = min(6, count($matches));
+        for ($i = 0; $i < $cap; $i++) {
+            $id = (int) $matches[$i]['id'];
+            $autoSelected[] = $id;
+            $usedIds[$id] = true;
+        }
+        $coverage[] = [
+            'raw' => 'Full Crew Package',
+            'label' => 'Full Crew Package',
+            'requested_qty' => max(1, $cap),
+            'available_count' => count($matches),
+            'allocated_count' => count($autoSelected),
+            'status' => count($matches) > 0 ? 'covered' : 'gap',
+        ];
+        return [
+            'coverage' => $coverage,
+            'auto_selected_ids' => $autoSelected,
+            'filled_slots' => count($autoSelected),
+            'requested_slots' => max(1, $cap),
+        ];
+    }
+
+    foreach ($parsedRanks['items'] as $item) {
+        $qty = max(1, (int) ($item['qty'] ?? 1));
+        $requestedSlots += $qty;
+        $eligibleForItem = [];
+        foreach ($matches as $m) {
+            if (mc_rank_matches_item((string) $m['rank_title'], $item)) {
+                $eligibleForItem[] = $m;
+            }
+        }
+
+        $allocated = 0;
+        foreach ($eligibleForItem as $cand) {
+            $cid = (int) $cand['id'];
+            if (isset($usedIds[$cid])) {
+                continue;
+            }
+            $usedIds[$cid] = true;
+            $autoSelected[] = $cid;
+            $allocated++;
+            if ($allocated >= $qty) {
+                break;
+            }
+        }
+
+        $filledSlots += $allocated;
+        $status = $allocated >= $qty ? 'covered' : ($allocated > 0 ? 'partial' : 'gap');
+        $coverage[] = [
+            'raw' => (string) $item['raw'],
+            'label' => (string) $item['label'],
+            'requested_qty' => $qty,
+            'available_count' => count($eligibleForItem),
+            'allocated_count' => $allocated,
+            'status' => $status,
+        ];
+    }
+
+    return [
+        'coverage' => $coverage,
+        'auto_selected_ids' => $autoSelected,
+        'filled_slots' => $filledSlots,
+        'requested_slots' => $requestedSlots,
+    ];
+}
+
 if ($method === 'GET') {
     sssi_set_json_headers(false);
     require_permission('rfq.view_match', true, $pdo);
+
+    $getAction = trim((string) ($_GET['action'] ?? ''));
+    if ($getAction === 'preview_matches') {
+        $vessel = sssi_sanitize_text($_GET['vessel_class'] ?? 'Bulk Carrier', 64);
+        if (!in_array($vessel, MC_VESSEL_CLASSES, true)) {
+            $vessel = 'Bulk Carrier';
+        }
+        $ranks = sssi_sanitize_text($_GET['requested_ranks'] ?? 'Full Crew Package', 500);
+        if ($ranks === '') {
+            $ranks = 'Full Crew Package';
+        }
+
+        $syntheticRfq = [
+            'vessel_class' => $vessel,
+            'requested_ranks' => $ranks,
+        ];
+        $parsedRanks = mc_parse_requested_ranks($ranks);
+        $matches = mc_find_eligible_matches($pdo, $syntheticRfq);
+        $allocation = mc_build_inventory_allocation($parsedRanks, $matches);
+
+        sssi_json_response(200, [
+            'ok' => true,
+            'vessel_class' => $vessel,
+            'requested_ranks' => $ranks,
+            'parsed_ranks' => $parsedRanks,
+            'matches' => $matches,
+            'coverage' => $allocation['coverage'],
+            'auto_selected_ids' => $allocation['auto_selected_ids'],
+            'filled_slots' => $allocation['filled_slots'],
+            'requested_slots' => $allocation['requested_slots'],
+        ]);
+    }
 
     $rfqId = (int) ($_GET['rfq_id'] ?? 0);
     if ($rfqId <= 0) {
@@ -83,6 +338,8 @@ if ($method === 'GET') {
     }
 
     $matches = mc_find_eligible_matches($pdo, $rfq);
+    $parsedRanks = mc_parse_requested_ranks((string) ($rfq['requested_ranks'] ?? ''));
+    $allocation = mc_build_inventory_allocation($parsedRanks, $matches);
     $roomsStmt = $pdo->prepare('SELECT id, token_preview, seafarer_ids_json, principal_feedback_json, expires_at, created_at FROM shortlist_rooms WHERE rfq_id = :rid ORDER BY id DESC');
     $roomsStmt->execute([':rid' => $rfqId]);
     $rooms = $roomsStmt->fetchAll();
@@ -90,7 +347,12 @@ if ($method === 'GET') {
     sssi_json_response(200, [
         'ok' => true,
         'rfq' => $rfq,
+        'parsed_ranks' => $parsedRanks,
         'matches' => $matches,
+        'coverage' => $allocation['coverage'],
+        'auto_selected_ids' => $allocation['auto_selected_ids'],
+        'filled_slots' => $allocation['filled_slots'],
+        'requested_slots' => $allocation['requested_slots'],
         'shortlist_rooms' => $rooms,
     ]);
 }
@@ -115,15 +377,29 @@ if ($action === 'create_rfq') {
     $company = sssi_sanitize_text($input['company_name'] ?? '', 190);
     $fleetSize = sssi_sanitize_text($input['fleet_size'] ?? '', 64);
     $region = sssi_sanitize_text($input['country_region'] ?? '', 100);
-    $channel = sssi_sanitize_text($input['preferred_channel'] ?? 'WhatsApp Business', 64);
+    $email = sssi_validate_email($input['email'] ?? '');
+    $contactNumber = sssi_sanitize_text($input['contact_number'] ?? '', 64);
+    $channel = sssi_sanitize_text($input['preferred_channel'] ?? 'Direct Email', 64);
     $vessel = sssi_sanitize_text($input['vessel_class'] ?? '', 64);
     $ranks = sssi_sanitize_text($input['requested_ranks'] ?? '', 500);
-    $notes = sssi_sanitize_text($input['notes'] ?? '', 2000);
+    $notesInput = sssi_sanitize_text($input['notes'] ?? '', 2000);
+
+    $noteParts = [];
+    if ($email !== null) {
+        $noteParts[] = 'Corporate Email: ' . $email;
+    }
+    if ($contactNumber !== '') {
+        $noteParts[] = 'Contact Number: ' . $contactNumber;
+    }
+    if ($notesInput !== '') {
+        $noteParts[] = $notesInput;
+    }
+    $notes = implode(' | ', $noteParts);
 
     if ($principal === '' || $company === '' || $ranks === '' || !in_array($vessel, MC_VESSEL_CLASSES, true)) {
         sssi_json_response(422, ['ok' => false, 'error' => 'Principal Name, Company, Requested Ranks, and approved Vessel Class are required.']);
     }
-    if (mc_contains_prohibited_fleet_term($principal . ' ' . $company . ' ' . $ranks . ' ' . $notes . ' ' . $vessel)) {
+    if (mc_contains_prohibited_fleet_term($principal . ' ' . $company . ' ' . $fleetSize . ' ' . $ranks . ' ' . $notes . ' ' . $vessel)) {
         sssi_json_response(422, ['ok' => false, 'error' => 'Fleet policy block: prohibited vessel or rank term detected.']);
     }
 
@@ -144,7 +420,7 @@ if ($action === 'create_rfq') {
         ':company_name' => $company,
         ':fleet_size' => $fleetSize !== '' ? $fleetSize : null,
         ':country_region' => $region !== '' ? $region : null,
-        ':preferred_channel' => $channel !== '' ? $channel : 'WhatsApp Business',
+        ':preferred_channel' => $channel !== '' ? $channel : 'Direct Email',
         ':vessel_class' => $vessel,
         ':requested_ranks' => $ranks,
         ':notes' => $notes,

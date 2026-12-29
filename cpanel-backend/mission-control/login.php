@@ -13,8 +13,9 @@ mc_start_session();
 $config = sssi_load_config();
 $pdo = sssi_db($config);
 
-if (mc_current_user($pdo) !== null) {
-    header('Location: index.php', true, 302);
+$existingUser = mc_current_user($pdo);
+if ($existingUser !== null) {
+    header('Location: ' . mc_default_landing_page($existingUser), true, 302);
     exit;
 }
 
@@ -159,7 +160,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             (string) $user['name']
                         );
 
-                        header('Location: index.php', true, 302);
+                        $loggedInUser = mc_current_user($pdo, true);
+                        header('Location: ' . ($loggedInUser !== null ? mc_default_landing_page($loggedInUser) : 'index.php'), true, 302);
                         exit;
                     }
                 }

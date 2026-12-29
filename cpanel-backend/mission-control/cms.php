@@ -12,7 +12,7 @@ $pendingOpsCount = in_array('intake.review_approve', $perms, true) ? mc_count_pe
 
 $posts = $pdo->query('SELECT * FROM cms_posts ORDER BY updated_at DESC, id DESC')->fetchAll();
 
-mc_render_header($user, 'cms', 'Light CMS — MARINA & DMW Hub', $pendingOpsCount);
+mc_render_header($user, 'cms', 'Insights CMS', $pendingOpsCount);
 ?>
 <link rel="stylesheet" href="assets/quill/quill.snow.css" />
 <script src="assets/quill/quill.min.js"></script>
@@ -20,8 +20,8 @@ mc_render_header($user, 'cms', 'Light CMS — MARINA & DMW Hub', $pendingOpsCoun
 <div class="mc-grid-12">
   <div class="mc-col-4" style="display:flex;flex-direction:column;gap:12px;">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h2 style="margin:0;font-size:14px;">MARINA &amp; DMW Briefs (<span id="cms-total"><?= count($posts) ?></span>)</h2>
-      <button type="button" class="mc-btn mc-btn-primary mc-btn-sm" onclick="newCmsPost()">+ New Brief</button>
+      <h2 style="margin:0;font-size:14px;">Published &amp; Draft Articles (<span id="cms-total"><?= count($posts) ?></span>)</h2>
+      <button type="button" class="mc-btn mc-btn-primary mc-btn-sm" onclick="newCmsPost()">+ New Article</button>
     </div>
     <div id="cms-list" style="display:flex;flex-direction:column;gap:8px;"></div>
   </div>
@@ -30,7 +30,7 @@ mc_render_header($user, 'cms', 'Light CMS — MARINA & DMW Hub', $pendingOpsCoun
     <div class="mc-card">
       <div class="mc-card-head">
         <div style="display:flex;align-items:center;gap:8px;">
-          <h3 id="cms-form-heading">Compose Regulatory Brief</h3>
+          <h3 id="cms-form-heading">Compose Article</h3>
           <span id="cms-status-badge" class="mc-badge">DRAFT</span>
         </div>
         <div style="display:flex;gap:8px;">
@@ -54,8 +54,8 @@ mc_render_header($user, 'cms', 'Light CMS — MARINA & DMW Hub', $pendingOpsCoun
             </select>
           </div>
           <div>
-            <label class="mc-label" for="cms-code">MARINA / DMW Circular Code *</label>
-            <input id="cms-code" class="mc-input font-mono-data" placeholder="e.g., MC DS-2020-02" />
+            <label class="mc-label" for="cms-code">Reference Code *</label>
+            <input id="cms-code" class="mc-input font-mono-data" placeholder="e.g., BRIEF-2026-01" />
           </div>
         </div>
         <div>
@@ -63,14 +63,14 @@ mc_render_header($user, 'cms', 'Light CMS — MARINA & DMW Hub', $pendingOpsCoun
           <input id="cms-summary" class="mc-input" placeholder="Concise overview shown on /insights/ card..." />
         </div>
         <div>
-          <label class="mc-label" for="cms-video">Official SSSI Video URL (2026 DMW In-House Media Rule)</label>
+          <label class="mc-label" for="cms-video">Official SSSI Video URL</label>
           <input id="cms-video" class="mc-input font-mono-data" placeholder="https://www.youtube.com/@seasunshineshipping/..." oninput="checkCmsVideoUrl()" />
           <div id="cms-video-warn" style="display:none;font-size:11px;color:var(--crimson);font-weight:700;margin-top:4px;">
-            2026 DMW Block: Only https://youtube.com/@seasunshineshipping or https://tiktok.com/@seasunshineshipping URLs are permitted.
+            Only official https://youtube.com/@seasunshineshipping or https://tiktok.com/@seasunshineshipping URLs are allowed.
           </div>
         </div>
         <div>
-          <label class="mc-label">Article Body (Local 7-Button Quill.js Snow WYSIWYG &bull; Server-Sanitized DOMDocument)</label>
+          <label class="mc-label">Article Body</label>
           <div id="quill-host"></div>
         </div>
       </div>
@@ -79,7 +79,7 @@ mc_render_header($user, 'cms', 'Light CMS — MARINA & DMW Hub', $pendingOpsCoun
 
       <div style="padding:12px 20px;border-top:1px solid var(--hairline);background:var(--canvas);display:flex;justify-content:flex-end;gap:8px;">
         <button type="button" class="mc-btn" onclick="saveCms('draft')">Save Draft</button>
-        <button type="button" class="mc-btn mc-btn-primary" onclick="saveCms('published')">Publish Live to /insights/</button>
+        <button type="button" class="mc-btn mc-btn-primary" onclick="saveCms('published')">Publish Live</button>
       </div>
     </div>
   </div>

@@ -31,14 +31,14 @@ $settings = [
     'capability_deck_version' => (string) ($map['capability_deck_version'] ?? ''),
 ];
 
-mc_render_header($user, 'controls', 'Website Controls & Official Assets', $pendingOpsCount);
+mc_render_header($user, 'controls', 'Site Controls', $pendingOpsCount);
 ?>
 
 <div class="mc-grid-2">
   <div class="mc-card mc-card-pad" style="display:flex;flex-direction:column;gap:14px;">
     <div>
       <h2 style="margin:0;font-size:15px;">Manila Crewing Desk Status</h2>
-      <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">Hydrates the floating Crewing Desk widget across all 12 public routes via <span class="font-mono-data">/api/site-blocks.php</span>.</p>
+      <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">Controls the live Crewing Desk widget displayed across the public website.</p>
     </div>
     <label style="display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:10px;background:var(--canvas);border:1px solid var(--hairline);cursor:pointer;">
       <div>
@@ -58,7 +58,7 @@ mc_render_header($user, 'controls', 'Website Controls & Official Assets', $pendi
     </div>
 
     <div>
-      <label class="mc-label">Urgent Hiring Ranks (Zero Prohibited Fleet Terms)</label>
+      <label class="mc-label">Urgent Hiring Ranks</label>
       <div id="sc-ranks-wrap" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
       <div style="display:flex;gap:8px;">
         <input id="sc-new-rank" class="mc-input" placeholder="Add urgent rank (e.g., ETO Offshore Rig)" />
@@ -68,7 +68,7 @@ mc_render_header($user, 'controls', 'Website Controls & Official Assets', $pendi
   </div>
 
   <div class="mc-card mc-card-pad" style="display:flex;flex-direction:column;gap:12px;">
-    <h2 style="margin:0;font-size:15px;">Dark Social &amp; In-House YouTube IDs (2026 DMW)</h2>
+    <h2 style="margin:0;font-size:15px;">Messaging Channels &amp; Official Video IDs</h2>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <div><label class="mc-label">B2B WhatsApp (Digits)</label><input id="sc-wa-b2b" class="mc-input font-mono-data" value="<?= htmlspecialchars($settings['whatsapp_b2b'], ENT_QUOTES, 'UTF-8') ?>" /></div>
       <div><label class="mc-label">B2B WeChat ID</label><input id="sc-wechat" class="mc-input font-mono-data" value="<?= htmlspecialchars($settings['wechat_b2b'], ENT_QUOTES, 'UTF-8') ?>" /></div>
@@ -84,7 +84,7 @@ mc_render_header($user, 'controls', 'Website Controls & Official Assets', $pendi
 </div>
 
 <div class="mc-card mc-card-pad" style="margin-top:18px;">
-  <h2 style="margin:0 0 6px;font-size:15px;">B2B Principal Capability Deck (PDF &le; 10MB, Outside Webroot)</h2>
+  <h2 style="margin:0 0 6px;font-size:15px;">Principal Capability Deck (PDF &le; 10MB)</h2>
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;">
     <div style="flex:1;min-width:220px;padding:10px 12px;border-radius:8px;background:var(--canvas);border:1px solid var(--hairline);font-size:12px;">
       Current File: <strong id="sc-deck-file" class="font-mono-data"><?= htmlspecialchars($settings['capability_deck_filename'] ?: 'None uploaded yet', ENT_QUOTES, 'UTF-8') ?></strong>
@@ -143,7 +143,7 @@ async function saveSiteControls() {
   });
   const data = await res.json();
   if (!res.ok || !data.ok) { mcShowToast(data.error || 'Sync failed.', 'error'); return; }
-  mcShowToast('Site Controls synced to /api/site-blocks.php.');
+  mcShowToast('Site Controls saved and published.');
 }
 
 async function uploadDeckPdf() {
@@ -159,7 +159,7 @@ async function uploadDeckPdf() {
   if (!res.ok || !data.ok) { mcShowToast(data.error || 'Upload failed.', 'error'); return; }
   document.getElementById('sc-deck-file').textContent = data.settings.capability_deck_filename;
   document.getElementById('sc-deck-ver').textContent = data.settings.capability_deck_version;
-  mcShowToast('Capability Deck PDF stored outside webroot.');
+  mcShowToast('Capability Deck PDF uploaded.');
 }
 
 renderRanks();

@@ -34,7 +34,7 @@ function mc_format_dmw_row(array $row): array
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 
 if ($method === 'GET') {
-    require_permission('rfq.view_match', true, $pdo);
+    require_permission('compliance.manage', true, $pdo);
     $rows = $pdo->query('SELECT * FROM dmw_accreditations ORDER BY deadline_150_day ASC, id DESC')->fetchAll();
     sssi_json_response(200, ['ok' => true, 'accreditations' => array_map('mc_format_dmw_row', $rows)]);
 }
@@ -44,7 +44,7 @@ if ($method !== 'POST') {
     sssi_json_response(405, ['ok' => false, 'error' => 'Method not allowed.']);
 }
 
-$user = require_permission('rfq.view_match', true, $pdo);
+$user = require_permission('compliance.manage', true, $pdo);
 $input = sssi_read_json_body();
 mc_verify_csrf(isset($input['csrf_token']) ? (string) $input['csrf_token'] : null, true);
 

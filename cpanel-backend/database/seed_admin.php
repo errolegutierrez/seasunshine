@@ -43,6 +43,7 @@ $systemRoles = [
     'admin' => 'Head of Operations (Admin)',
     'crewing' => 'Crewing Officer',
     'editor' => 'Content Editor (Zero PII)',
+    'compliance' => 'Compliance & DPO Officer',
 ];
 
 $pdo->beginTransaction();
@@ -87,13 +88,7 @@ try {
     $defaultSettings = [
         'desk_online' => '1',
         'active_wave' => 'Wave 1: Dry Cargo & Car Carriers',
-        'urgent_ranks_json' => json_encode([
-            'Master (Capesize)',
-            'Chief Engineer (Bulk)',
-            'Chief Officer (Container)',
-            '2nd Engineer (Car Carrier)',
-            'OPITO Chief Engineer (Offshore)',
-        ], JSON_UNESCAPED_SLASHES),
+        'urgent_ranks_json' => '[]',
         'whatsapp_b2b' => (string) ($config['B2B_WHATSAPP_NUMBER'] ?? '639608407698'),
         'wechat_b2b' => (string) ($config['WECHAT_OPS_ID'] ?? 'SSSI_Manila_Ops'),
         'whatsapp_seafarer' => (string) ($config['B2C_WHATSAPP_NUMBER'] ?? '639063581761'),
@@ -172,7 +167,7 @@ try {
     $pdo->commit();
 
     echo "=== SSSI Mission Control Seed Complete ===\n";
-    echo "Roles seeded: admin (10 perms), crewing (4 perms), editor (2 perms)\n";
+    echo "Roles seeded: admin (10 perms), crewing (4 perms), editor (2 perms), compliance (1 perm)\n";
     echo "Admin Email: {$email}\n";
     if ($plainPassword !== null) {
         $issuer = (string) ($config['TOTP_ISSUER'] ?? 'Sea Sunshine Shipping Mission Control');

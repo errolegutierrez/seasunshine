@@ -20,20 +20,18 @@ try {
          LIMIT 24"
     );
     $rows = $stmt->fetchAll();
-    if ($rows !== []) {
-        foreach ($rows as $r) {
-            $posts[] = [
-                'id' => (string) $r['slug'],
-                'title' => (string) $r['title'],
-                'audience' => $r['audience'] === 'For Principals' ? 'Principals' : 'Seafarers',
-                'category' => (string) $r['circular_code'],
-                'summary' => (string) $r['summary'],
-                'bodyHtml' => (string) $r['body_html'],
-                'videoUrl' => (string) ($r['video_url'] ?? ''),
-                'badgeDate' => substr((string) ($r['published_at'] ?: $r['updated_at']), 0, 10),
-            ];
-        }
-        $source = 'mysql_cms';
+    $source = 'mysql_cms';
+    foreach ($rows as $r) {
+        $posts[] = [
+            'id' => (string) $r['slug'],
+            'title' => (string) $r['title'],
+            'audience' => $r['audience'] === 'For Principals' ? 'Principals' : 'Seafarers',
+            'category' => (string) $r['circular_code'],
+            'summary' => (string) $r['summary'],
+            'bodyHtml' => (string) $r['body_html'],
+            'videoUrl' => (string) ($r['video_url'] ?? ''),
+            'badgeDate' => substr((string) ($r['published_at'] ?: $r['updated_at']), 0, 10),
+        ];
     }
 } catch (Throwable $e) {
     sssi_log_event($config, 'insights-db', 'Database insights query fallback', [

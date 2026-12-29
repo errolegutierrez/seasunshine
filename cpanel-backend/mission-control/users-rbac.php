@@ -10,12 +10,12 @@ $pdo = sssi_db();
 $perms = is_array($user['permissions'] ?? null) ? $user['permissions'] : [];
 $pendingOpsCount = in_array('intake.review_approve', $perms, true) ? mc_count_pending_intake($pdo) : 0;
 
-mc_render_header($user, 'rbac', 'Staff Directory & Dynamic RBAC Matrix', $pendingOpsCount);
+mc_render_header($user, 'rbac', 'Staff & Roles', $pendingOpsCount);
 ?>
 
 <div style="display:flex;gap:8px;margin-bottom:16px;">
-  <button type="button" id="tab-btn-staff" class="mc-btn mc-btn-primary" onclick="switchRbacTab('staff')">1. Staff Directory (Argon2id + 2FA)</button>
-  <button type="button" id="tab-btn-matrix" class="mc-btn" onclick="switchRbacTab('matrix')">2. Live Role-Permission Matrix</button>
+  <button type="button" id="tab-btn-staff" class="mc-btn mc-btn-primary" onclick="switchRbacTab('staff')">1. Staff Directory</button>
+  <button type="button" id="tab-btn-matrix" class="mc-btn" onclick="switchRbacTab('matrix')">2. Role Permissions</button>
 </div>
 
 <div id="rbac-tab-staff">
@@ -37,8 +37,8 @@ mc_render_header($user, 'rbac', 'Staff Directory & Dynamic RBAC Matrix', $pendin
   <div class="mc-card">
     <div class="mc-card-head">
       <div>
-        <h3>Dynamic Role-Permission Matrix (Enforced Live via <span class="font-mono-data">require_permission()</span>)</h3>
-        <div style="font-size:11px;color:var(--muted);">System roles and admin self-management (<span class="font-mono-data">rbac.manage</span>) are anti-lockout protected.</div>
+        <h3>Role Permission Matrix</h3>
+        <div style="font-size:11px;color:var(--muted);">Toggle module access per staff role. System roles and your active admin permission remain protected.</div>
       </div>
       <button type="button" class="mc-btn mc-btn-primary mc-btn-sm" onclick="openCreateRoleModal()">+ Create Custom Role</button>
     </div>

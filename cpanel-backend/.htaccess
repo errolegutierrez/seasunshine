@@ -24,11 +24,14 @@ DirectoryIndex index.html
   RewriteRule \.log$ - [F,L]
 
   # ----------------------------------------------------------------------------
-  # 2. FORCE HTTPS (301) & CANONICAL NON-WWW HOST
+  # 2. FORCE HTTPS (301) & CANONICAL NON-WWW PRODUCTION HOST (STAGING-SAFE)
   # ----------------------------------------------------------------------------
-  RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\.seasunshineshipping\.com\.ph$ [NC]
   RewriteRule ^ https://seasunshineshipping.com.ph%{REQUEST_URI} [R=301,L,NE]
+
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
 
   # ----------------------------------------------------------------------------
   # 3. ENFORCE CLEAN TRAILING SLASHES ON PUBLIC ROUTES (EXCLUDE /api/ & FILES)
@@ -37,7 +40,7 @@ DirectoryIndex index.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_URI} !/$
   RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{2,5}$
-  RewriteRule ^(.*)$ https://seasunshineshipping.com.ph/$1/ [R=301,L,NE]
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [R=301,L,NE]
 </IfModule>
 
 <FilesMatch "^(\.|config(\.sample)?\.php$|_.*\.php$|.*\.log$|composer\.(json|lock)$|package(-lock)?\.json$)">

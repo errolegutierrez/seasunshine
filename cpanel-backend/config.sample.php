@@ -5,19 +5,21 @@ declare(strict_types=1);
  * Sea Sunshine Shipping, Inc. (seasunshineshipping.com.ph)
  * Outside-Webroot Production Configuration Template
  *
- * DEPLOYMENT INSTRUCTIONS (cPanel):
+ * DEPLOYMENT INSTRUCTIONS (cPanel / Hostinger):
  * 1. Copy this file strictly OUTSIDE public_html to:
- *    /home/<cpanel_user>/sssi_config/config.php
+ *    - cPanel:    /home/<cpanel_user>/sssi_config/config.php
+ *    - Hostinger: /home/<hostinger_user>/domains/<domain>/sssi_config/config.php
  * 2. Set permissions to 0640 (never world-readable, never inside public_html).
  * 3. Create outside-webroot directories with 0750 permissions:
- *    /home/<cpanel_user>/sssi_uploads/
- *    /home/<cpanel_user>/sssi_logs/
- *    /home/<cpanel_user>/sssi_logs/ratelimit/
+ *    - cPanel:    /home/<cpanel_user>/{sssi_uploads,sssi_logs,sssi_logs/ratelimit,sssi_backups_tmp}/
+ *    - Hostinger: /home/<hostinger_user>/domains/<domain>/{sssi_uploads,sssi_logs,sssi_logs/ratelimit,sssi_backups_tmp}/
  * 4. Replace every PLACEHOLDER_CONFIG_* value with verified live credentials.
  */
 
 return [
-    // Canonical allowed browser origins for Origin / Referer verification
+    // Canonical allowed browser origins for Origin / Referer verification.
+    // For staging deployments, add your staging origin (e.g., 'https://staging.seasunshineshipping.com.ph').
+    // Note: _bootstrap.php also permits https://<HTTP_HOST> automatically.
     'ALLOWED_ORIGINS' => [
         'https://seasunshineshipping.com.ph',
         'https://www.seasunshineshipping.com.ph',

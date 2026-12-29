@@ -1,7 +1,6 @@
 ---
 import BrandLogos from './BrandLogos.astro';
 import Icon from './Icon.astro';
-import crewSeed from '../data/crew-matrix-seed.json';
 import credentials from '../data/credentials.json';
 
 export interface Props {
@@ -34,19 +33,6 @@ const vesselClasses = [
   'Cruise & Yacht',
 ];
 
-const initialRows =
-  defaultVesselFilter === 'All'
-    ? crewSeed
-    : crewSeed.filter((c) => c.vessel === defaultVesselFilter);
-
-const initialOfficers = initialRows.filter((c) => c.senior).length;
-const initialReady = initialRows.filter(
-  (c) => c.avail === 'Immediate' || c.avail === '< 14 Days',
-).length;
-const initialAvgScore = initialRows.length
-  ? `${(initialRows.reduce((sum, c) => sum + c.score, 0) / initialRows.length).toFixed(1)}%`
-  : '—';
-
 const sectionClass =
   bgTone === 'stone'
     ? 'py-16 bg-stone border-y border-hairline'
@@ -63,8 +49,6 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
   data-b2b-wa={b2bWaBase}
   data-b2b-email={credentials.contacts.emails.manning}
 >
-  <script type="application/json" data-crew-seed set:html={JSON.stringify(crewSeed)} />
-
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Section Header -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
@@ -139,7 +123,7 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
           Standby Crew Shown
         </div>
         <div data-kpi-total class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-1">
-          {initialRows.length}
+          0
         </div>
         <div class="text-[11px] text-muted mt-1">Pre-vetted &amp; CRM verified</div>
       </div>
@@ -148,7 +132,7 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
           Senior Officers
         </div>
         <div data-kpi-officers class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-1">
-          {initialOfficers}
+          0
         </div>
         <div class="text-[11px] text-muted mt-1">Masters, C/O, C/E, 2/E</div>
       </div>
@@ -157,7 +141,7 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
           Ready &lt; 14 Days
         </div>
         <div data-kpi-ready class="font-display font-extrabold text-2xl sm:text-3xl text-emeraldLive mt-1">
-          {initialReady}
+          0
         </div>
         <div class="text-[11px] text-muted mt-1">Docs &amp; medicals current</div>
       </div>
@@ -166,7 +150,7 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
           Avg. Vetting Score
         </div>
         <div data-kpi-score class="font-display font-extrabold text-2xl sm:text-3xl text-sssiRed mt-1">
-          {initialAvgScore}
+          —
         </div>
         <div class="text-[11px] text-muted mt-1">ISO 9001 due diligence</div>
       </div>
@@ -282,62 +266,22 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
               <th scope="col" class="py-3.5 px-4 font-bold text-right">Action</th>
             </tr>
           </thead>
-          <tbody data-crew-body class="divide-y divide-hairline text-xs">
-            {initialRows.map((c) => {
-              const availClass =
-                c.avail === 'Immediate'
-                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                  : c.avail === '< 14 Days'
-                    ? 'bg-offwhite text-ink border-hairline'
-                    : 'bg-stone text-muted border-hairline';
-              return (
-                <tr class="hover:bg-offwhite/70 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-ink whitespace-nowrap">{c.id}</td>
-                  <td class="py-3.5 px-4">
-                    <div class="font-display font-bold text-ink">{c.rank}</div>
-                    <div class="text-[11px] text-subtle">{c.dept}</div>
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="font-semibold text-ink">{c.vessel}</div>
-                    <div class="text-[11px] text-muted">{c.exp}</div>
-                  </td>
-                  <td class="py-3.5 px-4 text-muted max-w-[240px]">{c.certs}</td>
-                  <td class="py-3.5 px-4 font-mono font-bold text-sssiRed">{c.score}%</td>
-                  <td class="py-3.5 px-4 whitespace-nowrap">
-                    <span class:list={['inline-flex items-center px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-bold', availClass]}>
-                      {c.avail}
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                    <button
-                      type="button"
-                      data-open-rfq
-                      data-rfq-id={c.id}
-                      data-rfq-rank={c.rank}
-                      data-rfq-vessel={c.vessel}
-                      class="min-h-[36px] px-3 py-1.5 rounded-lg bg-white hover:bg-sssiRed hover:text-white border border-hairline hover:border-sssiRed text-ink font-semibold text-[11px] transition-all cursor-pointer"
-                    >
-                      Request Anonymized CVs
-                    </button>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
+          <tbody data-crew-body class="divide-y divide-hairline text-xs"></tbody>
         </table>
       </div>
 
       <!-- Empty State -->
-      <div data-crew-empty class="hidden py-12 px-4 text-center">
-        <p class="font-display font-bold text-sm text-ink">No crew match these filters.</p>
-        <p class="text-xs text-muted mt-1">
-          Reset your filters or send a custom request to our Manila Operations Desk.
+      <div data-crew-empty class="py-12 px-4 text-center">
+        <p data-empty-title class="font-display font-bold text-sm text-ink">Loading live standby roster...</p>
+        <p data-empty-body class="text-xs text-muted mt-1">
+          Connecting to Manila Operations standby pool. You can also send a custom request below.
         </p>
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
           <button
             type="button"
             data-reset-filters
-            class="min-h-[40px] px-4 py-2 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            data-empty-reset
+            class="hidden min-h-[40px] px-4 py-2 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white text-xs font-semibold items-center gap-1.5 cursor-pointer"
           >
             <Icon name="rotate-ccw" class="w-3.5 h-3.5" />
             <span>Reset Filters</span>
@@ -358,7 +302,7 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
       <!-- Privacy & Source Footnote -->
       <div class="px-4 py-3 bg-offwhite border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[10px] text-subtle">
         <span>Anonymized Standby Pool &bull; Zero Seafarer PII Exposed (RA 10173 / GDPR)</span>
-        <span data-sync-badge>Verified Standby Snapshot &bull; ISO 9001: 53Q19771</span>
+        <span data-sync-badge>Live Standby Pool &bull; ISO 9001: 53Q19771</span>
       </div>
     </div>
   </div>
@@ -405,8 +349,9 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
       >
         <input type="hidden" name="csrf_token" data-rfq-csrf value="" />
         <input type="hidden" name="crew_id" data-rfq-crew-id value="Full Vessel Crew Package" />
-        <input type="hidden" name="rank" data-rfq-rank-input value="Multi-Rank Fleet Inquiry" />
-        <input type="hidden" name="vessel_class" data-rfq-vessel-input value={defaultVesselFilter} />
+        <input type="hidden" name="rank" data-rfq-rank-input value="Full Crew Package" />
+        <input type="hidden" name="requested_ranks" data-rfq-requested-ranks value="Full Crew Package" />
+        <input type="hidden" name="vessel_class" data-rfq-vessel-input value="Bulk Carrier" />
 
         <!-- Honeypot field hidden from assistive tech -->
         <div class="sr-only" aria-hidden="true">
@@ -418,13 +363,6 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
             tabindex="-1"
             autocomplete="off"
           />
-        </div>
-
-        <div class="p-3 rounded-xl bg-sssiRedTint border border-sssiRedBorder flex items-center justify-between gap-2">
-          <span class="text-muted font-medium">Selected Crew:</span>
-          <span data-rfq-selected class="font-mono font-bold text-sssiRed text-right">
-            Full Vessel Crew Package
-          </span>
         </div>
 
         <div>
@@ -445,7 +383,7 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
 
         <div>
           <label for={`${sectionId}-rfq-company`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
-            Company &amp; Fleet Size <span aria-hidden="true" class="text-sssiRed">*</span>
+            Company Name <span aria-hidden="true" class="text-sssiRed">*</span>
           </label>
           <input
             id={`${sectionId}-rfq-company`}
@@ -454,47 +392,146 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
             required
             autocomplete="organization"
             enterkeyhint="next"
-            placeholder="e.g., Ship Management Co. (12 Dry Bulk Vessels)"
+            placeholder="e.g., Ship Management Co."
             class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
           />
         </div>
 
         <div>
-          <label for={`${sectionId}-rfq-email`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
-            Corporate Email <span aria-hidden="true" class="text-sssiRed">*</span>
-          </label>
-          <input
-            id={`${sectionId}-rfq-email`}
-            name="email"
-            type="email"
-            inputmode="email"
-            required
-            autocomplete="email"
-            autocorrect="off"
-            autocapitalize="none"
-            spellcheck="false"
-            enterkeyhint="next"
-            placeholder="crewing@shipmanagement.com"
-            class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
-          />
+          <span class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1.5">
+            Type of Vessel <span aria-hidden="true" class="text-sssiRed">*</span>
+          </span>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Type of Vessel Quick Select" data-rfq-vessel-group>
+            {[
+              'Bulk Carrier',
+              'Capesize',
+              'Wood Chip',
+              'Container',
+              'General Cargo',
+              'Car Carrier',
+              'Offshore Rig',
+              'Cruise Ship',
+              'Private Yacht',
+            ].map((vesselOpt, idx) => (
+              <button
+                type="button"
+                data-vessel-option={vesselOpt}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer',
+                  idx === 0
+                    ? 'bg-sssiRed text-white border-sssiRed'
+                    : 'bg-offwhite text-ink border-hairline hover:border-ink/40 hover:bg-stone',
+                ]}
+              >
+                {vesselOpt}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div>
-          <label for={`${sectionId}-rfq-channel`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
-            Preferred Delivery Channel
-          </label>
-          <select
-            id={`${sectionId}-rfq-channel`}
-            name="delivery_channel"
-            class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs font-semibold text-ink focus:outline-none focus:border-sssiRed"
-          >
-            <option value="WhatsApp (EU / UK / Greece)">WhatsApp Business (EU / UK / Greece)</option>
-            <option value="WeChat (China / Singapore)">WeChat (China / Singapore)</option>
-            <option value="Email (PDF Dossier)">Direct Email (PDF Dossier)</option>
-          </select>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle">
+              Requested Ranks (Multi-Select &amp; Qty) <span aria-hidden="true" class="text-sssiRed">*</span>
+            </span>
+            <span data-rfq-ranks-preview class="font-mono text-[10px] font-semibold text-sssiRed truncate max-w-[55%] text-right">
+              Full Crew Package
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Requested Ranks Quick Select" data-rfq-ranks-group></div>
+          <div data-rfq-ranks-other-wrap class="hidden mt-2">
+            <label for={`${sectionId}-rfq-ranks-other`} class="sr-only">Specify Other Ranks</label>
+            <input
+              id={`${sectionId}-rfq-ranks-other`}
+              data-rfq-ranks-other
+              name="requested_ranks_other"
+              type="text"
+              maxlength="160"
+              enterkeyhint="next"
+              placeholder="Specify additional ranks or counts (e.g., 2x Welder, 1x Messman)"
+              class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+            />
+          </div>
         </div>
 
-        <!-- Mandatory UNCHECKED-by-default RA 10173 / EU-UK GDPR Consent Checkbox -->
+        <div>
+          <span class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1.5">
+            Fleet Size <span aria-hidden="true" class="text-sssiRed">*</span>
+          </span>
+          <input type="hidden" name="fleet_size" data-rfq-fleet-size value="1–5 Vessels" />
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Fleet Size Quick Select" data-rfq-fleet-group>
+            {['1–5 Vessels', '6–15 Vessels', '16–30 Vessels', '31+ Vessels', 'Other'].map((option, idx) => (
+              <button
+                type="button"
+                data-fleet-option={option}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer',
+                  idx === 0
+                    ? 'bg-sssiRed text-white border-sssiRed'
+                    : 'bg-offwhite text-ink border-hairline hover:border-ink/40 hover:bg-stone',
+                ]}
+              >
+                {option}
+              </button>
+            ))}
+          </div>
+          <div data-rfq-fleet-other-wrap class="hidden mt-2">
+            <label for={`${sectionId}-rfq-fleet-other`} class="sr-only">Specify Fleet Size</label>
+            <input
+              id={`${sectionId}-rfq-fleet-other`}
+              data-rfq-fleet-other
+              name="fleet_size_other"
+              type="text"
+              maxlength="64"
+              enterkeyhint="next"
+              placeholder="Specify fleet size (e.g., 45 vessels or 2 newbuilds)"
+              class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for={`${sectionId}-rfq-email`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+              Corporate Email <span aria-hidden="true" class="text-sssiRed">*</span>
+            </label>
+            <input
+              id={`${sectionId}-rfq-email`}
+              name="email"
+              type="email"
+              inputmode="email"
+              required
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              placeholder="crewing@shipmanagement.com"
+              class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+            />
+          </div>
+
+          <div>
+            <label for={`${sectionId}-rfq-phone`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+              Contact Number <span aria-hidden="true" class="text-sssiRed">*</span>
+            </label>
+            <input
+              id={`${sectionId}-rfq-phone`}
+              name="contact_number"
+              type="tel"
+              inputmode="tel"
+              required
+              autocomplete="tel"
+              enterkeyhint="next"
+              placeholder="e.g., +30 210 123 4567"
+              class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs text-ink focus:outline-none focus:border-sssiRed"
+            />
+          </div>
+        </div>
+
+        <!-- Mandatory UNCHECKED-by-default RA 10173 / EU-UK GDPR Consent Checkbox (Full Row) -->
         <div class="p-3.5 rounded-xl bg-sssiRedTint/50 border border-sssiRedBorder flex items-start gap-3">
           <input
             id={`${sectionId}-rfq-consent`}
@@ -522,14 +559,33 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
           class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium"
         ></div>
 
-        <button
-          type="submit"
-          data-rfq-submit
-          class="w-full min-h-[46px] py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer"
-        >
-          <Icon name="send" class="w-4 h-4" />
-          <span>Request Anonymized CVs</span>
-        </button>
+        <!-- Delivery Method + Request CTA on the same row -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-5">
+            <label for={`${sectionId}-rfq-channel`} class="block font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mb-1">
+              Preferred Delivery Channel
+            </label>
+            <select
+              id={`${sectionId}-rfq-channel`}
+              name="delivery_channel"
+              class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-offwhite border border-hairline text-sm sm:text-xs font-semibold text-ink focus:outline-none focus:border-sssiRed"
+            >
+              <option value="Direct Email" selected>Direct Email</option>
+              <option value="WhatsApp Business">WhatsApp Business</option>
+              <option value="WeChat">WeChat</option>
+            </select>
+          </div>
+          <div class="sm:col-span-7">
+            <button
+              type="submit"
+              data-rfq-submit
+              class="w-full min-h-[46px] px-4 py-3 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer"
+            >
+              <Icon name="send" class="w-4 h-4 shrink-0" />
+              <span>Request Anonymized CVs</span>
+            </button>
+          </div>
+        </div>
       </form>
     </div>
   </dialog>
@@ -587,13 +643,7 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
   }
 
   function initCrewMatrix(root: HTMLElement) {
-    const seedEl = root.querySelector<HTMLScriptElement>('[data-crew-seed]');
     let crewData: CrewRow[] = [];
-    try {
-      crewData = sanitizeRows(JSON.parse(seedEl?.textContent ?? '[]'));
-    } catch {
-      crewData = [];
-    }
 
     const defaultVessel = root.dataset.defaultVessel ?? 'All';
     const b2bWaBase = root.dataset.b2bWa ?? 'https://wa.me/639608407698';
@@ -606,6 +656,9 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
     const quickButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-quick-vessel]'));
     const tbody = root.querySelector<HTMLElement>('[data-crew-body]');
     const emptyEl = root.querySelector<HTMLElement>('[data-crew-empty]');
+    const emptyTitle = root.querySelector<HTMLElement>('[data-empty-title]');
+    const emptyBody = root.querySelector<HTMLElement>('[data-empty-body]');
+    const emptyResetBtn = root.querySelector<HTMLButtonElement>('[data-empty-reset]');
     const syncBadge = root.querySelector<HTMLElement>('[data-sync-badge]');
 
     const kpiTotal = root.querySelector<HTMLElement>('[data-kpi-total]');
@@ -618,7 +671,12 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
     const rfqSelected = root.querySelector<HTMLElement>('[data-rfq-selected]');
     const rfqCrewId = root.querySelector<HTMLInputElement>('[data-rfq-crew-id]');
     const rfqRankInput = root.querySelector<HTMLInputElement>('[data-rfq-rank-input]');
+    const rfqRequestedRanksInput = root.querySelector<HTMLInputElement>('[data-rfq-requested-ranks]');
     const rfqVesselInput = root.querySelector<HTMLInputElement>('[data-rfq-vessel-input]');
+    const rfqRanksGroup = root.querySelector<HTMLElement>('[data-rfq-ranks-group]');
+    const rfqRanksPreview = root.querySelector<HTMLElement>('[data-rfq-ranks-preview]');
+    const rfqRanksOtherWrap = root.querySelector<HTMLElement>('[data-rfq-ranks-other-wrap]');
+    const rfqRanksOtherInput = root.querySelector<HTMLInputElement>('[data-rfq-ranks-other]');
     const rfqCsrf = root.querySelector<HTMLInputElement>('[data-rfq-csrf]');
     const rfqStatus = root.querySelector<HTMLElement>('[data-rfq-status]');
     const rfqSubmit = root.querySelector<HTMLButtonElement>('[data-rfq-submit]');
@@ -677,6 +735,27 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
 
       if (!filtered.length) {
         emptyEl.classList.remove('hidden');
+        if (crewData.length === 0) {
+          if (emptyTitle) emptyTitle.textContent = 'Standby roster is currently empty.';
+          if (emptyBody) {
+            emptyBody.textContent =
+              'Manila Operations is actively curating verified standby profiles. Send a custom request or message our desk for vetted officer CVs.';
+          }
+          if (emptyResetBtn) {
+            emptyResetBtn.classList.add('hidden');
+            emptyResetBtn.classList.remove('inline-flex');
+          }
+        } else {
+          if (emptyTitle) emptyTitle.textContent = 'No crew match these filters.';
+          if (emptyBody) {
+            emptyBody.textContent =
+              'Reset your filters or send a custom request to our Manila Operations Desk.';
+          }
+          if (emptyResetBtn) {
+            emptyResetBtn.classList.remove('hidden');
+            emptyResetBtn.classList.add('inline-flex');
+          }
+        }
       } else {
         emptyEl.classList.add('hidden');
         const frag = document.createDocumentFragment();
@@ -782,6 +861,327 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
       });
     });
 
+    const rfqVesselButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-vessel-option]'));
+    const rfqFleetSizeInput = root.querySelector<HTMLInputElement>('[data-rfq-fleet-size]');
+    const rfqFleetButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-fleet-option]'));
+    const rfqFleetOtherWrap = root.querySelector<HTMLElement>('[data-rfq-fleet-other-wrap]');
+    const rfqFleetOtherInput = root.querySelector<HTMLInputElement>('[data-rfq-fleet-other]');
+
+    const RANK_CATALOG_BY_WAVE: Record<string, string[]> = {
+      dry: [
+        'Full Crew Package',
+        'Master',
+        'Chief Officer',
+        '2nd Officer',
+        '3rd Officer',
+        'Chief Engineer',
+        '2nd Engineer',
+        '3rd Engineer',
+        'ETO',
+        'Bosun / AB',
+        'Oiler / Fitter',
+        'Chief Cook',
+        'Other',
+      ],
+      offshore: [
+        'Full Rig Crew',
+        'OIM / Master',
+        'Chief Engineer',
+        '2nd Engineer',
+        'ETO',
+        'Crane Operator',
+        'Rigger / Deck Ratings',
+        'Chief Cook',
+        'Other',
+      ],
+      cruise: [
+        'Full Crew Package',
+        'Master / Captain',
+        'Chief Officer',
+        'Chief Engineer',
+        'ETO',
+        'Hotel Director',
+        'Chief Steward',
+        'Galley / Cook',
+        'Other',
+      ],
+    };
+
+    const getVesselWaveKey = (vessel: string): 'dry' | 'offshore' | 'cruise' => {
+      if (vessel === 'Offshore Rig') return 'offshore';
+      if (vessel === 'Cruise Ship' || vessel === 'Private Yacht') return 'cruise';
+      return 'dry';
+    };
+
+    const isFullPackageRank = (rank: string) =>
+      rank === 'Full Crew Package' || rank === 'Full Rig Crew';
+
+    let activeVesselWave: 'dry' | 'offshore' | 'cruise' = 'dry';
+    const selectedRanks = new Map<string, number>([['Full Crew Package', 1]]);
+    let otherRankEnabled = false;
+
+    const serializeRequestedRanks = (): string => {
+      const parts: string[] = [];
+      selectedRanks.forEach((qty, label) => {
+        if (isFullPackageRank(label)) {
+          parts.push(label);
+        } else {
+          parts.push(`${qty}x ${label}`);
+        }
+      });
+      if (otherRankEnabled) {
+        const custom = (rfqRanksOtherInput?.value ?? '').trim();
+        if (custom) parts.push(custom);
+      }
+      return parts.join(', ');
+    };
+
+    const syncRequestedRanksHidden = () => {
+      const serialized = serializeRequestedRanks();
+      if (rfqRequestedRanksInput) rfqRequestedRanksInput.value = serialized;
+      if (rfqRankInput) rfqRankInput.value = serialized;
+      if (rfqRanksPreview) {
+        rfqRanksPreview.textContent = serialized || 'Select at least 1 rank';
+      }
+    };
+
+    const renderRankChips = (focusOther = false) => {
+      if (!rfqRanksGroup) return;
+      const catalog = RANK_CATALOG_BY_WAVE[activeVesselWave] ?? RANK_CATALOG_BY_WAVE.dry;
+      rfqRanksGroup.innerHTML = '';
+
+      catalog.forEach((label) => {
+        if (label === 'Other') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', otherRankEnabled ? 'true' : 'false');
+          btn.className = otherRankEnabled
+            ? 'min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer bg-sssiRed text-white border-sssiRed'
+            : 'min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer bg-offwhite text-ink border-hairline hover:border-ink/40 hover:bg-stone';
+          btn.textContent = 'Other';
+          btn.addEventListener('click', () => {
+            otherRankEnabled = !otherRankEnabled;
+            if (otherRankEnabled) {
+              selectedRanks.forEach((_q, k) => {
+                if (isFullPackageRank(k)) selectedRanks.delete(k);
+              });
+            } else if (rfqRanksOtherInput) {
+              rfqRanksOtherInput.value = '';
+            }
+            renderRankChips(otherRankEnabled);
+          });
+          rfqRanksGroup.appendChild(btn);
+          return;
+        }
+
+        const qty = selectedRanks.get(label) ?? 0;
+        const active = qty > 0;
+
+        if (isFullPackageRank(label) || !active) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer bg-sssiRed text-white border-sssiRed'
+            : 'min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer bg-offwhite text-ink border-hairline hover:border-ink/40 hover:bg-stone';
+          btn.textContent = label;
+          btn.addEventListener('click', () => {
+            if (isFullPackageRank(label)) {
+              if (active) {
+                selectedRanks.delete(label);
+              } else {
+                selectedRanks.clear();
+                otherRankEnabled = false;
+                if (rfqRanksOtherInput) rfqRanksOtherInput.value = '';
+                selectedRanks.set(label, 1);
+              }
+            } else {
+              selectedRanks.forEach((_q, k) => {
+                if (isFullPackageRank(k)) selectedRanks.delete(k);
+              });
+              selectedRanks.set(label, 1);
+            }
+            renderRankChips(false);
+          });
+          rfqRanksGroup.appendChild(btn);
+          return;
+        }
+
+        // Active individual rank chip with inline − qty + stepper
+        const chip = document.createElement('div');
+        chip.className =
+          'min-h-[38px] inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-lg border bg-sssiRed text-white border-sssiRed text-xs font-semibold';
+
+        const labelBtn = document.createElement('button');
+        labelBtn.type = 'button';
+        labelBtn.className = 'cursor-pointer hover:underline text-left';
+        labelBtn.textContent = label;
+        labelBtn.title = `Remove ${label}`;
+        labelBtn.addEventListener('click', () => {
+          selectedRanks.delete(label);
+          renderRankChips(false);
+        });
+
+        const minusBtn = document.createElement('button');
+        minusBtn.type = 'button';
+        minusBtn.className =
+          'w-6 h-6 rounded-md bg-white/15 hover:bg-white/25 inline-flex items-center justify-center font-mono font-bold text-xs cursor-pointer';
+        minusBtn.setAttribute('aria-label', `Decrease ${label} quantity`);
+        minusBtn.textContent = '−';
+        minusBtn.addEventListener('click', () => {
+          const next = (selectedRanks.get(label) ?? 1) - 1;
+          if (next <= 0) selectedRanks.delete(label);
+          else selectedRanks.set(label, next);
+          renderRankChips(false);
+        });
+
+        const qtySpan = document.createElement('span');
+        qtySpan.className = 'min-w-[16px] text-center font-mono text-[11px] font-bold';
+        qtySpan.textContent = String(qty);
+
+        const plusBtn = document.createElement('button');
+        plusBtn.type = 'button';
+        plusBtn.className =
+          'w-6 h-6 rounded-md bg-white/15 hover:bg-white/25 inline-flex items-center justify-center font-mono font-bold text-xs cursor-pointer';
+        plusBtn.setAttribute('aria-label', `Increase ${label} quantity`);
+        plusBtn.textContent = '+';
+        plusBtn.addEventListener('click', () => {
+          const next = Math.min(20, (selectedRanks.get(label) ?? 1) + 1);
+          selectedRanks.set(label, next);
+          renderRankChips(false);
+        });
+
+        chip.append(labelBtn, minusBtn, qtySpan, plusBtn);
+        rfqRanksGroup.appendChild(chip);
+      });
+
+      if (rfqRanksOtherWrap) rfqRanksOtherWrap.classList.toggle('hidden', !otherRankEnabled);
+      if (rfqRanksOtherInput) {
+        rfqRanksOtherInput.required = otherRankEnabled;
+        if (otherRankEnabled && focusOther) rfqRanksOtherInput.focus();
+      }
+      syncRequestedRanksHidden();
+    };
+
+    rfqRanksOtherInput?.addEventListener('input', () => {
+      syncRequestedRanksHidden();
+    });
+
+    const preselectRankFromTrigger = (rawRank: string) => {
+      selectedRanks.clear();
+      otherRankEnabled = false;
+      if (rfqRanksOtherInput) rfqRanksOtherInput.value = '';
+
+      const catalog = RANK_CATALOG_BY_WAVE[activeVesselWave] ?? RANK_CATALOG_BY_WAVE.dry;
+      const trimmed = rawRank.trim();
+      if (!trimmed || trimmed === 'Multi-Rank Fleet Inquiry' || isFullPackageRank(trimmed)) {
+        selectedRanks.set(catalog[0], 1);
+        renderRankChips(false);
+        return;
+      }
+
+      const lower = trimmed.toLowerCase();
+      const matchedChip = catalog.find(
+        (c) =>
+          c !== 'Other' &&
+          !isFullPackageRank(c) &&
+          (c.toLowerCase() === lower ||
+            c.toLowerCase().includes(lower) ||
+            lower.includes(c.toLowerCase().split(' / ')[0])),
+      );
+
+      if (matchedChip) {
+        selectedRanks.set(matchedChip, 1);
+      } else {
+        otherRankEnabled = true;
+        if (rfqRanksOtherInput) rfqRanksOtherInput.value = `1x ${trimmed}`;
+      }
+      renderRankChips(false);
+    };
+
+    const mapPublicVesselToOption = (rawVessel: string): string => {
+      const v = rawVessel.trim();
+      if (rfqVesselButtons.some((btn) => btn.dataset.vesselOption === v)) return v;
+      if (v === 'Bulk / Capesize') return 'Capesize';
+      if (v === 'Offshore Rigs') return 'Offshore Rig';
+      if (v === 'Cruise & Yacht') return 'Cruise Ship';
+      return 'Bulk Carrier';
+    };
+
+    const selectVesselOption = (rawVessel: string, preserveRanks = false) => {
+      const option = mapPublicVesselToOption(rawVessel);
+      const nextWave = getVesselWaveKey(option);
+      const waveChanged = nextWave !== activeVesselWave;
+      activeVesselWave = nextWave;
+
+      rfqVesselButtons.forEach((btn) => {
+        const active = btn.dataset.vesselOption === option;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+          ? 'min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer bg-sssiRed text-white border-sssiRed'
+          : 'min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer bg-offwhite text-ink border-hairline hover:border-ink/40 hover:bg-stone';
+      });
+      if (rfqVesselInput) rfqVesselInput.value = option;
+
+      if (waveChanged || !preserveRanks) {
+        const catalog = RANK_CATALOG_BY_WAVE[activeVesselWave] ?? RANK_CATALOG_BY_WAVE.dry;
+        if (waveChanged) {
+          // Retain only ranks that exist in the new wave catalog; fallback to wave default
+          const kept = new Map<string, number>();
+          selectedRanks.forEach((qty, label) => {
+            if (catalog.includes(label)) kept.set(label, qty);
+          });
+          selectedRanks.clear();
+          if (kept.size > 0) {
+            kept.forEach((q, k) => selectedRanks.set(k, q));
+          } else if (!otherRankEnabled) {
+            selectedRanks.set(catalog[0], 1);
+          }
+        }
+        renderRankChips(false);
+      }
+    };
+
+    rfqVesselButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const opt = btn.dataset.vesselOption ?? 'Bulk Carrier';
+        selectVesselOption(opt, true);
+      });
+    });
+
+    // Initial rank chip render
+    renderRankChips(false);
+
+    const openRfqFromTrigger = (rfqBtn: HTMLElement) => {
+      if (!rfqDialog) return;
+      const id = rfqBtn.dataset.rfqId ?? 'Full Vessel Crew Package';
+      const rank = rfqBtn.dataset.rfqRank ?? 'Multi-Rank Fleet Inquiry';
+      const vessel = rfqBtn.dataset.rfqVessel ?? vesselSelect.value;
+
+      if (rfqSelected) rfqSelected.textContent = `${id} • ${rank}`;
+      if (rfqCrewId) rfqCrewId.value = id;
+      selectVesselOption(vessel, true);
+      preselectRankFromTrigger(rank);
+      if (rfqStatus) {
+        rfqStatus.className = 'hidden rounded-xl px-3.5 py-2.5 text-xs font-medium';
+        rfqStatus.textContent = '';
+      }
+
+      // Fetch fresh CSRF token lazily before form submit
+      fetch('/api/csrf.php', { credentials: 'same-origin' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && typeof data.csrf_token === 'string' && rfqCsrf) {
+            rfqCsrf.value = data.csrf_token;
+          }
+        })
+        .catch(() => {
+          // Static preview without PHP backend active
+        });
+
+      if (!rfqDialog.open) rfqDialog.showModal();
+    };
+
     root.addEventListener('click', (event) => {
       const target = event.target as HTMLElement | null;
       if (!target) return;
@@ -792,39 +1192,23 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
       }
 
       const rfqBtn = target.closest<HTMLElement>('[data-open-rfq]');
-      if (rfqBtn && rfqDialog) {
-        const id = rfqBtn.dataset.rfqId ?? 'Full Vessel Crew Package';
-        const rank = rfqBtn.dataset.rfqRank ?? 'Multi-Rank Fleet Inquiry';
-        const vessel = rfqBtn.dataset.rfqVessel ?? vesselSelect.value;
-
-        if (rfqSelected) rfqSelected.textContent = `${id} • ${rank}`;
-        if (rfqCrewId) rfqCrewId.value = id;
-        if (rfqRankInput) rfqRankInput.value = rank;
-        if (rfqVesselInput) rfqVesselInput.value = vessel;
-        if (rfqStatus) {
-          rfqStatus.className = 'hidden rounded-xl px-3.5 py-2.5 text-xs font-medium';
-          rfqStatus.textContent = '';
-        }
-
-        // Fetch fresh CSRF token lazily before form submit
-        fetch('/api/csrf.php', { credentials: 'same-origin' })
-          .then((res) => (res.ok ? res.json() : null))
-          .then((data) => {
-            if (data && typeof data.csrf_token === 'string' && rfqCsrf) {
-              rfqCsrf.value = data.csrf_token;
-            }
-          })
-          .catch(() => {
-            // Static preview without PHP backend active
-          });
-
-        if (!rfqDialog.open) rfqDialog.showModal();
+      if (rfqBtn) {
+        openRfqFromTrigger(rfqBtn);
       }
     });
 
-    // External wave filter trigger support
+    // External wave filter & external RFQ trigger support (e.g., hero CTA)
     document.addEventListener('click', (event) => {
-      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-filter-matrix-vessel]');
+      const rawTarget = event.target as HTMLElement | null;
+      if (!rawTarget) return;
+
+      const externalRfqBtn = rawTarget.closest<HTMLElement>('[data-open-rfq]');
+      if (externalRfqBtn && !root.contains(externalRfqBtn)) {
+        openRfqFromTrigger(externalRfqBtn);
+        return;
+      }
+
+      const target = rawTarget.closest<HTMLElement>('[data-filter-matrix-vessel]');
       if (!target) return;
       const vesselValue = target.dataset.filterMatrixVessel;
       if (!vesselValue) return;
@@ -847,6 +1231,36 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
       });
     }
 
+    const selectFleetSizeOption = (option: string, focusOther = false) => {
+      rfqFleetButtons.forEach((btn) => {
+        const active = btn.dataset.fleetOption === option;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+          ? 'min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer bg-sssiRed text-white border-sssiRed'
+          : 'min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer bg-offwhite text-ink border-hairline hover:border-ink/40 hover:bg-stone';
+      });
+      const isOther = option === 'Other';
+      if (rfqFleetOtherWrap) rfqFleetOtherWrap.classList.toggle('hidden', !isOther);
+      if (rfqFleetOtherInput) {
+        rfqFleetOtherInput.required = isOther;
+        if (!isOther) {
+          rfqFleetOtherInput.value = '';
+        } else if (focusOther) {
+          rfqFleetOtherInput.focus();
+        }
+      }
+      if (rfqFleetSizeInput) {
+        rfqFleetSizeInput.value = isOther ? '' : option;
+      }
+    };
+
+    rfqFleetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const opt = btn.dataset.fleetOption ?? '1–5 Vessels';
+        selectFleetSizeOption(opt, true);
+      });
+    });
+
     if (rfqForm && rfqDialog && rfqStatus && rfqSubmit) {
       rfqForm.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -859,15 +1273,42 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
           return;
         }
 
+        const isOtherFleet = rfqFleetButtons.some(
+          (b) => b.dataset.fleetOption === 'Other' && b.getAttribute('aria-pressed') === 'true',
+        );
+        const fleetSizeValue = isOtherFleet
+          ? String(formData.get('fleet_size_other') ?? '').trim()
+          : String(formData.get('fleet_size') ?? '').trim();
+
+        if (!fleetSizeValue) {
+          rfqStatus.className =
+            'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-sssiRedTint border border-sssiRedBorder text-sssiRed';
+          rfqStatus.textContent = 'Please select or enter your fleet size.';
+          if (isOtherFleet) rfqFleetOtherInput?.focus();
+          return;
+        }
+
+        const requestedRanksValue = serializeRequestedRanks();
+        if (!requestedRanksValue) {
+          rfqStatus.className =
+            'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-sssiRedTint border border-sssiRedBorder text-sssiRed';
+          rfqStatus.textContent = 'Please select at least one requested rank or enter custom ranks.';
+          if (otherRankEnabled) rfqRanksOtherInput?.focus();
+          return;
+        }
+
         const payload = {
           csrf_token: String(formData.get('csrf_token') ?? ''),
           website_url: String(formData.get('website_url') ?? ''),
           crew_id: String(formData.get('crew_id') ?? ''),
-          rank: String(formData.get('rank') ?? ''),
+          rank: requestedRanksValue,
+          requested_ranks: requestedRanksValue,
           vessel_class: String(formData.get('vessel_class') ?? ''),
           name: String(formData.get('name') ?? '').trim(),
           company: String(formData.get('company') ?? '').trim(),
+          fleet_size: fleetSizeValue,
           email: String(formData.get('email') ?? '').trim(),
+          contact_number: String(formData.get('contact_number') ?? '').trim(),
           delivery_channel: String(formData.get('delivery_channel') ?? ''),
           dpa_consent: 'true',
         };
@@ -896,6 +1337,9 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
               delivery_channel: payload.delivery_channel,
             });
             rfqForm.reset();
+            selectVesselOption(defaultVessel === 'All' ? 'Bulk Carrier' : defaultVessel, false);
+            preselectRankFromTrigger('Full Crew Package');
+            selectFleetSizeOption('1–5 Vessels', false);
             rfqDialog.close();
             w.sssiShowToast?.(`RFQ received! Anonymized CVs queued via ${payload.delivery_channel}.`);
           } else {
@@ -930,7 +1374,7 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
       });
     }
 
-    // Fetch live standby roster from /api/crew-matrix.php with automatic seed fallback
+    // Fetch live standby roster from /api/crew-matrix.php (zero static seed data)
     fetch('/api/crew-matrix.php', { headers: { Accept: 'application/json' } })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -939,13 +1383,29 @@ const b2bWaBase = `https://wa.me/${credentials.contacts.b2bMobile.waNumber}`;
         if (sanitized.length > 0) {
           crewData = sanitized;
           if (syncBadge) {
-            syncBadge.textContent = 'Live CRM Sync Active • ISO 9001: 53Q19771';
+            syncBadge.textContent = 'Live Standby Pool Active • ISO 9001: 53Q19771';
+          }
+          renderRows(false);
+        } else if (data?.ok) {
+          crewData = [];
+          if (syncBadge) {
+            syncBadge.textContent = 'Live Standby Pool Connected • ISO 9001: 53Q19771';
+          }
+          renderRows(false);
+        } else {
+          crewData = [];
+          if (syncBadge) {
+            syncBadge.textContent = 'Live Standby Pool • ISO 9001: 53Q19771';
           }
           renderRows(false);
         }
       })
       .catch(() => {
-        // Keep pre-rendered static seed data cleanly
+        crewData = [];
+        if (syncBadge) {
+          syncBadge.textContent = 'Live Standby Pool • ISO 9001: 53Q19771';
+        }
+        renderRows(false);
       });
   }
 

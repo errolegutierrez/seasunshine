@@ -26,20 +26,31 @@ function mc_render_header(
     $perms = is_array($user['permissions'] ?? null) ? $user['permissions'] : [];
     $can = static fn (string $k): bool => in_array($k, $perms, true);
 
+    $openComplianceAlerts = 0;
+    if ($can('compliance.manage')) {
+        try {
+            $openComplianceAlerts = (int) sssi_db()->query("SELECT COUNT(*) FROM privacy_requests WHERE status != 'resolved'")->fetchColumn();
+        } catch (Throwable) {
+            $openComplianceAlerts = 0;
+        }
+    }
+
+    $hasOpsAccess = $can('pool.view') || $can('rfq.view_match') || $can('intake.review_approve');
+
     $navItems = [
         [
             'id' => 'overview',
             'href' => 'index.php',
             'label' => 'Executive Overview',
-            'sub' => 'KPIs, Funnel & Alerts',
-            'allowed' => true,
+            'sub' => 'Fleet & Crew Readiness',
+            'allowed' => $hasOpsAccess,
             'badge' => null,
         ],
         [
             'id' => 'intake',
             'href' => 'intake-queue.php',
-            'label' => 'Ops Intake Quarantine',
-            'sub' => 'Pending Manual Sign-Off',
+            'label' => 'Intake Queue',
+            'sub' => 'Incoming Applications',
             'allowed' => $can('intake.review_approve'),
             'badge' => $pendingIntakeCount > 0 ? $pendingIntakeCount : null,
         ],
@@ -47,23 +58,23 @@ function mc_render_header(
             'id' => 'pool',
             'href' => 'pool.php',
             'label' => 'Standby Pool',
-            'sub' => 'Table, Kanban & Drawer',
+            'sub' => 'Crew Roster & Pipeline',
             'allowed' => $can('pool.view'),
             'badge' => null,
         ],
         [
             'id' => 'rfqs',
             'href' => 'rfqs.php',
-            'label' => 'B2B Principal RFQs',
-            'sub' => 'Zero-PII Crew Matcher',
+            'label' => 'Principal RFQs',
+            'sub' => 'Requests & Crew Matcher',
             'allowed' => $can('rfq.view_match'),
             'badge' => null,
         ],
         [
             'id' => 'cms',
             'href' => 'cms.php',
-            'label' => 'Light CMS',
-            'sub' => 'MARINA & DMW Hub',
+            'label' => 'Insights CMS',
+            'sub' => 'Articles & Briefs',
             'allowed' => $can('cms.publish'),
             'badge' => null,
         ],
@@ -78,15 +89,15 @@ function mc_render_header(
         [
             'id' => 'compliance',
             'href' => 'compliance.php',
-            'label' => 'RA 10173 & Audit',
-            'sub' => 'DPO Queue & Vault',
+            'label' => 'Compliance Dashboard',
+            'sub' => 'RAs, Audits & Security',
             'allowed' => $can('compliance.manage'),
-            'badge' => null,
+            'badge' => $openComplianceAlerts > 0 ? $openComplianceAlerts : null,
         ],
         [
             'id' => 'rbac',
             'href' => 'users-rbac.php',
-            'label' => 'Staff & RBAC',
+            'label' => 'Staff & Roles',
             'sub' => 'Accounts & Permissions',
             'allowed' => $can('rbac.manage'),
             'badge' => null,
@@ -157,18 +168,17 @@ function mc_render_header(
       </div>
 
       <div class="mc-sidebar-foot">
-        <div style="display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Verified Accreditations</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Active Workspace</span>
           <span class="mc-dot mc-dot-green"></span>
         </div>
         <div class="mc-cred-box">
-          <div style="font-weight:700;">ISO 9001: 53Q19771 | UKAS 5965</div>
-          <div style="color:var(--muted);">POEA-043-SB-060221-R-MLC</div>
-          <div style="color:var(--muted);">MARINA MC DS-2020-02</div>
+          <div style="font-weight:700;"><?= $safeRole ?></div>
+          <div style="color:var(--muted);">Manila Crewing Operations</div>
         </div>
         <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;" class="font-mono-data">
-          <span style="font-size:10px;color:var(--muted);">/mission-control/</span>
-          <span class="mc-badge">NOINDEX</span>
+          <a href="/" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:var(--crimson);text-decoration:none;font-weight:700;">Public Website &nearr;</a>
+          <span style="font-size:10px;color:var(--muted);">SSSI HQ</span>
         </div>
       </div>
     </aside>
@@ -184,10 +194,7 @@ function mc_render_header(
           <span>LONDON (GMT): <strong id="clock-london" style="color:var(--ink);">--:--</strong></span>
           <span>SINGAPORE (SGT): <strong id="clock-singapore" style="color:var(--ink);">--:--</strong></span>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <span class="mc-badge mc-badge-green">RA 10173 / 2026 DMW LOCKED</span>
-          <span class="mc-badge">ZERO HAZARDOUS CARGO</span>
-        </div>
+        <div style="font-size:10px;color:var(--muted);">Maritime Dispatch Clocks</div>
       </div>
 
       <header class="mc-topbar">

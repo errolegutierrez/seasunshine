@@ -28,10 +28,10 @@ const MC_PERMISSIONS = [
     'pool.edit_vetting' => 'Update vetting stages, expiry dates, medical audit & add crew',
     'pool.download_cv' => 'Stream CVs from outside public_html',
     'pool.bulk_import' => 'Run deduplicated Bulk CSV Importer',
-    'rfq.view_match' => 'Manage RFQs, Tokenized Shortlist Rooms & 150-Day DMW Tracker',
+    'rfq.view_match' => 'Manage B2B Principal RFQs & 72-Hour Shortlist Rooms',
     'cms.publish' => 'Write and publish MARINA/DMW briefs via Quill.js',
     'site.controls' => 'Toggle Crewing Desk online status, waves, video IDs & Deck PDF',
-    'compliance.manage' => 'Process RA 10173 DPO deletions & export audit_logs',
+    'compliance.manage' => 'Control Compliance Dashboard: RA 10173 DPO, RA 12021 Medical Audit, 2026 DMW, Security & Audit Vault',
     'rbac.manage' => 'Manage staff accounts, roles & live permission matrix',
 ];
 
@@ -57,6 +57,9 @@ const MC_DEFAULT_ROLE_PERMISSIONS = [
     'editor' => [
         'cms.publish',
         'site.controls',
+    ],
+    'compliance' => [
+        'compliance.manage',
     ],
 ];
 
@@ -483,6 +486,66 @@ function mc_audit_log(
 }
 
 /**
+ * Cryptographically verify the HMAC-SHA512 chain across audit_logs.
+ *
+ * @param array<string, mixed>|null $config
+ * @return array{verified: bool, total_rows: int, checked_rows: int, legacy_unhashed: int, broken_ids: list<int>}
+ */
+function mc_verify_audit_chain(PDO $pdo, ?array $config = null): array
+{
+    $cfg = $config ?? sssi_load_config();
+    $rows = $pdo->query(
+        'SELECT id, user_id, actor_label, action, target, details, ip_address, prev_hash, row_hmac, created_at
+         FROM audit_logs
+         ORDER BY id ASC'
+    )->fetchAll();
+
+    $total = count($rows);
+    $checked = 0;
+    $legacy = 0;
+    $brokenIds = [];
+    $expectedPrev = str_repeat('0', 128);
+
+    foreach ($rows as $row) {
+        $storedHmac = (string) ($row['row_hmac'] ?? '');
+        $storedPrev = (string) ($row['prev_hash'] ?? '');
+        if ($storedHmac === '') {
+            $legacy++;
+            continue;
+        }
+
+        $checked++;
+        $recomputed = sssi_audit_row_hmac($storedPrev, [
+            'created_at' => (string) ($row['created_at'] ?? ''),
+            'user_id' => $row['user_id'] !== null && $row['user_id'] !== '' ? (int) $row['user_id'] : null,
+            'actor_label' => (string) ($row['actor_label'] ?? ''),
+            'action' => (string) ($row['action'] ?? ''),
+            'target' => (string) ($row['target'] ?? ''),
+            'details' => (string) ($row['details'] ?? ''),
+            'ip_address' => (string) ($row['ip_address'] ?? ''),
+        ], $cfg);
+
+        $linkOk = ($checked === 1 && $legacy > 0)
+            ? true
+            : hash_equals($expectedPrev, $storedPrev);
+        $hmacOk = hash_equals($recomputed, $storedHmac);
+
+        if (!$linkOk || !$hmacOk) {
+            $brokenIds[] = (int) $row['id'];
+        }
+        $expectedPrev = $storedHmac;
+    }
+
+    return [
+        'verified' => ($brokenIds === []),
+        'total_rows' => $total,
+        'checked_rows' => $checked,
+        'legacy_unhashed' => $legacy,
+        'broken_ids' => $brokenIds,
+    ];
+}
+
+/**
  * Resolve current authenticated Mission Control user and live DB permissions.
  * Returns null if unauthenticated, timed out, or suspended.
  *
@@ -572,6 +635,26 @@ function has_permission(string $key, ?PDO $pdo = null): bool
 }
 
 /**
+ * Resolve default Mission Control landing module for an authenticated user.
+ *
+ * @param array<string, mixed> $user
+ */
+function mc_default_landing_page(array $user): string
+{
+    $perms = is_array($user['permissions'] ?? null) ? $user['permissions'] : [];
+    if (in_array('pool.view', $perms, true)) {
+        return 'index.php';
+    }
+    if (in_array('compliance.manage', $perms, true)) {
+        return 'compliance.php';
+    }
+    if (in_array('cms.publish', $perms, true)) {
+        return 'cms.php';
+    }
+    return 'index.php';
+}
+
+/**
  * Require a fully authenticated + 2FA-verified Mission Control staff session.
  * Returns HTTP 401 JSON for API requests, or HTTP 302 redirect to login.php for HTML views.
  *
@@ -602,6 +685,67 @@ function require_auth(?bool $jsonMode = null, ?PDO $pdo = null): array
         $target .= '?reason=' . rawurlencode($reason);
     }
     header('Location: ' . $target, true, 302);
+    exit;
+}
+
+/**
+ * Require both authenticated session AND at least one live database permission key.
+ * Logs RBAC_DENIED to audit_logs and returns HTTP 403 on unauthorized access.
+ *
+ * @param list<string> $keys
+ * @return array<string, mixed>
+ */
+function require_any_permission(array $keys, ?bool $jsonMode = null, ?PDO $pdo = null): array
+{
+    $user = require_auth($jsonMode, $pdo);
+    foreach ($keys as $key) {
+        if (in_array($key, $user['permissions'], true)) {
+            return $user;
+        }
+    }
+
+    $label = implode(' | ', $keys);
+    $db = $pdo ?? sssi_db();
+    mc_audit_log(
+        $db,
+        'RBAC_DENIED',
+        $label,
+        sprintf('Role %s (%s) denied access to %s', $user['role_slug'], $user['email'], $_SERVER['REQUEST_URI'] ?? 'unknown'),
+        (int) $user['id'],
+        (string) $user['name']
+    );
+
+    $isJson = $jsonMode ?? mc_is_json_request();
+    if ($isJson) {
+        sssi_set_json_headers(false);
+        sssi_json_response(403, [
+            'ok' => false,
+            'error' => 'Forbidden: missing required permission (' . $label . ').',
+        ]);
+    }
+
+    http_response_code(403);
+    $safeKey = htmlspecialchars($label, ENT_QUOTES, 'UTF-8');
+    $safeRole = htmlspecialchars((string) $user['role_label'], ENT_QUOTES, 'UTF-8');
+    echo <<<HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>403 Access Blocked — SSSI Mission Control</title>
+</head>
+<body style="margin:0;background:#FAF9F6;color:#0F1C26;font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;">
+  <div style="max-width:480px;width:100%;background:#FFFFFF;border:1px solid #E5E2DC;border-top:3px solid #A80000;border-radius:14px;padding:28px;box-shadow:0 4px 18px rgba(15,28,38,0.06);">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#A80000;letter-spacing:0.08em;text-transform:uppercase;">HTTP 403 &bull; RBAC Access Blocked</div>
+    <h1 style="margin:8px 0 10px;font-size:20px;line-height:1.25;">Permission Required: <code style="font-family:'JetBrains Mono',monospace;font-size:15px;">{$safeKey}</code></h1>
+    <p style="margin:0 0 18px;font-size:13px;line-height:1.6;color:#4A5568;">Your active role (<strong>{$safeRole}</strong>) does not hold the required database permission for this module. This attempt has been recorded in the RA 10173 Audit Vault.</p>
+    <a href="index.php" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#A80000;color:#FFFFFF;text-decoration:none;font-size:12px;font-weight:600;">Return to Mission Control</a>
+  </div>
+</body>
+</html>
+HTML;
     exit;
 }
 
