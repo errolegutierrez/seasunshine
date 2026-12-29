@@ -6,13 +6,13 @@ import credentials from '../../data/credentials.json';
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
-  { name: 'MARINA & DMW Compliance Hub', path: '/insights/' },
+  { name: 'News & Updates', path: '/insights/' },
 ];
 ---
 
 <BaseLayout
-  title="MARINA & DMW Compliance Hub & Manila Crewing Briefs | Sea Sunshine Shipping"
-  description="Read current guides from Sea Sunshine Shipping, Inc. on MARINA COC/COP renewal (MC DS-2020-02), 2026 DMW 150-day provisional accreditation, RA 12021, RightShip checks, and RA 10173 privacy."
+  title="News & Updates — Manila Crewing, MARINA & DMW Briefs | Sea Sunshine Shipping"
+  description="Read the latest news, fleet announcements, and MARINA/DMW regulatory updates from Sea Sunshine Shipping, Inc. in Manila for ship principals and Filipino seafarers."
   canonicalPath="/insights/"
   breadcrumbs={breadcrumbs}
 >
@@ -40,20 +40,20 @@ const breadcrumbs = [
       <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-offwhite/75 flex items-center gap-2">
         <a href="/" class="hover:text-white transition-colors">Home</a>
         <span aria-hidden="true">/</span>
-        <span class="text-white font-semibold">MARINA &amp; DMW Hub</span>
+        <span class="text-white font-semibold">News &amp; Updates</span>
       </nav>
 
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="max-w-3xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-4 shadow-xs">
             <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
-            <span>Regulatory Updates &bull; {credentials.registrations.marina.code}</span>
+            <span>News &amp; Updates &bull; {credentials.registrations.marina.code}</span>
           </div>
           <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-[1.12]">
-            Read Current MARINA &amp; DMW Updates.
+            News &amp; Updates from Our Manila Desk.
           </h1>
           <p class="mt-3 text-base text-offwhite/90 leading-relaxed">
-            Clear, practical updates from our Manila compliance team for ship principals and Filipino seafarers.
+            Company announcements, fleet operations news, and practical MARINA &amp; DMW updates for ship principals and Filipino seafarers.
           </p>
         </div>
 
@@ -108,10 +108,10 @@ const breadcrumbs = [
         class="bg-white rounded-2xl border border-hairline p-8 sm:p-10 text-center mb-14 shadow-2xs"
       >
         <p id="insights-empty-title" class="font-display font-bold text-base text-ink">
-          No published MARINA &amp; DMW briefings yet.
+          No published news or updates yet.
         </p>
         <p id="insights-empty-body" class="text-xs sm:text-sm text-muted mt-1.5 max-w-xl mx-auto leading-relaxed">
-          New regulatory advisories and fleet operations briefs published by our Manila compliance team will appear here. Subscribe below for email updates.
+          New company announcements, fleet updates, and MARINA/DMW advisories from our Manila team will appear here. Subscribe below for email updates.
         </p>
       </div>
 
@@ -127,7 +127,7 @@ const breadcrumbs = [
               Bi-Weekly Manila Briefing
             </div>
             <h2 id="newsletter-heading" class="font-display font-bold text-xl sm:text-2xl text-ink">
-              Subscribe to Manila Crewing &amp; MARINA Updates
+              Subscribe to Manila News &amp; Updates
             </h2>
             <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
               Get anonymized crew availability snapshots, DMW rule changes, and MARINA renewal alerts by email.
@@ -205,7 +205,7 @@ const breadcrumbs = [
                   class="mt-0.5 w-4 h-4 accent-sssiRed shrink-0 cursor-pointer"
                 />
                 <label for="nl-consent" class="text-[11px] text-muted leading-relaxed cursor-pointer">
-                  I agree to receive MARINA &amp; DMW updates under the
+                  I agree to receive news and updates under the
                   <a href="/legal/#privacy-policy" class="text-sssiRed font-semibold underline">RA 10173 &amp; GDPR Privacy Policy</a>
                   and can unsubscribe or request data deletion anytime via
                   <span class="font-mono text-[10px] text-ink">{credentials.contacts.emails.dpo}</span>.
@@ -255,10 +255,10 @@ const breadcrumbs = [
       if (emptyCard) {
         if (cards.length === 0) {
           emptyCard.classList.remove('hidden');
-          if (emptyTitle) emptyTitle.textContent = 'No published MARINA & DMW briefings yet.';
+          if (emptyTitle) emptyTitle.textContent = 'No published news or updates yet.';
           if (emptyBody) {
             emptyBody.textContent =
-              'New regulatory advisories and fleet operations briefs published by our Manila compliance team will appear here. Subscribe below for email updates.';
+              'New company announcements, fleet updates, and MARINA/DMW advisories from our Manila team will appear here. Subscribe below for email updates.';
           }
         } else if (visibleCount === 0) {
           emptyCard.classList.remove('hidden');

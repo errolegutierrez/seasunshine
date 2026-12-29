@@ -25,6 +25,7 @@ ONLY these exact 12 routes may exist under `src/pages/`:
 While the 12 public Astro routes under `src/pages/` remain strictly frozen, the following two `noindex` routes are explicitly authorized strictly per `sssi_mission_control_playbook.md` and `reference/mission-control.html`:
 - `/mission-control/` — Authenticated SSSI staff portal (`noindex, nofollow`, Argon2id + RFC 6238 TOTP 2FA, dynamic database-driven RBAC, Ops Intake Quarantine Gate, Seafarer Standby Pool Power Tool, B2B RFQ Matcher, 150-Day DMW Tracker, Light local Quill.js CMS, Site Controls, and RA 10173 DPO/Audit Vault) powered by native cPanel PHP 8.1+ and MySQL 8/MariaDB via PDO prepared statements.
 - `/shortlist/` — 72-hour cryptographically tokenized, zero-login, zero-PII Principal Shortlist Room (`noindex, nofollow`) powered by native cPanel PHP 8.1+ and PDO.
+- `/principal-portal/` — Cryptographically tokenized, zero-login Principal Self-Registration, RFQ Application, and 2026 DMW 150-Day Provisional Onboarding Engine (`noindex, nofollow`, encrypted document vault) powered by native cPanel PHP 8.1+ and PDO.
 
 ### Strictly Out of Scope (Never Build Unless Explicitly Instructed)
 - No public seafarer logins, seafarer self-service dashboards, or principal login portals.

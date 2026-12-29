@@ -5,5 +5,6 @@ Disallow: /api/
 Disallow: /scripts/
 Disallow: /mission-control/
 Disallow: /shortlist/
+Disallow: /principal-portal/
 
 Sitemap: https://seasunshineshipping.com.ph/sitemap-index.xml

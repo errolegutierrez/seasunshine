@@ -56,5 +56,5 @@ The 12-route public website is managed and fed by the cPanel-native Mission Cont
 - **Master Sprint Playbook:** `sssi_mission_control_playbook.md`
 - **UI Reference Prototype:** `reference/mission-control.html`
 - **Specialist Agent Skill:** `.agents/skills/standby-pool-mission-control/SKILL.md`
-- **Authorized Phase 2 Routes:** `/mission-control/` (authenticated staff portal, `noindex`) and `/shortlist/` (72-hour tokenized zero-PII principal room, `noindex`)
+- **Authorized Phase 2 Routes:** `/mission-control/` (authenticated staff portal, `noindex`), `/shortlist/` (72-hour tokenized zero-PII principal room, `noindex`), and `/principal-portal/` (Principal Self-Registration, RFQ & Tokenized 150-Day Provisional Onboarding Engine, `noindex`)
 

@@ -476,3 +476,394 @@ function mc_decrypt_seafarer_row(array $row, ?array $config = null): array
     return $row;
 }
 
+// ============================================================================
+// Principal Self-Registration, Due Diligence & 150-Day Provisional Onboarding
+// ============================================================================
+
+const MC_PRINCIPAL_TRACK_STAGES = [
+    'intake_submitted' => '01 Intake Submitted',
+    'due_diligence' => '02 Due Diligence Review',
+    'provisional_filing' => '03 Provisional DMW Filing',
+    'provisional_active' => '04 150-Day Provisional Active',
+    'audit_review' => '05 Full Audit Review',
+    'full_accredited' => '06 Full DMW Accredited',
+    'rejected' => 'Declined / Blocked',
+];
+
+const MC_PRINCIPAL_DOC_TYPES = [
+    'spa' => [
+        'label' => 'Special Power of Attorney (SPA)',
+        'pillar' => '01 · Authority',
+        'required' => true,
+        'description' => 'Apostilled or authenticated SPA authorizing Sea Sunshine Shipping, Inc. to recruit and deploy Filipino crew.',
+    ],
+    'manning_agreement' => [
+        'label' => 'Executed Manning Agreement',
+        'pillar' => '01 · Authority',
+        'required' => true,
+        'description' => 'Signed Manning / Crewing Agreement aligned with 2026 DMW Seabased Rules.',
+    ],
+    'vessel_registry' => [
+        'label' => 'Certificate of Vessel Registry',
+        'pillar' => '02 · Ship Papers',
+        'required' => true,
+        'description' => 'Flag-state Certificate of Registry confirming ownership, IMO number, and non-hazardous vessel type.',
+    ],
+    'safe_manning' => [
+        'label' => 'Minimum Safe Manning Certificate',
+        'pillar' => '02 · Ship Papers',
+        'required' => true,
+        'description' => 'Current Minimum Safe Manning Document issued by the vessel Flag State.',
+    ],
+    'crew_complement_wages' => [
+        'label' => 'Crew Complement & Wage Scale',
+        'pillar' => '03 · Crew Terms',
+        'required' => true,
+        'description' => 'Rank-by-rank salary scale and contract duration terms meeting DMW / CBA standards.',
+    ],
+    'mlc_financial_security' => [
+        'label' => 'MLC 2006 Financial Security Certificate',
+        'pillar' => '03 · Crew Terms',
+        'required' => true,
+        'description' => 'Valid P&I Club / insurer MLC 2006 Reg. 2.5.2 & 4.2.1 repatriation and shipowner liability coverage.',
+    ],
+    'company_incorporation' => [
+        'label' => 'Certificate of Incorporation / KYC',
+        'pillar' => 'KYC · Supporting',
+        'required' => false,
+        'description' => 'Corporate registration certificate, business license, or IMO Company Number verification excerpt.',
+    ],
+];
+
+const MC_PRINCIPAL_DD_GATES = [
+    'dd_corporate_status' => [
+        'label' => 'Corporate Registry & IMO Verification',
+        'weight' => 20,
+        'description' => 'Entity registration, IMO company number, and authorized signatory verification.',
+    ],
+    'dd_sanctions_status' => [
+        'label' => 'Global Sanctions & AML Screening',
+        'weight' => 20,
+        'description' => 'UN / OFAC / EU / UK sanctions and beneficial ownership screening clearance.',
+    ],
+    'dd_fleet_scope_status' => [
+        'label' => 'Approved Non-Hazardous Fleet Scope',
+        'weight' => 15,
+        'description' => 'Confirmed Dry Cargo / Car Carrier, Offshore Rig, or Cruise & Yacht operations only.',
+    ],
+    'dd_mlc_financial_status' => [
+        'label' => 'MLC 2006 P&I Financial Security',
+        'weight' => 15,
+        'description' => 'Verified abandonment & shipowner liability financial security certificates.',
+    ],
+    'dd_wage_compliance_status' => [
+        'label' => 'RA 12021 & DMW Wage Compliance',
+        'weight' => 10,
+        'description' => 'Zero placement fee attestation (RA 12021 Sec. 31) and compliant wage scale.',
+    ],
+    'dd_docs_status' => [
+        'label' => 'Provisional DMW Document Dossier',
+        'weight' => 20,
+        'description' => 'All 6 required statutory onboarding documents uploaded and verified by Manila Ops.',
+    ],
+];
+
+/**
+ * Encrypt sensitive principal contact PII with AES-256-GCM + HKDF-SHA512 + AAD
+ * and compute HMAC-SHA512 email blind index.
+ *
+ * @param array<string, mixed> $fields
+ * @param array<string, mixed>|null $config
+ * @return array<string, mixed>
+ */
+function mc_protect_principal_fields(string $appCode, array $fields, ?array $config = null): array
+{
+    $cfg = $config ?? sssi_load_config();
+    $encryptActive = sssi_has_active_data_key($cfg);
+    $protected = [];
+
+    if (array_key_exists('contact_email', $fields)) {
+        $plain = strtolower(sssi_sanitize_text($fields['contact_email'] ?? '', 190));
+        $protected['email_blind_idx'] = sssi_blind_index($plain, 'principal_email', $cfg);
+        $protected['contact_email'] = ($plain !== '' && $encryptActive)
+            ? (string) sssi_encrypt_field($plain, 'principal_applications:contact_email:' . $appCode, $cfg)
+            : $plain;
+    }
+
+    if (array_key_exists('contact_phone', $fields)) {
+        $plain = mc_normalize_nullable_str($fields['contact_phone'] !== null ? (string) $fields['contact_phone'] : null, 64);
+        $protected['contact_phone'] = ($plain !== null && $encryptActive)
+            ? sssi_encrypt_field($plain, 'principal_applications:contact_phone:' . $appCode, $cfg)
+            : $plain;
+    }
+
+    if (array_key_exists('contact_wechat', $fields)) {
+        $plain = mc_normalize_nullable_str($fields['contact_wechat'] !== null ? (string) $fields['contact_wechat'] : null, 80);
+        $protected['contact_wechat'] = ($plain !== null && $encryptActive)
+            ? sssi_encrypt_field($plain, 'principal_applications:contact_wechat:' . $appCode, $cfg)
+            : $plain;
+    }
+
+    return $protected;
+}
+
+/**
+ * Decrypt sensitive principal contact PII for authorized Mission Control / Principal views.
+ *
+ * @param array<string, mixed> $row
+ * @param array<string, mixed>|null $config
+ * @return array<string, mixed>
+ */
+function mc_decrypt_principal_row(array $row, ?array $config = null): array
+{
+    $cfg = $config ?? sssi_load_config();
+    $appCode = (string) ($row['app_code'] ?? '');
+    if ($appCode === '') {
+        return $row;
+    }
+
+    foreach (['contact_email', 'contact_phone', 'contact_wechat'] as $col) {
+        if (!isset($row[$col]) || !is_string($row[$col]) || $row[$col] === '') {
+            continue;
+        }
+        try {
+            $row[$col] = sssi_decrypt_field($row[$col], 'principal_applications:' . $col . ':' . $appCode, $cfg);
+        } catch (Throwable) {
+            $row[$col] = '[DECRYPTION_UNAVAILABLE]';
+        }
+    }
+
+    return $row;
+}
+
+/**
+ * Compute Due Diligence score (0-100), risk tier, document coverage, and 4-step provisional progress.
+ *
+ * @param array<string, mixed> $app
+ * @param list<array<string, mixed>> $docs
+ * @return array{
+ *   required_total: int,
+ *   required_uploaded: int,
+ *   required_verified: int,
+ *   revision_requested_count: int,
+ *   effective_docs_status: string,
+ *   dd_score: int,
+ *   dd_risk_tier: string,
+ *   has_fail: bool,
+ *   has_flag: bool,
+ *   provisional_ready: bool,
+ *   step_index: int
+ * }
+ */
+function mc_compute_principal_dd(array $app, array $docs): array
+{
+    $requiredTypes = [];
+    foreach (MC_PRINCIPAL_DOC_TYPES as $key => $meta) {
+        if (!empty($meta['required'])) {
+            $requiredTypes[] = $key;
+        }
+    }
+
+    $docsByType = [];
+    foreach ($docs as $d) {
+        $dt = (string) ($d['doc_type'] ?? '');
+        if ($dt !== '') {
+            $docsByType[$dt] = $d;
+        }
+    }
+
+    $reqUploaded = 0;
+    $reqVerified = 0;
+    $revCount = 0;
+    foreach ($requiredTypes as $rt) {
+        if (!isset($docsByType[$rt])) {
+            continue;
+        }
+        $reqUploaded++;
+        $st = (string) ($docsByType[$rt]['review_status'] ?? 'uploaded');
+        if ($st === 'verified') {
+            $reqVerified++;
+        } elseif ($st === 'revision_requested') {
+            $revCount++;
+        }
+    }
+
+    $reqTotal = count($requiredTypes);
+    $effectiveDocsStatus = (string) ($app['dd_docs_status'] ?? 'pending');
+    if ($reqTotal > 0 && $reqVerified === $reqTotal) {
+        $effectiveDocsStatus = 'pass';
+    } elseif ($revCount > 0 && $effectiveDocsStatus !== 'fail') {
+        $effectiveDocsStatus = 'flag';
+    }
+
+    $score = 0;
+    $hasFail = false;
+    $hasFlag = false;
+    $assessedCount = 0;
+
+    foreach (MC_PRINCIPAL_DD_GATES as $col => $meta) {
+        $gateVal = $col === 'dd_docs_status'
+            ? $effectiveDocsStatus
+            : (string) ($app[$col] ?? 'pending');
+
+        if (!in_array($gateVal, ['pending', 'pass', 'flag', 'fail'], true)) {
+            $gateVal = 'pending';
+        }
+
+        if ($gateVal !== 'pending') {
+            $assessedCount++;
+        }
+        if ($gateVal === 'pass') {
+            $score += (int) $meta['weight'];
+        } elseif ($gateVal === 'flag') {
+            $hasFlag = true;
+            $score += (int) round(((int) $meta['weight']) * 0.4);
+        } elseif ($gateVal === 'fail') {
+            $hasFail = true;
+        }
+    }
+
+    $score = max(0, min(100, $score));
+    $stage = (string) ($app['track_stage'] ?? 'intake_submitted');
+
+    if ($hasFail || $stage === 'rejected') {
+        $riskTier = 'blocked';
+    } elseif ($assessedCount === 0) {
+        $riskTier = 'unassessed';
+    } elseif ($score >= 80 && !$hasFlag) {
+        $riskTier = 'low';
+    } elseif ($score >= 50) {
+        $riskTier = 'medium';
+    } else {
+        $riskTier = 'high';
+    }
+
+    $stepIndex = match ($stage) {
+        'intake_submitted' => 1,
+        'due_diligence', 'provisional_filing' => 2,
+        'provisional_active', 'audit_review' => 3,
+        'full_accredited' => 4,
+        default => 1,
+    };
+
+    $provisionalReady = !$hasFail && $stage !== 'rejected' && $score >= 60;
+
+    return [
+        'required_total' => $reqTotal,
+        'required_uploaded' => $reqUploaded,
+        'required_verified' => $reqVerified,
+        'revision_requested_count' => $revCount,
+        'effective_docs_status' => $effectiveDocsStatus,
+        'dd_score' => $score,
+        'dd_risk_tier' => $riskTier,
+        'has_fail' => $hasFail,
+        'has_flag' => $hasFlag,
+        'provisional_ready' => $provisionalReady,
+        'step_index' => $stepIndex,
+    ];
+}
+
+/**
+ * Validate, encrypt (SSSIQCV1 AES-256-GCM + HKDF-SHA512), and store a principal onboarding
+ * document strictly outside public_html (UPLOAD_DIR).
+ *
+ * @param array<string, mixed> $fileInfo Entry from $_FILES
+ * @param array<string, mixed> $config
+ * @return array{stored_filename: string, mime_type: string, file_bytes: int, original_label: string}
+ */
+function mc_store_encrypted_principal_doc(array $fileInfo, string $appCode, string $docType, array $config): array
+{
+    $uploadErr = (int) ($fileInfo['error'] ?? UPLOAD_ERR_NO_FILE);
+    if ($uploadErr !== UPLOAD_ERR_OK) {
+        throw new InvalidArgumentException('Document upload failed. Please attach a valid PDF, JPG, or PNG under 5MB.');
+    }
+
+    $tmpPath = (string) ($fileInfo['tmp_name'] ?? '');
+    $fileSize = (int) ($fileInfo['size'] ?? 0);
+    $maxBytes = (int) ($config['MAX_UPLOAD_BYTES'] ?? (5 * 1024 * 1024));
+
+    if ($tmpPath === '' || (!is_uploaded_file($tmpPath) && PHP_SAPI !== 'cli')) {
+        throw new InvalidArgumentException('Invalid file upload request.');
+    }
+    if (!is_file($tmpPath) || !is_readable($tmpPath)) {
+        throw new InvalidArgumentException('Uploaded file could not be read.');
+    }
+    if ($fileSize <= 0 || $fileSize > $maxBytes) {
+        throw new InvalidArgumentException('Document exceeds the 5MB maximum file size limit.');
+    }
+
+    $origName = (string) ($fileInfo['name'] ?? 'document.pdf');
+    $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
+    $allowedExts = ['pdf', 'jpg', 'jpeg', 'png'];
+    if (!in_array($ext, $allowedExts, true)) {
+        throw new InvalidArgumentException('Only PDF, JPG, and PNG onboarding documents are accepted.');
+    }
+
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $detectedMime = $finfo !== false ? (string) finfo_file($finfo, $tmpPath) : '';
+    if ($finfo !== false) {
+        finfo_close($finfo);
+    }
+
+    $allowedMimeMap = [
+        'application/pdf' => ['pdf'],
+        'image/jpeg' => ['jpg', 'jpeg'],
+        'image/png' => ['png'],
+    ];
+    if (!isset($allowedMimeMap[$detectedMime]) || !in_array($ext, $allowedMimeMap[$detectedMime], true)) {
+        throw new InvalidArgumentException('File contents do not match an approved PDF, JPG, or PNG format.');
+    }
+
+    $rawBytes = file_get_contents($tmpPath);
+    if (!is_string($rawBytes) || $rawBytes === '') {
+        throw new RuntimeException('Unable to read uploaded document bytes.');
+    }
+
+    $uploadDir = rtrim((string) ($config['UPLOAD_DIR'] ?? ''), '/\\');
+    if ($uploadDir === '') {
+        throw new RuntimeException('UPLOAD_DIR is not configured.');
+    }
+    if (!is_dir($uploadDir)) {
+        @mkdir($uploadDir, 0750, true);
+    }
+    $htaccessPath = $uploadDir . DIRECTORY_SEPARATOR . '.htaccess';
+    if (!is_file($htaccessPath)) {
+        @file_put_contents($htaccessPath, "Order allow,deny\nDeny from all\nRequire all denied\n");
+    }
+
+    $encryptActive = sssi_has_active_data_key($config);
+    $payloadBytes = $encryptActive
+        ? sssi_encrypt_file_gcm($rawBytes, 'principal_doc:' . $appCode . ':' . $docType, $config)
+        : $rawBytes;
+    $storedName = 'prn_' . bin2hex(random_bytes(16)) . '.' . $ext . ($encryptActive ? '.enc' : '');
+    $destPath = $uploadDir . DIRECTORY_SEPARATOR . $storedName;
+
+    if (file_put_contents($destPath, $payloadBytes, LOCK_EX) === false) {
+        throw new RuntimeException('Failed to write encrypted document to outside-webroot vault.');
+    }
+    @chmod($destPath, 0640);
+
+    $safeLabel = sssi_sanitize_text(pathinfo($origName, PATHINFO_BASENAME), 150);
+    if ($safeLabel === '') {
+        $safeLabel = $docType . '.' . $ext;
+    }
+
+    return [
+        'stored_filename' => $storedName,
+        'mime_type' => $detectedMime,
+        'file_bytes' => strlen($rawBytes),
+        'original_label' => $safeLabel,
+    ];
+}
+
+function mc_count_pending_principals(PDO $pdo): int
+{
+    try {
+        $stmt = $pdo->query("SELECT COUNT(*) FROM principal_applications WHERE track_stage IN ('intake_submitted','due_diligence')");
+        return (int) $stmt->fetchColumn();
+    } catch (Throwable) {
+        return 0;
+    }
+}
+
+

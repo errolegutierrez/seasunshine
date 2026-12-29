@@ -29,8 +29,10 @@ echo "    PASS: 0 prohibited terms found"
 echo "==> [3/7] Verifying robots.txt & Mission Control .htaccess gates"
 grep -q "Disallow: /mission-control/" public/robots.txt
 grep -q "Disallow: /shortlist/" public/robots.txt
+grep -q "Disallow: /principal-portal/" public/robots.txt
 grep -q "noindex, nofollow" cpanel-backend/mission-control/.htaccess
 grep -q "noindex, nofollow" cpanel-backend/shortlist/.htaccess
+grep -q "noindex, nofollow" cpanel-backend/principal-portal/.htaccess
 echo "    PASS: robots.txt and noindex .htaccess rules verified"
 
 echo "==> [4/7] Building static Astro bundle (output: static)"
@@ -66,16 +68,18 @@ done
 echo "    PASS: All 12 canonical public routes verified"
 
 echo "==> [6/7] Staging static bundle + Phase 1 & 2 PHP backend (excluding secrets)"
-mkdir -p "$STAGE_DIR/api" "$STAGE_DIR/scripts" "$STAGE_DIR/database" "$STAGE_DIR/mission-control" "$STAGE_DIR/shortlist"
+mkdir -p "$STAGE_DIR/api" "$STAGE_DIR/scripts" "$STAGE_DIR/database" "$STAGE_DIR/mission-control" "$STAGE_DIR/shortlist" "$STAGE_DIR/principal-portal"
 cp -R dist/. "$STAGE_DIR/"
 cp cpanel-backend/.htaccess "$STAGE_DIR/.htaccess"
 cp cpanel-backend/api/*.php "$STAGE_DIR/api/"
 cp cpanel-backend/scripts/*.php "$STAGE_DIR/scripts/"
 cp cpanel-backend/database/schema.sql "$STAGE_DIR/database/"
+cp cpanel-backend/database/migration_principal_onboarding.sql "$STAGE_DIR/database/"
 cp cpanel-backend/database/seed_admin.php "$STAGE_DIR/database/"
 cp cpanel-backend/database/.htaccess "$STAGE_DIR/database/.htaccess"
 cp -R cpanel-backend/mission-control/. "$STAGE_DIR/mission-control/"
 cp -R cpanel-backend/shortlist/. "$STAGE_DIR/shortlist/"
+cp -R cpanel-backend/principal-portal/. "$STAGE_DIR/principal-portal/"
 
 # Remove any accidental artifacts, hidden junk, or secret files
 find "$STAGE_DIR" -name ".DS_Store" -delete

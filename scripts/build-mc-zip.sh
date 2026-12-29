@@ -51,6 +51,7 @@ Options -Indexes
 EOF
 
 cp cpanel-backend/database/schema.sql "$STAGE_DIR/database/"
+cp cpanel-backend/database/migration_principal_onboarding.sql "$STAGE_DIR/database/"
 cp cpanel-backend/database/seed_admin.php "$STAGE_DIR/database/"
 cp cpanel-backend/database/.htaccess "$STAGE_DIR/database/.htaccess"
 
