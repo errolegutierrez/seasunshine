@@ -71,9 +71,17 @@ function mc_render_header(
             'badge' => null,
         ],
         [
+            'id' => 'principals',
+            'href' => 'principals.php',
+            'label' => 'Principal Onboarding',
+            'sub' => 'Due Diligence & DMW Track',
+            'allowed' => $can('rfq.view_match') || $can('compliance.manage'),
+            'badge' => (($pCount = mc_count_pending_principals(sssi_db())) > 0) ? $pCount : null,
+        ],
+        [
             'id' => 'cms',
             'href' => 'cms.php',
-            'label' => 'Insights CMS',
+            'label' => 'News & Updates',
             'sub' => 'Articles & Briefs',
             'allowed' => $can('cms.publish'),
             'badge' => null,
@@ -124,7 +132,7 @@ function mc_render_header(
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/mc.css" />
+  <link rel="stylesheet" href="assets/mc.css?v=<?= (int) @filemtime(__DIR__ . '/assets/mc.css') ?>" />
 </head>
 <body>
   <div id="mc-sidebar-backdrop" class="mc-backdrop" onclick="mcToggleSidebar(false)"></div>
@@ -259,8 +267,20 @@ function mc_render_footer(): void
       const sb = document.getElementById('mc-sidebar');
       const bd = document.getElementById('mc-sidebar-backdrop');
       if (!sb || !bd) return;
-      sb.classList.toggle('is-open', !!open);
-      bd.classList.toggle('is-open', !!open);
+      const isOpen = !!open;
+      sb.classList.toggle('is-open', isOpen);
+      bd.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('mc-scroll-lock', isOpen);
+    }
+
+    const mcDesktopMq = window.matchMedia('(min-width: 1025px)');
+    const mcHandleDesktopResize = (e) => {
+      if (e.matches) mcToggleSidebar(false);
+    };
+    if (mcDesktopMq.addEventListener) {
+      mcDesktopMq.addEventListener('change', mcHandleDesktopResize);
+    } else if (mcDesktopMq.addListener) {
+      mcDesktopMq.addListener(mcHandleDesktopResize);
     }
 
     function mcUpdateClocks() {
@@ -343,6 +363,7 @@ function mc_render_footer(): void
         e.preventDefault();
         mcOpenCommandPalette();
       } else if (e.key === 'Escape') {
+        mcToggleSidebar(false);
         mcCloseModal();
         mcCloseDrawer();
       }

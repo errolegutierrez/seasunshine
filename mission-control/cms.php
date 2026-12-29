@@ -12,7 +12,7 @@ $pendingOpsCount = in_array('intake.review_approve', $perms, true) ? mc_count_pe
 
 $posts = $pdo->query('SELECT * FROM cms_posts ORDER BY updated_at DESC, id DESC')->fetchAll();
 
-mc_render_header($user, 'cms', 'Insights CMS', $pendingOpsCount);
+mc_render_header($user, 'cms', 'News & Updates', $pendingOpsCount);
 ?>
 <link rel="stylesheet" href="assets/quill/quill.snow.css" />
 <script src="assets/quill/quill.min.js"></script>
@@ -60,7 +60,7 @@ mc_render_header($user, 'cms', 'Insights CMS', $pendingOpsCount);
         </div>
         <div>
           <label class="mc-label" for="cms-summary">Short Summary *</label>
-          <input id="cms-summary" class="mc-input" placeholder="Concise overview shown on /insights/ card..." />
+          <input id="cms-summary" class="mc-input" placeholder="Concise overview shown on News &amp; Updates (/insights/)..." />
         </div>
         <div>
           <label class="mc-label" for="cms-video">Official SSSI Video URL</label>
@@ -94,7 +94,7 @@ const CMS_STATE = {
 
 const quill = new Quill('#quill-host', {
   theme: 'snow',
-  placeholder: 'Compose MARINA circular guidance or principal briefing...'
+  placeholder: 'Compose News & Updates article or regulatory briefing...'
 });
 
 function renderCmsList() {
@@ -237,7 +237,7 @@ async function saveCms(status) {
   CMS_STATE.selectedId = Number(data.post.id);
   renderCmsList();
   loadSelectedPostIntoForm();
-  mcShowToast(status === 'published' ? 'Published live to /insights/!' : 'Saved brief as draft.');
+  mcShowToast(status === 'published' ? 'Published live to News & Updates!' : 'Saved article as draft.');
 }
 
 async function deleteCmsPost() {

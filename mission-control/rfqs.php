@@ -186,7 +186,10 @@ function renderMatcherPanel(rfq) {
         <span class="font-mono-data" style="font-size:11px;font-weight:700;color:var(--crimson);">${mcEscapeHtml(rfq.rfq_code)} &bull; ${mcEscapeHtml(rfq.vessel_class)}</span>
         <h2 style="margin:2px 0 0;font-size:16px;">${mcEscapeHtml(rfq.company_name)}</h2>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        ${rfq.principal_application_id
+          ? `<a href="principals.php?id=${rfq.principal_application_id}" class="mc-btn mc-btn-sm">View Onboarding Dossier &rarr;</a>`
+          : `<button type="button" class="mc-btn mc-btn-sm" onclick="startPrincipalOnboarding(${rfq.id})">Start Principal Onboarding</button>`}
         <select onchange="updateRfqStatus(${rfq.id}, this.value)" class="mc-select" style="width:auto;">
           ${['new','shortlisted','contacted','closed'].map((st) => `<option value="${st}" ${rfq.status === st ? 'selected' : ''}>${st.toUpperCase()}</option>`).join('')}
         </select>
@@ -709,6 +712,41 @@ async function submitNewRfq() {
   const data = await res.json();
   if (!res.ok || !data.ok) { mcShowToast(data.error || 'Unable to create RFQ.', 'error'); return; }
   window.location.href = `rfqs.php?rfq_id=${data.rfq_id}`;
+}
+
+async function startPrincipalOnboarding(rfqId) {
+  const res = await fetch('api/principals.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ csrf_token: window.MC_CSRF, action: 'create_invite', rfq_id: rfqId })
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) { mcShowToast(data.error || 'Could not start principal onboarding.', 'error'); return; }
+  const rfq = RFQ_STATE.rfqs.find((r) => Number(r.id) === Number(rfqId));
+  if (rfq && data.principal) {
+    rfq.principal_application_id = data.principal.id;
+    renderMatcherPanel(rfq);
+  }
+  if (data.already_linked) {
+    window.location.href = `principals.php?id=${data.principal.id}`;
+    return;
+  }
+  const url = data.portal_url || '';
+  await navigator.clipboard?.writeText(url).catch(() => {});
+  mcOpenModal(`
+    <div class="mc-card-head">
+      <h3>Principal Onboarding Link Created</h3>
+      <button type="button" class="mc-btn mc-btn-sm" onclick="mcCloseModal()">&times;</button>
+    </div>
+    <div style="padding:18px;font-size:12px;">
+      <p style="margin:0 0 10px;color:var(--muted);">Share this private 30-day onboarding link with the Ship Principal so they can upload SPA, Manning Agreement, Registry, Safe Manning, Wage Scale, and MLC certificates:</p>
+      <div class="font-mono-data" style="padding:10px;border:1px solid var(--hairline);border-radius:8px;background:var(--canvas);word-break:break-all;margin-bottom:12px;">${mcEscapeHtml(url)}</div>
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <a href="principals.php?id=${data.principal.id}" class="mc-btn">Open Due Diligence Dossier &rarr;</a>
+        <button type="button" class="mc-btn mc-btn-primary" onclick="navigator.clipboard?.writeText(${JSON.stringify(url)});mcShowToast('Copied!')">Copy Link</button>
+      </div>
+    </div>
+  `, '580px');
 }
 
 if (RFQ_STATE.selectedId > 0) {

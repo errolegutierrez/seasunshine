@@ -133,6 +133,22 @@ if ($action === 'update') {
         ':id' => $id,
     ]);
 
+    // Sync linked principal onboarding track_stage when DMW tracker stage updates
+    $pStageMap = [
+        'filing' => 'provisional_filing',
+        'provisional_active' => 'provisional_active',
+        'audit_review' => 'audit_review',
+        'full_accredited' => 'full_accredited',
+    ];
+    if (isset($pStageMap[$stage])) {
+        try {
+            $pdo->prepare('UPDATE principal_applications SET track_stage = :ps WHERE dmw_accreditation_id = :dmw_id')
+                ->execute([':ps' => $pStageMap[$stage], ':dmw_id' => $id]);
+        } catch (Throwable) {
+            // Safe ignore if principal_applications migration is pending
+        }
+    }
+
     mc_audit_log($pdo, 'DMW_TRACKER_UPDATE', (string) ($principal !== '' ? $principal : $existing['principal_name']), "Stage={$stage}, Deadline={$deadline}", (int) $user['id'], (string) $user['name']);
     $stmt->execute([':id' => $id]);
     sssi_json_response(200, ['ok' => true, 'accreditation' => mc_format_dmw_row((array) $stmt->fetch())]);
