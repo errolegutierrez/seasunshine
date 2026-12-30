@@ -133,6 +133,39 @@ function mc_slugify_post(string $title): string
     return $slug !== '' ? substr($slug, 0, 120) : ('brief-' . bin2hex(random_bytes(3)));
 }
 
+function mc_generate_cms_reference_code(PDO $pdo, string $audience, ?string $createdAt = null): string
+{
+    $prefix = match ($audience) {
+        'For Principals' => 'PRIN',
+        'For Seafarers' => 'SEAF',
+        default => 'NEWS',
+    };
+
+    try {
+        $tz = new DateTimeZone('Asia/Manila');
+        if ($createdAt !== null && trim($createdAt) !== '') {
+            $dt = new DateTimeImmutable($createdAt, new DateTimeZone('UTC'));
+            $stamp = $dt->setTimezone($tz)->format('Ymd');
+        } else {
+            $stamp = (new DateTimeImmutable('now', $tz))->format('Ymd');
+        }
+    } catch (Throwable) {
+        $stamp = gmdate('Ymd');
+    }
+
+    $checkStmt = $pdo->prepare('SELECT 1 FROM cms_posts WHERE circular_code = :code LIMIT 1');
+    for ($i = 0; $i < 10; $i++) {
+        $suffix = str_pad((string) random_int(0, 999), 3, '0', STR_PAD_LEFT);
+        $candidate = sprintf('%s-%s-%s', $prefix, $stamp, $suffix);
+        $checkStmt->execute([':code' => $candidate]);
+        if ($checkStmt->fetchColumn() === false) {
+            return $candidate;
+        }
+    }
+
+    return sprintf('%s-%s-%03d', $prefix, $stamp, random_int(0, 999));
+}
+
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 
 if ($method === 'GET') {
@@ -169,21 +202,21 @@ if ($action === 'delete') {
 }
 
 $title = sssi_sanitize_text($input['title'] ?? '', 220);
-$audience = trim((string) ($input['audience'] ?? 'For Seafarers'));
+$audience = trim((string) ($input['audience'] ?? 'All'));
 $circularCode = sssi_sanitize_text($input['circular_code'] ?? '', 80);
 $summary = sssi_sanitize_text($input['summary'] ?? '', 500);
 $videoUrl = sssi_sanitize_text($input['video_url'] ?? '', 255);
 $rawBody = (string) ($input['body_html'] ?? '');
 $status = trim((string) ($input['status'] ?? 'draft'));
 
-if (!in_array($audience, ['For Principals', 'For Seafarers'], true)) {
-    sssi_json_response(422, ['ok' => false, 'error' => 'Audience must be For Principals or For Seafarers.']);
+if (!in_array($audience, ['All', 'For Principals', 'For Seafarers'], true)) {
+    sssi_json_response(422, ['ok' => false, 'error' => 'Audience must be All, For Principals, or For Seafarers.']);
 }
 if (!in_array($status, ['draft', 'published'], true)) {
     $status = 'draft';
 }
-if ($title === '' || $circularCode === '' || $summary === '') {
-    sssi_json_response(422, ['ok' => false, 'error' => 'Title, Circular Code, and Summary are required.']);
+if ($title === '') {
+    sssi_json_response(422, ['ok' => false, 'error' => 'Headline is required.']);
 }
 if (mc_contains_prohibited_fleet_term($title . ' ' . $circularCode . ' ' . $summary . ' ' . $rawBody)) {
     sssi_json_response(422, ['ok' => false, 'error' => 'Fleet policy block: prohibited term detected in CMS brief.']);
@@ -198,39 +231,49 @@ if (!mc_is_official_sssi_video_url($videoUrl)) {
 $cleanHtml = mc_sanitize_cms_html($rawBody);
 $nowUtc = gmdate('Y-m-d H:i:s');
 
-if ($postId > 0) {
-    $stmt = $pdo->prepare('SELECT id, slug, published_at FROM cms_posts WHERE id = :id LIMIT 1');
-    $stmt->execute([':id' => $postId]);
-    $existing = $stmt->fetch();
-    if (!is_array($existing)) {
-        sssi_json_response(404, ['ok' => false, 'error' => 'CMS post not found.']);
+$writePost = static function () use ($pdo, $postId, $status, $nowUtc, $title, $audience, &$circularCode, $summary, $cleanHtml, $videoUrl, $user): int {
+    if ($postId > 0) {
+        $stmt = $pdo->prepare('SELECT id, slug, published_at, created_at FROM cms_posts WHERE id = :id LIMIT 1');
+        $stmt->execute([':id' => $postId]);
+        $existing = $stmt->fetch();
+        if (!is_array($existing)) {
+            sssi_json_response(404, ['ok' => false, 'error' => 'CMS post not found.']);
+        }
+
+        if ($circularCode === '') {
+            $circularCode = mc_generate_cms_reference_code($pdo, $audience, (string) ($existing['created_at'] ?? ''));
+        }
+
+        $publishedAt = $status === 'published'
+            ? ($existing['published_at'] ?: $nowUtc)
+            : $existing['published_at'];
+
+        $upd = $pdo->prepare(
+            'UPDATE cms_posts
+             SET title = :title, audience = :audience, circular_code = :circular_code,
+                 summary = :summary, body_html = :body_html, video_url = :video_url,
+                 status = :status, author_id = :author_id, published_at = :published_at
+             WHERE id = :id'
+        );
+        $upd->execute([
+            ':title' => $title,
+            ':audience' => $audience,
+            ':circular_code' => $circularCode,
+            ':summary' => $summary,
+            ':body_html' => $cleanHtml,
+            ':video_url' => $videoUrl !== '' ? $videoUrl : null,
+            ':status' => $status,
+            ':author_id' => (int) $user['id'],
+            ':published_at' => $publishedAt,
+            ':id' => $postId,
+        ]);
+        return $postId;
     }
 
-    $publishedAt = $status === 'published'
-        ? ($existing['published_at'] ?: $nowUtc)
-        : $existing['published_at'];
+    if ($circularCode === '') {
+        $circularCode = mc_generate_cms_reference_code($pdo, $audience, null);
+    }
 
-    $upd = $pdo->prepare(
-        'UPDATE cms_posts
-         SET title = :title, audience = :audience, circular_code = :circular_code,
-             summary = :summary, body_html = :body_html, video_url = :video_url,
-             status = :status, author_id = :author_id, published_at = :published_at
-         WHERE id = :id'
-    );
-    $upd->execute([
-        ':title' => $title,
-        ':audience' => $audience,
-        ':circular_code' => $circularCode,
-        ':summary' => $summary,
-        ':body_html' => $cleanHtml,
-        ':video_url' => $videoUrl !== '' ? $videoUrl : null,
-        ':status' => $status,
-        ':author_id' => (int) $user['id'],
-        ':published_at' => $publishedAt,
-        ':id' => $postId,
-    ]);
-    $targetId = $postId;
-} else {
     $baseSlug = mc_slugify_post($title);
     $slug = $baseSlug;
     $checkSlug = $pdo->prepare('SELECT 1 FROM cms_posts WHERE slug = :slug LIMIT 1');
@@ -260,7 +303,33 @@ if ($postId > 0) {
         ':published_at' => $status === 'published' ? $nowUtc : null,
         ':created_at' => $nowUtc,
     ]);
-    $targetId = (int) $pdo->lastInsertId();
+    return (int) $pdo->lastInsertId();
+};
+
+try {
+    $targetId = $writePost();
+} catch (PDOException $e) {
+    $errInfo = $e->errorInfo;
+    $sqlState = (string) ($errInfo[0] ?? $e->getCode());
+    $driverCode = (int) ($errInfo[1] ?? 0);
+    $isEnumTruncation = $audience === 'All' && (
+        $sqlState === '01000'
+        || $driverCode === 1265
+        || stripos($e->getMessage(), 'Data truncated') !== false
+        || stripos($e->getMessage(), 'audience') !== false
+    );
+    if (!$isEnumTruncation) {
+        throw $e;
+    }
+    try {
+        $pdo->exec("ALTER TABLE `cms_posts` MODIFY COLUMN `audience` ENUM('All','For Principals','For Seafarers') NOT NULL");
+    } catch (Throwable $alterErr) {
+        sssi_json_response(500, [
+            'ok' => false,
+            'error' => 'Database schema update required for audience "All". Please run database/migration_cms_audience_all.sql.',
+        ]);
+    }
+    $targetId = $writePost();
 }
 
 mc_audit_log(
