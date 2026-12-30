@@ -181,12 +181,8 @@ mc_render_header($user, 'cms', 'News & Blog CMS', $pendingOpsCount);
           </div>
         </div>
 
-        <!-- Row 2: Author Byline | Publish / Schedule Date | Featured -->
-        <div class="cms-meta-row-3" style="align-items:end;">
-          <div>
-            <label class="mc-label" for="cms-author">Author Byline</label>
-            <input id="cms-author" class="mc-input" placeholder="Manila Editorial Desk" oninput="markCmsDirty()" />
-          </div>
+        <!-- Row 2: Publish / Schedule Date | Featured -->
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;">
           <div>
             <label class="mc-label" for="cms-publish-date">Publish / Schedule (Manila PHT)</label>
             <input id="cms-publish-date" type="datetime-local" class="mc-input font-mono-data" onchange="markCmsDirty()" />
@@ -657,7 +653,6 @@ function loadSelectedPostIntoForm() {
     document.getElementById('cms-category').value = 'News';
     document.getElementById('cms-audience').value = 'All';
     document.getElementById('cms-code').value = generateCmsReferenceCode('All');
-    document.getElementById('cms-author').value = CMS_DEFAULT_AUTHOR;
     document.getElementById('cms-publish-date').value = '';
     document.getElementById('cms-featured').checked = false;
     document.getElementById('cms-cover-alt').value = '';
@@ -688,7 +683,6 @@ function loadSelectedPostIntoForm() {
     document.getElementById('cms-category').value = post.category || 'News';
     document.getElementById('cms-audience').value = post.audience || 'All';
     document.getElementById('cms-code').value = post.circular_code || generateCmsReferenceCode(post.audience || 'All', post.created_at);
-    document.getElementById('cms-author').value = post.author_name || CMS_DEFAULT_AUTHOR;
     document.getElementById('cms-publish-date').value = post.published_at_manila || '';
     document.getElementById('cms-featured').checked = Number(post.is_featured) === 1;
     document.getElementById('cms-cover-alt').value = post.cover_image_alt || '';
@@ -765,7 +759,6 @@ function renderCmsPreviewContent() {
   const cat = document.getElementById('cms-category').value || 'News';
   const aud = document.getElementById('cms-audience').value || 'All';
   const code = document.getElementById('cms-code').value.trim() || 'NEWS-REF';
-  const author = document.getElementById('cms-author').value.trim() || CMS_DEFAULT_AUTHOR;
   const featured = document.getElementById('cms-featured').checked;
   const summary = document.getElementById('cms-summary').value.trim();
   const excerpt = summary || String(quill.root.innerText || '').trim().slice(0, 190);
@@ -833,7 +826,7 @@ function renderCmsPreviewContent() {
         ${featured ? '<span class="mc-badge mc-badge-red">★ Featured</span>' : ''}
       </div>
       <h2 style="margin:0 0 8px;font-size:24px;line-height:1.22;">${mcEscapeHtml(title)}</h2>
-      <div class="font-mono-data" style="font-size:11px;color:var(--subtle);margin-bottom:14px;">By ${mcEscapeHtml(author)} &bull; ${readingMinutes} min read</div>
+      <div class="font-mono-data" style="font-size:11px;color:var(--subtle);margin-bottom:14px;">${readingMinutes} min read</div>
       ${coverSrc ? `<img src="${mcEscapeHtml(coverSrc)}" alt="" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;border:1px solid var(--hairline);margin-bottom:16px;" />` : ''}
       ${summary ? `<p style="border-left:3px solid var(--crimson);padding:8px 14px;background:var(--canvas);color:var(--muted);font-size:14px;border-radius:0 8px 8px 0;margin:0 0 16px;">${mcEscapeHtml(summary)}</p>` : ''}
       <div class="cms-prose-pv" style="border-top:1px solid var(--hairline);padding-top:14px;">${quill.root.innerHTML}</div>
@@ -913,7 +906,6 @@ async function saveCms(status) {
       category: document.getElementById('cms-category').value,
       audience: audienceVal,
       circular_code: codeVal,
-      author_name: document.getElementById('cms-author').value.trim(),
       published_at: pubDateVal,
       is_featured: document.getElementById('cms-featured').checked,
       tags: CMS_STATE.tags,
