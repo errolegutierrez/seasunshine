@@ -866,4 +866,240 @@ function mc_count_pending_principals(PDO $pdo): int
     }
 }
 
+// ============================================================================
+// Lightweight Blogging CMS Engine Helpers
+// ============================================================================
+
+const MC_CMS_CATEGORIES = [
+    'News',
+    'Update',
+    'Compliance',
+    'Regulation',
+    'Story',
+];
+
+const MC_CMS_STATUSES = [
+    'draft',
+    'scheduled',
+    'published',
+    'archived',
+];
+
+const MC_CMS_SUGGESTED_TAGS = [
+    'DMW',
+    'MARINA',
+    'ISO 9001',
+    'RA 12021',
+    'STCW',
+    'MLC 2006',
+    'Dry Cargo',
+    'Offshore',
+    'Cruise & Yacht',
+    'Cadetship',
+    'Crew Welfare',
+    'Fleet Operations',
+    'Principal Advisory',
+    'Seafarer Guide',
+];
+
+function mc_slugify_tag(string $label): string
+{
+    $clean = strtolower(trim($label));
+    $clean = ltrim($clean, '#');
+    $clean = preg_replace('/[^a-z0-9]+/', '-', $clean) ?? '';
+    $clean = trim($clean, '-');
+    return substr($clean, 0, 40);
+}
+
+/**
+ * Normalize raw CMS tags (array or comma-separated string) into deduplicated
+ * display labels, normalized slugs, JSON array, and comma-wrapped search index.
+ *
+ * @return array{labels: list<string>, slugs: list<string>, tags_json: string, tags_search: string}
+ */
+function mc_normalize_cms_tags(mixed $rawTags): array
+{
+    $items = [];
+    if (is_array($rawTags)) {
+        foreach ($rawTags as $entry) {
+            if (is_string($entry) || is_numeric($entry)) {
+                $items[] = (string) $entry;
+            }
+        }
+    } elseif (is_string($rawTags)) {
+        $items = explode(',', $rawTags);
+    }
+
+    $labels = [];
+    $slugs = [];
+    $seen = [];
+
+    foreach ($items as $raw) {
+        $label = ltrim(sssi_sanitize_text($raw, 40), '#');
+        $label = trim(preg_replace('/\s+/', ' ', $label) ?? '');
+        if ($label === '') {
+            continue;
+        }
+        if (mc_contains_prohibited_fleet_term($label)) {
+            throw new InvalidArgumentException('Fleet policy block: prohibited term detected in tag "' . $label . '".');
+        }
+        $slug = mc_slugify_tag($label);
+        if ($slug === '' || isset($seen[$slug])) {
+            continue;
+        }
+        $seen[$slug] = true;
+        $labels[] = $label;
+        $slugs[] = $slug;
+        if (count($labels) >= 10) {
+            break;
+        }
+    }
+
+    return [
+        'labels' => $labels,
+        'slugs' => $slugs,
+        'tags_json' => (string) json_encode($labels, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+        'tags_search' => $slugs !== [] ? (',' . implode(',', $slugs) . ',') : '',
+    ];
+}
+
+/**
+ * Parse stored tags_json into array of { slug, label } entries.
+ *
+ * @return list<array{slug: string, label: string}>
+ */
+function mc_parse_cms_tags_json(?string $tagsJson): array
+{
+    if ($tagsJson === null || trim($tagsJson) === '') {
+        return [];
+    }
+    $decoded = json_decode($tagsJson, true);
+    if (!is_array($decoded)) {
+        return [];
+    }
+    $out = [];
+    $seen = [];
+    foreach ($decoded as $item) {
+        if (!is_string($item)) {
+            continue;
+        }
+        $label = trim($item);
+        $slug = mc_slugify_tag($label);
+        if ($label === '' || $slug === '' || isset($seen[$slug])) {
+            continue;
+        }
+        $seen[$slug] = true;
+        $out[] = ['slug' => $slug, 'label' => $label];
+    }
+    return $out;
+}
+
+function mc_calculate_reading_time(string $html): int
+{
+    $spaced = preg_replace('/<\/(p|div|li|h[1-6]|blockquote|br)>/i', ' ', $html) ?? $html;
+    $plain = html_entity_decode(strip_tags($spaced), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $plain = trim(preg_replace('/\x{00A0}|\s+/u', ' ', $plain) ?? '');
+    if ($plain === '') {
+        return 1;
+    }
+    $words = count(preg_split('/\s+/u', $plain, -1, PREG_SPLIT_NO_EMPTY) ?: []);
+    return max(1, (int) ceil($words / 200));
+}
+
+function mc_is_valid_cms_cover_url(string $url): bool
+{
+    $trimmed = trim($url);
+    if ($trimmed === '') {
+        return true;
+    }
+    return preg_match('/^\/api\/cms-media\.php\?f=[a-f0-9]{32}\.(jpg|jpeg|png|webp)$/', $trimmed) === 1;
+}
+
+/**
+ * Idempotently ensure the cms_posts table contains all Lightweight Blogging CMS columns
+ * and indexes. Uses SHOW COLUMNS / SHOW INDEX for full MySQL 8 & MariaDB compatibility.
+ */
+function mc_ensure_cms_blog_schema(PDO $pdo): void
+{
+    static $ensured = false;
+    if ($ensured) {
+        return;
+    }
+
+    try {
+        $colRows = $pdo->query('SHOW COLUMNS FROM `cms_posts`')->fetchAll();
+    } catch (Throwable) {
+        return;
+    }
+
+    $existingCols = [];
+    foreach ($colRows as $row) {
+        $field = strtolower((string) ($row['Field'] ?? ''));
+        if ($field !== '') {
+            $existingCols[$field] = $row;
+        }
+    }
+
+    $alters = [];
+
+    if (isset($existingCols['audience'])) {
+        $type = strtolower((string) ($existingCols['audience']['Type'] ?? ''));
+        if (!str_contains($type, "'all'")) {
+            $alters[] = "MODIFY COLUMN `audience` ENUM('All','For Principals','For Seafarers') NOT NULL";
+        }
+    }
+    if (isset($existingCols['status'])) {
+        $type = strtolower((string) ($existingCols['status']['Type'] ?? ''));
+        if (!str_contains($type, "'scheduled'") || !str_contains($type, "'archived'")) {
+            $alters[] = "MODIFY COLUMN `status` ENUM('draft','scheduled','published','archived') NOT NULL DEFAULT 'draft'";
+        }
+    }
+
+    $addMap = [
+        'category' => "ADD COLUMN `category` VARCHAR(48) NOT NULL DEFAULT 'News' AFTER `title`",
+        'tags_json' => "ADD COLUMN `tags_json` TEXT DEFAULT NULL AFTER `circular_code`",
+        'tags_search' => "ADD COLUMN `tags_search` VARCHAR(500) NOT NULL DEFAULT '' AFTER `tags_json`",
+        'author_name' => "ADD COLUMN `author_name` VARCHAR(120) DEFAULT NULL AFTER `tags_search`",
+        'cover_image_url' => "ADD COLUMN `cover_image_url` VARCHAR(255) DEFAULT NULL AFTER `author_name`",
+        'cover_image_alt' => "ADD COLUMN `cover_image_alt` VARCHAR(200) DEFAULT NULL AFTER `cover_image_url`",
+        'is_featured' => "ADD COLUMN `is_featured` TINYINT(1) NOT NULL DEFAULT 0 AFTER `cover_image_alt`",
+        'reading_time_min' => "ADD COLUMN `reading_time_min` TINYINT UNSIGNED NOT NULL DEFAULT 1 AFTER `is_featured`",
+        'meta_description' => "ADD COLUMN `meta_description` VARCHAR(300) DEFAULT NULL AFTER `reading_time_min`",
+    ];
+    foreach ($addMap as $col => $ddl) {
+        if (!isset($existingCols[$col])) {
+            $alters[] = $ddl;
+        }
+    }
+
+    if ($alters !== []) {
+        $pdo->exec('ALTER TABLE `cms_posts` ' . implode(', ', $alters));
+    }
+
+    try {
+        $idxRows = $pdo->query('SHOW INDEX FROM `cms_posts`')->fetchAll();
+        $existingIdx = [];
+        foreach ($idxRows as $row) {
+            $k = strtolower((string) ($row['Key_name'] ?? ''));
+            if ($k !== '') {
+                $existingIdx[$k] = true;
+            }
+        }
+        $idxAlters = [];
+        if (!isset($existingIdx['idx_cms_feed'])) {
+            $idxAlters[] = 'ADD KEY `idx_cms_feed` (`status`, `is_featured`, `published_at`)';
+        }
+        if (!isset($existingIdx['idx_cms_category'])) {
+            $idxAlters[] = 'ADD KEY `idx_cms_category` (`category`, `status`)';
+        }
+        if ($idxAlters !== []) {
+            $pdo->exec('ALTER TABLE `cms_posts` ' . implode(', ', $idxAlters));
+        }
+    } catch (Throwable) {
+        // Non-fatal if index already exists or host limits ALTER INDEX
+    }
+
+    $ensured = true;
+}
+
 

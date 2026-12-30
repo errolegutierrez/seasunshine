@@ -212,18 +212,27 @@ CREATE TABLE IF NOT EXISTS `dmw_accreditations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------------------
--- 8. Light CMS Posts (MARINA & DMW Hub)
+-- 8. Lightweight Blogging CMS Posts (News, Updates, Compliance, Regulations & Stories)
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `cms_posts` (
   `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `slug` VARCHAR(160) NOT NULL,
   `title` VARCHAR(220) NOT NULL,
+  `category` VARCHAR(48) NOT NULL DEFAULT 'News',
   `audience` ENUM('All','For Principals','For Seafarers') NOT NULL,
   `circular_code` VARCHAR(80) NOT NULL,
+  `tags_json` TEXT DEFAULT NULL,
+  `tags_search` VARCHAR(500) NOT NULL DEFAULT '',
+  `author_name` VARCHAR(120) DEFAULT NULL,
+  `cover_image_url` VARCHAR(255) DEFAULT NULL,
+  `cover_image_alt` VARCHAR(200) DEFAULT NULL,
+  `is_featured` TINYINT(1) NOT NULL DEFAULT 0,
+  `reading_time_min` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `meta_description` VARCHAR(300) DEFAULT NULL,
   `summary` VARCHAR(500) NOT NULL,
   `body_html` MEDIUMTEXT NOT NULL,
   `video_url` VARCHAR(255) DEFAULT NULL,
-  `status` ENUM('draft','published') NOT NULL DEFAULT 'draft',
+  `status` ENUM('draft','scheduled','published','archived') NOT NULL DEFAULT 'draft',
   `author_id` INT UNSIGNED DEFAULT NULL,
   `published_at` DATETIME DEFAULT NULL,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -231,6 +240,8 @@ CREATE TABLE IF NOT EXISTS `cms_posts` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_cms_slug` (`slug`),
   KEY `idx_cms_status_audience` (`status`, `audience`, `published_at`),
+  KEY `idx_cms_feed` (`status`, `is_featured`, `published_at`),
+  KEY `idx_cms_category` (`category`, `status`),
   KEY `idx_cms_author` (`author_id`),
   CONSTRAINT `fk_cms_author`
     FOREIGN KEY (`author_id`) REFERENCES `users` (`id`)

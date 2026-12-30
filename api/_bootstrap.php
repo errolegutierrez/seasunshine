@@ -332,13 +332,13 @@ function sssi_validate_email(mixed $value): ?string
  *
  * @return array<string, mixed>
  */
-function sssi_read_json_body(): array
+function sssi_read_json_body(int $maxBytes = 65536): array
 {
     $raw = file_get_contents('php://input');
     if (!is_string($raw) || trim($raw) === '') {
         return [];
     }
-    if (strlen($raw) > 65536) {
+    if (strlen($raw) > $maxBytes) {
         sssi_json_response(413, ['ok' => false, 'error' => 'Request payload too large.']);
     }
     $decoded = json_decode($raw, true);
