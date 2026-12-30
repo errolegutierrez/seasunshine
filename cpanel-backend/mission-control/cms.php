@@ -79,18 +79,19 @@ mc_render_header($user, 'cms', 'News & Blog CMS', $pendingOpsCount);
   .cms-prose-pv code { font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--stone); border:1px solid var(--hairline); padding:1px 6px; border-radius:5px; }
   .cms-prose-pv hr { border:0; border-top:1px solid var(--hairline); margin:1.1rem 0; }
   .cms-prose-pv a { color:var(--crimson); text-decoration:underline; }
-  .cms-list-scroll { max-height:calc(100vh - 250px); overflow-y:auto; }
-  .cms-list-row { padding:11px 14px; border-bottom:1px solid var(--hairline); border-left:3px solid transparent; cursor:pointer; transition:background .12s ease, border-color .12s ease; }
+  .cms-list-scroll { max-height:calc(100vh - 250px); overflow-y:auto; display:block; }
+  .cms-list-row { display:block; padding:11px 14px; border-bottom:1px solid var(--hairline); cursor:pointer; background:var(--surface); transition:background .12s ease; }
   .cms-list-row:last-child { border-bottom:none; }
   .cms-list-row:hover { background:var(--canvas); }
-  .cms-list-row.is-active { background:var(--crimson-tint); border-left-color:var(--crimson); }
+  .cms-list-row.is-active { background:var(--stone); }
+  .cms-list-row.is-active .cms-row-title { font-weight:700; }
   .cms-row-title-line { display:flex; align-items:flex-start; gap:7px; }
-  .cms-row-dot { width:7px; height:7px; border-radius:999px; flex-shrink:0; margin-top:5px; }
+  .cms-row-dot { width:7px; height:7px; border-radius:999px; flex-shrink:0; margin-top:6px; }
   .cms-row-dot.is-published { background:var(--emerald-bright); }
   .cms-row-dot.is-scheduled { background:var(--amber); }
   .cms-row-dot.is-draft { background:#CBD5E1; }
   .cms-row-dot.is-archived { background:#64748B; }
-  .cms-row-title { font-size:13px; font-weight:600; line-height:1.35; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .cms-row-title { flex:1; min-width:0; font-size:13px; font-weight:600; line-height:1.4; color:var(--ink); white-space:normal; word-break:break-word; }
   .cms-row-meta { margin-top:4px; padding-left:14px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--subtle); display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
   @media (max-width: 900px) { .cms-meta-row-3 { grid-template-columns:1fr; } .cms-list-scroll { max-height:360px; } }
 </style>
@@ -184,10 +185,7 @@ mc_render_header($user, 'cms', 'News & Blog CMS', $pendingOpsCount);
           </div>
           <div>
             <label class="mc-label" for="cms-code">Reference Code *</label>
-            <div style="display:flex;gap:6px;">
-              <input id="cms-code" class="mc-input font-mono-data" placeholder="NEWS-20261230-482" oninput="markCmsDirty()" />
-              <button type="button" class="mc-btn mc-btn-sm" onclick="regenerateCmsCode()" title="Generate new reference code" aria-label="Generate new reference code">&#8635;</button>
-            </div>
+            <input id="cms-code" class="mc-input font-mono-data" placeholder="NEWS-20261230-482" oninput="markCmsDirty()" />
           </div>
         </div>
 
@@ -618,13 +616,6 @@ function onCmsAudienceChange() {
     const post = CMS_STATE.posts.find((p) => Number(p.id) === Number(CMS_STATE.selectedId));
     codeEl.value = generateCmsReferenceCode(aud, post ? post.created_at : null);
   }
-}
-
-function regenerateCmsCode() {
-  const aud = document.getElementById('cms-audience').value;
-  const post = CMS_STATE.posts.find((p) => Number(p.id) === Number(CMS_STATE.selectedId));
-  document.getElementById('cms-code').value = generateCmsReferenceCode(aud, post ? post.created_at : null);
-  markCmsDirty();
 }
 
 function copyCmsArticleUrl() {
