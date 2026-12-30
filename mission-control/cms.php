@@ -56,12 +56,6 @@ mc_render_header($user, 'cms', 'News & Blog CMS', $pendingOpsCount);
 <script src="assets/quill/quill.min.js?v=<?= (int) @filemtime(__DIR__ . '/assets/quill/quill.min.js') ?>"></script>
 
 <style>
-  .cms-status-strip { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; }
-  .cms-stat-tile { background:var(--surface); border:1px solid var(--hairline); border-radius:8px; padding:7px 8px; text-align:center; cursor:pointer; transition:all .12s ease; }
-  .cms-stat-tile:hover { border-color:var(--crimson-border); }
-  .cms-stat-tile.is-active { background:var(--crimson-tint); border-color:var(--crimson); }
-  .cms-stat-num { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:15px; line-height:1.1; }
-  .cms-stat-lbl { font-family:'JetBrains Mono',monospace; font-size:9px; text-transform:uppercase; color:var(--muted); margin-top:2px; }
   .cms-chip { display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; background:var(--stone); border:1px solid var(--hairline); color:var(--ink); }
   .cms-chip button { border:none; background:none; padding:0; color:var(--crimson); font-weight:800; cursor:pointer; font-size:12px; line-height:1; }
   .cms-suggest-chip { display:inline-flex; align-items:center; gap:3px; padding:2px 8px; border-radius:999px; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; background:var(--surface); border:1px dashed var(--hairline); color:var(--muted); cursor:pointer; transition:all .12s ease; }
@@ -85,9 +79,19 @@ mc_render_header($user, 'cms', 'News & Blog CMS', $pendingOpsCount);
   .cms-prose-pv code { font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--stone); border:1px solid var(--hairline); padding:1px 6px; border-radius:5px; }
   .cms-prose-pv hr { border:0; border-top:1px solid var(--hairline); margin:1.1rem 0; }
   .cms-prose-pv a { color:var(--crimson); text-decoration:underline; }
-  .cms-filter-pill { padding:4px 9px; border-radius:6px; border:1px solid var(--hairline); background:var(--surface); font-size:10px; font-weight:700; color:var(--muted); cursor:pointer; }
-  .cms-filter-pill.is-active { background:var(--crimson-tint); border-color:var(--crimson-border); color:var(--crimson); }
-  .cms-list-scroll { max-height:calc(100vh - 340px); overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding-right:2px; }
+  .cms-list-scroll { max-height:calc(100vh - 250px); overflow-y:auto; }
+  .cms-list-row { padding:11px 14px; border-bottom:1px solid var(--hairline); border-left:3px solid transparent; cursor:pointer; transition:background .12s ease, border-color .12s ease; }
+  .cms-list-row:last-child { border-bottom:none; }
+  .cms-list-row:hover { background:var(--canvas); }
+  .cms-list-row.is-active { background:var(--crimson-tint); border-left-color:var(--crimson); }
+  .cms-row-title-line { display:flex; align-items:flex-start; gap:7px; }
+  .cms-row-dot { width:7px; height:7px; border-radius:999px; flex-shrink:0; margin-top:5px; }
+  .cms-row-dot.is-published { background:var(--emerald-bright); }
+  .cms-row-dot.is-scheduled { background:var(--amber); }
+  .cms-row-dot.is-draft { background:#CBD5E1; }
+  .cms-row-dot.is-archived { background:#64748B; }
+  .cms-row-title { font-size:13px; font-weight:600; line-height:1.35; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .cms-row-meta { margin-top:4px; padding-left:14px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--subtle); display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
   @media (max-width: 900px) { .cms-meta-row-3 { grid-template-columns:1fr; } .cms-list-scroll { max-height:360px; } }
 </style>
 
@@ -99,23 +103,29 @@ mc_render_header($user, 'cms', 'News & Blog CMS', $pendingOpsCount);
       <button type="button" class="mc-btn mc-btn-primary mc-btn-sm" onclick="newCmsPost()">+ New Article</button>
     </div>
 
-    <div class="cms-status-strip" id="cms-status-strip"></div>
-
-    <div class="mc-card" style="padding:10px;display:flex;flex-direction:column;gap:8px;">
-      <input id="cms-search" class="mc-input" placeholder="Search headline, #tag, ref code, slug..." oninput="renderCmsList()" />
-      <div style="display:flex;gap:6px;align-items:center;">
-        <select id="cms-filter-category" class="mc-select" onchange="renderCmsList()" aria-label="Filter by category">
-          <option value="All">All Categories</option>
-          <?php foreach (MC_CMS_CATEGORIES as $cat): ?>
-            <option value="<?= htmlspecialchars($cat, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($cat, ENT_QUOTES, 'UTF-8') ?></option>
-          <?php endforeach; ?>
-        </select>
-        <button type="button" class="mc-btn mc-btn-sm" onclick="clearCmsFilters()" title="Reset library filters">Reset</button>
+    <div class="mc-card">
+      <div style="padding:10px;border-bottom:1px solid var(--hairline);background:var(--canvas);display:flex;flex-direction:column;gap:8px;">
+        <input id="cms-search" class="mc-input" placeholder="Search articles..." oninput="renderCmsList()" aria-label="Search articles" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <select id="cms-filter-status" class="mc-select" onchange="onCmsStatusFilterChange()" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="published">Published</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="draft">Draft</option>
+            <option value="archived">Archived</option>
+          </select>
+          <select id="cms-filter-category" class="mc-select" onchange="renderCmsList()" aria-label="Filter by category">
+            <option value="All">All Topics</option>
+            <?php foreach (MC_CMS_CATEGORIES as $cat): ?>
+              <option value="<?= htmlspecialchars($cat, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($cat, ENT_QUOTES, 'UTF-8') ?></option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+        <button type="button" id="cms-clear-filters" onclick="clearCmsFilters()" style="display:none;align-self:flex-start;border:none;background:none;padding:0;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--crimson);cursor:pointer;">Clear filters</button>
       </div>
-      <div id="cms-status-pills" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
-    </div>
 
-    <div id="cms-list" class="cms-list-scroll"></div>
+      <div id="cms-list" class="cms-list-scroll"></div>
+    </div>
   </div>
 
   <!-- RIGHT COLUMN: Blogging Composer -->
@@ -365,33 +375,36 @@ function renderStatusSummary() {
     const s = p.status || 'draft';
     if (counts[s] !== undefined) counts[s]++;
   });
-  const strip = document.getElementById('cms-status-strip');
-  const tiles = [
-    ['published', 'Live', counts.published, 'var(--emerald)'],
-    ['scheduled', 'Sched', counts.scheduled, 'var(--amber)'],
-    ['draft', 'Draft', counts.draft, 'var(--ink)'],
-    ['archived', 'Arch', counts.archived, 'var(--subtle)'],
-  ];
-  strip.innerHTML = tiles.map(([key, lbl, num, color]) => `
-    <div class="cms-stat-tile ${CMS_STATE.filterStatus === key ? 'is-active' : ''}" onclick="setCmsStatusFilter('${key}')">
-      <div class="cms-stat-num" style="color:${color};">${num}</div>
-      <div class="cms-stat-lbl">${lbl}</div>
-    </div>
-  `).join('');
-
-  const pills = document.getElementById('cms-status-pills');
-  pills.innerHTML = ['All', 'published', 'scheduled', 'draft', 'archived'].map((st) => `
-    <button type="button" class="cms-filter-pill ${CMS_STATE.filterStatus === st ? 'is-active' : ''}" onclick="setCmsStatusFilter('${st}')">${st === 'All' ? 'All' : st.charAt(0).toUpperCase() + st.slice(1)}</button>
-  `).join('');
+  const sel = document.getElementById('cms-filter-status');
+  if (sel) {
+    const labels = {
+      All: `All Statuses (${CMS_STATE.posts.length})`,
+      published: `Published (${counts.published})`,
+      scheduled: `Scheduled (${counts.scheduled})`,
+      draft: `Draft (${counts.draft})`,
+      archived: `Archived (${counts.archived})`,
+    };
+    Array.from(sel.options).forEach((opt) => {
+      if (labels[opt.value]) opt.textContent = labels[opt.value];
+    });
+    sel.value = CMS_STATE.filterStatus;
+  }
+  const hasFilter =
+    CMS_STATE.filterStatus !== 'All' ||
+    (document.getElementById('cms-filter-category').value || 'All') !== 'All' ||
+    (document.getElementById('cms-search').value || '').trim() !== '';
+  const clearBtn = document.getElementById('cms-clear-filters');
+  if (clearBtn) clearBtn.style.display = hasFilter ? 'inline-block' : 'none';
 }
 
-function setCmsStatusFilter(st) {
-  CMS_STATE.filterStatus = CMS_STATE.filterStatus === st && st !== 'All' ? 'All' : st;
+function onCmsStatusFilterChange() {
+  CMS_STATE.filterStatus = document.getElementById('cms-filter-status').value || 'All';
   renderCmsList();
 }
 
 function clearCmsFilters() {
   CMS_STATE.filterStatus = 'All';
+  document.getElementById('cms-filter-status').value = 'All';
   document.getElementById('cms-search').value = '';
   document.getElementById('cms-filter-category').value = 'All';
   renderCmsList();
@@ -416,34 +429,30 @@ function renderCmsList() {
 
   const list = document.getElementById('cms-list');
   if (filtered.length === 0) {
-    list.innerHTML = '<div class="mc-card mc-card-pad" style="text-align:center;color:var(--muted);font-size:12px;">No matching articles. Try clearing filters or click + New Article.</div>';
+    list.innerHTML = '<div style="padding:20px 14px;text-align:center;color:var(--muted);font-size:12px;">No matching articles.</div>';
     return;
   }
 
   list.innerHTML = filtered.map((p) => {
     const active = Number(p.id) === Number(CMS_STATE.selectedId);
     const st = String(p.status || 'draft');
-    const tags = Array.isArray(p.tags) ? p.tags : [];
-    const tagChips = tags.slice(0, 2).map((t) => `<span class="font-mono-data" style="font-size:9px;padding:1px 5px;border-radius:4px;background:var(--stone);color:var(--muted);">#${mcEscapeHtml(t)}</span>`).join('');
-    const moreTags = tags.length > 2 ? `<span class="font-mono-data" style="font-size:9px;color:var(--subtle);">+${tags.length - 2}</span>` : '';
     const dateStr = (p.published_at || p.updated_at || '').slice(0, 10);
+    const audShort = p.audience === 'For Principals' ? 'Principals' : p.audience === 'For Seafarers' ? 'Seafarers' : 'All';
+    const stateLabel = st !== 'published' ? `<span>&bull;</span><span style="text-transform:uppercase;font-weight:700;color:${st === 'scheduled' ? 'var(--amber)' : 'var(--muted)'};">${mcEscapeHtml(st)}</span>` : '';
+    const star = Number(p.is_featured) === 1 ? '<span style="color:var(--crimson);" title="Featured">&#9733;</span> ' : '';
     return `
-      <div class="mc-card mc-card-pad" style="padding:12px 13px;cursor:pointer;${active ? 'border-color:var(--crimson);box-shadow:0 0 0 1px var(--crimson);' : ''}" onclick="selectCmsPost(${p.id})">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap;">
-          <div style="display:flex;align-items:center;gap:4px;">
-            <span class="mc-badge" style="${cmsCategoryBadgeStyle(p.category || 'News')}">${mcEscapeHtml(p.category || 'News')}</span>
-            ${Number(p.is_featured) === 1 ? '<span class="mc-badge mc-badge-red" title="Featured / Pinned">★</span>' : ''}
-          </div>
-          <span class="${cmsStatusBadgeClass(st)}">${st.toUpperCase()}</span>
+      <div class="cms-list-row ${active ? 'is-active' : ''}" onclick="selectCmsPost(${p.id})">
+        <div class="cms-row-title-line">
+          <span class="cms-row-dot is-${mcEscapeHtml(st)}" title="${mcEscapeHtml(st)}"></span>
+          <div class="cms-row-title">${star}${mcEscapeHtml(p.title)}</div>
         </div>
-        <div style="font-weight:700;font-size:12px;line-height:1.35;">${mcEscapeHtml(p.title)}</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10px;color:var(--muted);gap:6px;flex-wrap:wrap;">
-          <span class="font-mono-data">${mcEscapeHtml(p.circular_code)} &bull; ${p.reading_time_min || 1} min</span>
-          <span class="font-mono-data">${mcEscapeHtml(dateStr)}</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:4px;flex-wrap:wrap;">
-          <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">${tagChips}${moreTags}</div>
-          <span class="mc-badge" style="font-size:9px;padding:1px 6px;">${mcEscapeHtml(p.audience)}</span>
+        <div class="cms-row-meta">
+          <span>${mcEscapeHtml(p.category || 'News')}</span>
+          <span>&bull;</span>
+          <span>${mcEscapeHtml(audShort)}</span>
+          <span>&bull;</span>
+          <span>${mcEscapeHtml(dateStr)}</span>
+          ${stateLabel}
         </div>
       </div>
     `;
