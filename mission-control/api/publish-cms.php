@@ -215,8 +215,25 @@ if (!in_array($audience, ['All', 'For Principals', 'For Seafarers'], true)) {
 if (!in_array($status, ['draft', 'published'], true)) {
     $status = 'draft';
 }
+$cleanHtml = mc_sanitize_cms_html($rawBody);
+$plainBody = html_entity_decode(strip_tags($cleanHtml), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$plainBody = trim(preg_replace('/\x{00A0}|\s+/u', ' ', $plainBody) ?? '');
+
+$missing = [];
 if ($title === '') {
-    sssi_json_response(422, ['ok' => false, 'error' => 'Headline is required.']);
+    $missing[] = 'Headline';
+}
+if ($circularCode === '') {
+    $missing[] = 'Reference Code';
+}
+if ($plainBody === '') {
+    $missing[] = 'Article Body';
+}
+if ($missing !== []) {
+    sssi_json_response(422, [
+        'ok' => false,
+        'error' => implode(', ', $missing) . (count($missing) === 1 ? ' is required.' : ' are required.'),
+    ]);
 }
 if (mc_contains_prohibited_fleet_term($title . ' ' . $circularCode . ' ' . $summary . ' ' . $rawBody)) {
     sssi_json_response(422, ['ok' => false, 'error' => 'Fleet policy block: prohibited term detected in CMS brief.']);
@@ -228,7 +245,6 @@ if (!mc_is_official_sssi_video_url($videoUrl)) {
     ]);
 }
 
-$cleanHtml = mc_sanitize_cms_html($rawBody);
 $nowUtc = gmdate('Y-m-d H:i:s');
 
 $writePost = static function () use ($pdo, $postId, $status, $nowUtc, $title, $audience, &$circularCode, $summary, $cleanHtml, $videoUrl, $user): int {

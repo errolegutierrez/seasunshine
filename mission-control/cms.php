@@ -55,7 +55,7 @@ mc_render_header($user, 'cms', 'News & Updates', $pendingOpsCount);
             </select>
           </div>
           <div>
-            <label class="mc-label" for="cms-code">Reference Code (Auto)</label>
+            <label class="mc-label" for="cms-code">Reference Code *</label>
             <div style="display:flex;gap:6px;">
               <input id="cms-code" class="mc-input font-mono-data" placeholder="e.g., NEWS-20261230-482" />
               <button type="button" class="mc-btn mc-btn-sm" onclick="regenerateCmsCode()" title="Generate new reference code" aria-label="Generate new reference code">&#8635;</button>
@@ -63,8 +63,8 @@ mc_render_header($user, 'cms', 'News & Updates', $pendingOpsCount);
           </div>
         </div>
         <div>
-          <label class="mc-label" for="cms-summary">Short Summary (Optional)</label>
-          <input id="cms-summary" class="mc-input" placeholder="Optional short excerpt shown on News &amp; Updates (/insights/)..." />
+          <label class="mc-label" for="cms-summary">Short Summary</label>
+          <input id="cms-summary" class="mc-input" placeholder="Short excerpt shown on News &amp; Updates (/insights/)..." />
         </div>
         <div>
           <label class="mc-label" for="cms-video">Official SSSI Video URL</label>
@@ -74,7 +74,7 @@ mc_render_header($user, 'cms', 'News & Updates', $pendingOpsCount);
           </div>
         </div>
         <div>
-          <label class="mc-label">Article Body</label>
+          <label class="mc-label">Article Body *</label>
           <div id="quill-host"></div>
         </div>
       </div>
@@ -263,6 +263,23 @@ async function saveCms(status) {
   const errBox = document.getElementById('cms-err-box');
   errBox.style.display = 'none';
 
+  const titleVal = document.getElementById('cms-title').value.trim();
+  const audienceVal = document.getElementById('cms-audience').value.trim();
+  const codeVal = document.getElementById('cms-code').value.trim();
+  const bodyPlain = String(quill.root.textContent || '').replace(/\u00A0/g, ' ').trim();
+  const missing = [];
+  if (!titleVal) missing.push('Headline');
+  if (!audienceVal) missing.push('Target Audience');
+  if (!codeVal) missing.push('Reference Code');
+  if (!bodyPlain) missing.push('Article Body');
+  if (missing.length > 0) {
+    const msg = `${missing.join(', ')} ${missing.length === 1 ? 'is' : 'are'} required.`;
+    errBox.textContent = msg;
+    errBox.style.display = 'block';
+    mcShowToast(msg, 'error');
+    return;
+  }
+
   const res = await fetch('api/publish-cms.php', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -270,9 +287,9 @@ async function saveCms(status) {
       csrf_token: window.MC_CSRF,
       action: 'save',
       id: CMS_STATE.selectedId,
-      title: document.getElementById('cms-title').value.trim(),
-      audience: document.getElementById('cms-audience').value,
-      circular_code: document.getElementById('cms-code').value.trim(),
+      title: titleVal,
+      audience: audienceVal,
+      circular_code: codeVal,
       summary: document.getElementById('cms-summary').value.trim(),
       video_url: document.getElementById('cms-video').value.trim(),
       body_html: quill.root.innerHTML,
