@@ -248,7 +248,7 @@ const breadcrumbs = [
       });
       let visibleCount = 0;
       cards.forEach((card) => {
-        const match = audience === 'All' || card.dataset.audience === audience;
+        const match = audience === 'All' || card.dataset.audience === 'All' || card.dataset.audience === audience;
         card.classList.toggle('hidden', !match);
         if (match) visibleCount += 1;
       });
@@ -305,22 +305,32 @@ const breadcrumbs = [
           grid.classList.add('mb-14');
           grid.innerHTML = data.posts
             .map((post: Record<string, unknown>) => {
-              const aud = post.audience === 'Principals' ? 'Principals' : 'Seafarers';
+              const aud =
+                post.audience === 'All'
+                  ? 'All'
+                  : post.audience === 'Principals'
+                    ? 'Principals'
+                    : 'Seafarers';
+              const audLabel = aud === 'All' ? 'All Audiences' : `For ${aud}`;
               const badgeCls =
-                aud === 'Principals'
-                  ? 'bg-sssiRedTint text-sssiRed border border-sssiRedBorder'
-                  : 'bg-stone text-ink border border-hairline';
-              const ctaHref = aud === 'Principals' ? '/principals/' : '/seafarers/apply/';
-              const ctaLabel = aud === 'Principals' ? 'Start Onboarding' : 'Apply Now';
+                aud === 'All'
+                  ? 'bg-emerald-50 text-emeraldLive border border-emerald-200'
+                  : aud === 'Principals'
+                    ? 'bg-sssiRedTint text-sssiRed border border-sssiRedBorder'
+                    : 'bg-stone text-ink border border-hairline';
+              const ctaHref =
+                aud === 'All' ? '/about/' : aud === 'Principals' ? '/principals/' : '/seafarers/apply/';
+              const ctaLabel =
+                aud === 'All' ? 'About SSSI' : aud === 'Principals' ? 'Start Onboarding' : 'Apply Now';
               return `
                 <article id="${esc(post.id)}" data-audience="${aud}" class="insight-card bg-white rounded-2xl border border-hairline p-6 flex flex-col justify-between shadow-2xs">
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
-                      <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded ${badgeCls}">For ${aud}</span>
+                      <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded ${badgeCls}">${audLabel}</span>
                       <span class="font-mono text-[10px] text-subtle">${esc(post.category)}</span>
                     </div>
                     <h2 class="font-display font-bold text-lg text-ink leading-snug">${esc(post.title)}</h2>
-                    <p class="text-xs text-muted mt-2.5 leading-relaxed">${esc(post.summary)}</p>
+                    ${post.summary ? `<p class="text-xs text-muted mt-2.5 leading-relaxed">${esc(post.summary)}</p>` : ''}
                     <div class="mt-3 text-xs text-muted leading-relaxed space-y-1.5">${String(post.bodyHtml ?? '')}</div>
                   </div>
                   <div class="mt-5 pt-3 border-t border-hairline flex items-center justify-between font-mono text-[10px]">

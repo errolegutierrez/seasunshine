@@ -48,19 +48,23 @@ mc_render_header($user, 'cms', 'News & Updates', $pendingOpsCount);
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div>
             <label class="mc-label" for="cms-audience">Target Audience *</label>
-            <select id="cms-audience" class="mc-select">
+            <select id="cms-audience" class="mc-select" onchange="onCmsAudienceChange()">
+              <option value="All">All</option>
               <option value="For Seafarers">For Seafarers</option>
               <option value="For Principals">For Principals</option>
             </select>
           </div>
           <div>
-            <label class="mc-label" for="cms-code">Reference Code *</label>
-            <input id="cms-code" class="mc-input font-mono-data" placeholder="e.g., BRIEF-2026-01" />
+            <label class="mc-label" for="cms-code">Reference Code (Auto)</label>
+            <div style="display:flex;gap:6px;">
+              <input id="cms-code" class="mc-input font-mono-data" placeholder="e.g., NEWS-20261230-482" />
+              <button type="button" class="mc-btn mc-btn-sm" onclick="regenerateCmsCode()" title="Generate new reference code" aria-label="Generate new reference code">&#8635;</button>
+            </div>
           </div>
         </div>
         <div>
-          <label class="mc-label" for="cms-summary">Short Summary *</label>
-          <input id="cms-summary" class="mc-input" placeholder="Concise overview shown on News &amp; Updates (/insights/)..." />
+          <label class="mc-label" for="cms-summary">Short Summary (Optional)</label>
+          <input id="cms-summary" class="mc-input" placeholder="Optional short excerpt shown on News &amp; Updates (/insights/)..." />
         </div>
         <div>
           <label class="mc-label" for="cms-video">Official SSSI Video URL</label>
@@ -123,6 +127,56 @@ function renderCmsList() {
   }).join('');
 }
 
+function cmsAudiencePrefix(aud) {
+  if (aud === 'For Principals') return 'PRIN';
+  if (aud === 'For Seafarers') return 'SEAF';
+  return 'NEWS';
+}
+
+function cmsManilaDateStamp(isoStr = null) {
+  let d = new Date();
+  if (isoStr) {
+    const parsed = new Date(String(isoStr).replace(' ', 'T') + (String(isoStr).includes('Z') || String(isoStr).includes('+') ? '' : 'Z'));
+    if (!Number.isNaN(parsed.getTime())) d = parsed;
+  }
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Manila',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(d);
+  const y = parts.find((p) => p.type === 'year')?.value || '2026';
+  const m = parts.find((p) => p.type === 'month')?.value || '01';
+  const day = parts.find((p) => p.type === 'day')?.value || '01';
+  return `${y}${m}${day}`;
+}
+
+function generateCmsReferenceCode(audience, isoStr = null) {
+  const prefix = cmsAudiencePrefix(audience);
+  const stamp = cmsManilaDateStamp(isoStr);
+  const rand = String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+  return `${prefix}-${stamp}-${rand}`;
+}
+
+function onCmsAudienceChange() {
+  const aud = document.getElementById('cms-audience').value;
+  const codeEl = document.getElementById('cms-code');
+  const current = (codeEl.value || '').trim();
+  const match = current.match(/^(NEWS|PRIN|SEAF)-(\d{8})-(\d{3})$/);
+  if (match) {
+    codeEl.value = `${cmsAudiencePrefix(aud)}-${match[2]}-${match[3]}`;
+  } else if (current === '') {
+    const post = CMS_STATE.posts.find((p) => Number(p.id) === Number(CMS_STATE.selectedId));
+    codeEl.value = generateCmsReferenceCode(aud, post ? post.created_at : null);
+  }
+}
+
+function regenerateCmsCode() {
+  const aud = document.getElementById('cms-audience').value;
+  const post = CMS_STATE.posts.find((p) => Number(p.id) === Number(CMS_STATE.selectedId));
+  document.getElementById('cms-code').value = generateCmsReferenceCode(aud, post ? post.created_at : null);
+}
+
 function loadSelectedPostIntoForm() {
   const post = CMS_STATE.posts.find((p) => Number(p.id) === Number(CMS_STATE.selectedId));
   document.getElementById('cms-err-box').style.display = 'none';
@@ -132,8 +186,8 @@ function loadSelectedPostIntoForm() {
     document.getElementById('cms-status-badge').className = 'mc-badge';
     document.getElementById('cms-delete-btn').style.display = 'none';
     document.getElementById('cms-title').value = '';
-    document.getElementById('cms-audience').value = 'For Seafarers';
-    document.getElementById('cms-code').value = '';
+    document.getElementById('cms-audience').value = 'All';
+    document.getElementById('cms-code').value = generateCmsReferenceCode('All');
     document.getElementById('cms-summary').value = '';
     document.getElementById('cms-video').value = '';
     quill.clipboard.dangerouslyPasteHTML('<p></p>');
@@ -145,8 +199,8 @@ function loadSelectedPostIntoForm() {
   document.getElementById('cms-status-badge').className = 'mc-badge ' + (pub ? 'mc-badge-green' : '');
   document.getElementById('cms-delete-btn').style.display = 'inline-flex';
   document.getElementById('cms-title').value = post.title || '';
-  document.getElementById('cms-audience').value = post.audience || 'For Seafarers';
-  document.getElementById('cms-code').value = post.circular_code || '';
+  document.getElementById('cms-audience').value = post.audience || 'All';
+  document.getElementById('cms-code').value = post.circular_code || generateCmsReferenceCode(post.audience || 'All', post.created_at);
   document.getElementById('cms-summary').value = post.summary || '';
   document.getElementById('cms-video').value = post.video_url || '';
   quill.clipboard.dangerouslyPasteHTML(post.body_html || '<p></p>');
@@ -189,13 +243,14 @@ function toggleCmsPreview() {
   }
   ed.style.display = 'none';
   pv.style.display = 'block';
+  const previewSummary = document.getElementById('cms-summary').value.trim();
   pv.innerHTML = `
     <div style="display:flex;gap:8px;margin-bottom:8px;">
       <span class="mc-badge mc-badge-red">${mcEscapeHtml(document.getElementById('cms-audience').value)}</span>
       <span class="mc-badge">${mcEscapeHtml(document.getElementById('cms-code').value)}</span>
     </div>
     <h2 style="margin:0 0 8px;font-size:20px;">${mcEscapeHtml(document.getElementById('cms-title').value)}</h2>
-    <p style="border-left:3px solid var(--crimson);padding-left:12px;color:var(--muted);font-size:13px;">${mcEscapeHtml(document.getElementById('cms-summary').value)}</p>
+    ${previewSummary ? `<p style="border-left:3px solid var(--crimson);padding-left:12px;color:var(--muted);font-size:13px;">${mcEscapeHtml(previewSummary)}</p>` : ''}
     <div class="ql-editor" style="padding:12px 0 0;min-height:auto;border-top:1px solid var(--hairline);">${quill.root.innerHTML}</div>
   `;
 }

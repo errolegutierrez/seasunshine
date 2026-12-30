@@ -218,7 +218,7 @@ CREATE TABLE IF NOT EXISTS `cms_posts` (
   `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `slug` VARCHAR(160) NOT NULL,
   `title` VARCHAR(220) NOT NULL,
-  `audience` ENUM('For Principals','For Seafarers') NOT NULL,
+  `audience` ENUM('All','For Principals','For Seafarers') NOT NULL,
   `circular_code` VARCHAR(80) NOT NULL,
   `summary` VARCHAR(500) NOT NULL,
   `body_html` MEDIUMTEXT NOT NULL,

@@ -195,11 +195,20 @@ $manningEmail = (string) ($config['MANNING_EMAIL'] ?? 'manning@seasunshineshippi
     }
     .input, .select, .textarea {
       width: 100%; min-height: 42px; padding: 9px 12px;
-      border-radius: 10px; border: 1px solid var(--hairline); background: var(--canvas);
+      border-radius: 10px; border: 1px solid var(--hairline); background-color: var(--canvas);
       color: var(--ink); font-family: inherit; font-size: 13px;
     }
     .textarea { min-height: 76px; resize: vertical; }
-    .input:focus, .select:focus, .textarea:focus { outline: 2px solid var(--crimson-border); border-color: var(--crimson); background: #fff; }
+    .input:focus, .select:focus, .textarea:focus { outline: 2px solid var(--crimson-border); border-color: var(--crimson); background-color: #fff; }
+    .select {
+      appearance: none; -webkit-appearance: none; -moz-appearance: none;
+      padding-right: 2.5rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A5568' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 1rem 1rem;
+      cursor: pointer;
+    }
     .btn {
       min-height: 42px; padding: 0 18px; border-radius: 10px;
       border: 1px solid var(--hairline); background: var(--surface); color: var(--ink);

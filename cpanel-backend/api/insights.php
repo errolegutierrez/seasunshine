@@ -25,7 +25,11 @@ try {
         $posts[] = [
             'id' => (string) $r['slug'],
             'title' => (string) $r['title'],
-            'audience' => $r['audience'] === 'For Principals' ? 'Principals' : 'Seafarers',
+            'audience' => match ((string) $r['audience']) {
+                'All' => 'All',
+                'For Principals' => 'Principals',
+                default => 'Seafarers',
+            },
             'category' => (string) $r['circular_code'],
             'summary' => (string) $r['summary'],
             'bodyHtml' => (string) $r['body_html'],

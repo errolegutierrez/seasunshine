@@ -368,7 +368,7 @@ h1, h2, h3, h4, .font-display {
   padding: 8px 11px;
   border-radius: 8px;
   border: 1px solid var(--hairline);
-  background: var(--canvas);
+  background-color: var(--canvas);
   color: var(--ink);
   font-size: 12px;
   font-family: inherit;
@@ -376,7 +376,18 @@ h1, h2, h3, h4, .font-display {
 }
 .mc-input:focus, .mc-select:focus, .mc-textarea:focus {
   border-color: var(--crimson);
-  background: var(--surface);
+  background-color: var(--surface);
+}
+.mc-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A5568' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 0.95rem 0.95rem;
+  cursor: pointer;
 }
 .mc-label {
   display: block;
