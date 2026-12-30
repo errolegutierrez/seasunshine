@@ -6,13 +6,15 @@ import credentials from '../../data/credentials.json';
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
-  { name: 'News & Updates', path: '/insights/' },
+  { name: 'News & Insights', path: '/insights/' },
 ];
+
+const categories = ['All', 'News', 'Update', 'Compliance', 'Regulation', 'Story'];
 ---
 
 <BaseLayout
-  title="News & Updates — Manila Crewing, MARINA & DMW Briefs | Sea Sunshine Shipping"
-  description="Read the latest news, fleet announcements, and MARINA/DMW regulatory updates from Sea Sunshine Shipping, Inc. in Manila for ship principals and Filipino seafarers."
+  title="Maritime News, Updates, Compliance & Stories | Sea Sunshine Shipping"
+  description="Company news, fleet operations updates, MARINA & DMW regulatory advisories, ISO 9001 & RA 12021 compliance briefs, and maritime stories from Sea Sunshine Shipping, Inc. in Manila."
   canonicalPath="/insights/"
   breadcrumbs={breadcrumbs}
 >
@@ -26,48 +28,48 @@ const breadcrumbs = [
     fetchpriority="high"
   />
 
-  <!-- Hero Banner -->
-  <section class="relative overflow-hidden bg-ink border-b border-hairline">
+  <!-- Hero Banner (hidden when viewing a full-page article) -->
+  <section id="insights-hero" class="relative overflow-hidden bg-ink border-b border-hairline">
     <HeroBackdrop
       srcDesktop="/images/hero-banner-marinahub-1600.webp"
       srcMobile="/images/hero-banner-marinahub-960.webp"
       width={1600}
       height={1067}
       objectPosition="object-[50%_42%]"
-      desktopScrimClass="lg:bg-gradient-to-r lg:from-[#0F1C26]/90 lg:via-[#0F1C26]/74 lg:to-[#0F1C26]/40"
+      desktopScrimClass="lg:bg-gradient-to-r lg:from-[#0F1C26]/92 lg:via-[#0F1C26]/76 lg:to-[#0F1C26]/42"
     />
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
       <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] text-offwhite/75 flex items-center gap-2">
         <a href="/" class="hover:text-white transition-colors">Home</a>
         <span aria-hidden="true">/</span>
-        <span class="text-white font-semibold">News &amp; Updates</span>
+        <span class="text-white font-semibold">News &amp; Insights</span>
       </nav>
 
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div class="max-w-3xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed mb-4 shadow-xs">
             <span class="w-1.5 h-1.5 rounded-full bg-sssiRed" aria-hidden="true"></span>
-            <span>News &amp; Updates &bull; {credentials.registrations.marina.code}</span>
+            <span>Manila Editorial Desk &bull; News, Compliance &amp; Stories</span>
           </div>
           <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-[1.12]">
-            News &amp; Updates from Our Manila Desk.
+            Maritime News, Compliance Briefs &amp; Stories.
           </h1>
           <p class="mt-3 text-base text-offwhite/90 leading-relaxed">
-            Company announcements, fleet operations news, and practical MARINA &amp; DMW updates for ship principals and Filipino seafarers.
+            Company announcements, operational updates, MARINA &amp; DMW regulations, ISO 9001 &amp; RA 12021 compliance guidance, and relevant maritime stories for international ship principals and Filipino seafarers.
           </p>
         </div>
 
         <!-- Audience Filter Tabs -->
         <div
           role="tablist"
-          aria-label="Filter Briefs by Audience"
-          class="inline-flex bg-stone p-1 rounded-xl border border-hairline shadow-lg self-start md:self-auto"
+          aria-label="Filter Articles by Audience"
+          class="inline-flex bg-stone p-1 rounded-xl border border-hairline shadow-lg self-start lg:self-auto"
         >
           <button
             type="button"
             role="tab"
             aria-selected="true"
-            data-insight-tab="All"
+            data-audience-tab="All"
             class="min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-sssiRed shadow-2xs transition-all cursor-pointer"
           >
             All
@@ -76,7 +78,7 @@ const breadcrumbs = [
             type="button"
             role="tab"
             aria-selected="false"
-            data-insight-tab="Principals"
+            data-audience-tab="Principals"
             class="min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink transition-all cursor-pointer"
           >
             Principals
@@ -85,7 +87,7 @@ const breadcrumbs = [
             type="button"
             role="tab"
             aria-selected="false"
-            data-insight-tab="Seafarers"
+            data-audience-tab="Seafarers"
             class="min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink transition-all cursor-pointer"
           >
             Seafarers
@@ -95,27 +97,148 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <!-- Briefings & Newsletter Content -->
-  <section class="py-12 sm:py-16 bg-offwhite">
+  <!-- Main Content Band -->
+  <section class="py-10 sm:py-14 bg-offwhite">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Live Regulatory Briefs Grid (populated from Mission Control CMS) -->
-      <div id="insights-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6"></div>
+      <!-- =========================================================
+           VIEW 1: 3x3 BLOG PREVIEW INDEX
+      ========================================================== -->
+      <div id="insights-index-view">
+        <!-- Discovery & Filter Bar -->
+        <div class="bg-white rounded-2xl border border-hairline p-4 sm:p-5 shadow-2xs mb-8 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <!-- Topic / Category Pills -->
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by topic category">
+              {categories.map((cat, idx) => (
+                <button
+                  type="button"
+                  data-category-tab={cat}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer',
+                    idx === 0
+                      ? 'bg-sssiRedTint text-sssiRed border-sssiRedBorder'
+                      : 'bg-offwhite text-muted border-hairline hover:text-ink hover:bg-stone',
+                  ]}
+                >
+                  {cat === 'All' ? 'All Topics' : cat}
+                </button>
+              ))}
+            </div>
 
-      <!-- Empty State -->
-      <div
-        id="insights-empty"
-        class="bg-white rounded-2xl border border-hairline p-8 sm:p-10 text-center mb-14 shadow-2xs"
-      >
-        <p id="insights-empty-title" class="font-display font-bold text-base text-ink">
-          No published news or updates yet.
-        </p>
-        <p id="insights-empty-body" class="text-xs sm:text-sm text-muted mt-1.5 max-w-xl mx-auto leading-relaxed">
-          New company announcements, fleet updates, and MARINA/DMW advisories from our Manila team will appear here. Subscribe below for email updates.
-        </p>
+            <!-- Keyword Search -->
+            <div class="relative w-full lg:w-72 shrink-0">
+              <label for="insights-search" class="sr-only">Search articles and keywords</label>
+              <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-subtle">
+                <Icon name="search" class="w-4 h-4" />
+              </span>
+              <input
+                id="insights-search"
+                type="search"
+                placeholder="Search topics, codes, #keywords..."
+                autocomplete="off"
+                class="w-full min-h-[40px] pl-10 pr-8 py-2 rounded-xl bg-offwhite border border-hairline text-xs text-ink placeholder:text-subtle focus:outline-none focus:border-sssiRed"
+              />
+              <button
+                type="button"
+                id="insights-search-clear"
+                aria-label="Clear search"
+                class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md text-subtle hover:text-sssiRed hover:bg-stone items-center justify-center cursor-pointer"
+              >
+                <Icon name="x" class="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Keyword Tag Ribbon -->
+          <div id="insights-tag-ribbon-wrap" class="hidden pt-3 border-t border-hairline">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mr-1">Keywords:</span>
+              <div id="insights-tag-ribbon" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Status Bar -->
+        <div id="insights-results-bar" class="hidden flex-wrap items-center justify-between gap-3 mb-5 text-xs">
+          <div class="flex flex-wrap items-center gap-2 text-muted">
+            <span id="insights-results-text" class="font-mono text-[11px] font-semibold text-ink"></span>
+            <span id="insights-active-filters" class="inline-flex flex-wrap items-center gap-1.5"></span>
+          </div>
+          <button
+            type="button"
+            id="insights-clear-filters"
+            class="hidden font-mono text-[11px] font-bold text-sssiRed hover:text-sssiRedHover hover:underline inline-flex items-center gap-1 cursor-pointer"
+          >
+            <Icon name="rotate-ccw" class="w-3.5 h-3.5" />
+            <span>Clear filters</span>
+          </button>
+        </div>
+
+        <!-- Loading Skeleton (shown immediately while hydrating from /api/insights.php) -->
+        <div id="insights-skeleton" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10" aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5].map(() => (
+            <div class="bg-white rounded-2xl border border-hairline p-6 space-y-4 animate-pulse">
+              <div class="flex items-center justify-between">
+                <div class="h-5 w-20 rounded bg-stone"></div>
+                <div class="h-4 w-16 rounded bg-stone"></div>
+              </div>
+              <div class="h-5 w-5/6 rounded bg-stone"></div>
+              <div class="space-y-2">
+                <div class="h-3 w-full rounded bg-stone"></div>
+                <div class="h-3 w-4/5 rounded bg-stone"></div>
+              </div>
+              <div class="pt-4 border-t border-hairline flex items-center justify-between">
+                <div class="h-8 w-24 rounded-lg bg-stone"></div>
+                <div class="h-4 w-16 rounded bg-stone"></div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Live 3x3 (9 articles/page) Preview Grid -->
+        <div id="insights-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"></div>
+
+        <!-- Empty State -->
+        <div
+          id="insights-empty"
+          class="hidden bg-white rounded-2xl border border-hairline p-8 sm:p-12 text-center mb-12 shadow-2xs"
+        >
+          <p id="insights-empty-title" class="font-display font-bold text-lg text-ink">
+            No published articles yet.
+          </p>
+          <p id="insights-empty-body" class="text-xs sm:text-sm text-muted mt-2 max-w-xl mx-auto leading-relaxed">
+            New company announcements, fleet updates, MARINA &amp; DMW regulations, compliance briefs, and stories from our Manila editorial desk will appear here. Subscribe below for email dispatches.
+          </p>
+          <button
+            type="button"
+            id="insights-empty-reset"
+            class="hidden mt-5 min-h-[40px] px-4 py-2 rounded-xl bg-offwhite hover:bg-stone border border-hairline text-xs font-semibold text-ink inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Icon name="rotate-ccw" class="w-3.5 h-3.5" />
+            <span>Reset all filters</span>
+          </button>
+        </div>
+
+        <!-- Pagination Controls -->
+        <nav
+          id="insights-pagination"
+          aria-label="Article pages"
+          class="hidden flex-wrap items-center justify-center gap-2 mb-14"
+        ></nav>
       </div>
 
-      <!-- Owned Newsletter Subscription Card -->
+      <!-- =========================================================
+           VIEW 2: FULL-PAGE ARTICLE READER (?article=<slug>)
+      ========================================================== -->
+      <div id="article-fullpage-view" class="hidden max-w-4xl mx-auto mb-14">
+        <div id="article-fullpage-content"></div>
+      </div>
+
+      <!-- =========================================================
+           OWNED NEWSLETTER SUBSCRIPTION CARD
+      ========================================================== -->
       <section
         id="newsletter"
         aria-labelledby="newsletter-heading"
@@ -124,13 +247,13 @@ const breadcrumbs = [
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-5">
             <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed mb-1.5">
-              Bi-Weekly Manila Briefing
+              Bi-Weekly Manila Dispatch
             </div>
             <h2 id="newsletter-heading" class="font-display font-bold text-xl sm:text-2xl text-ink">
-              Subscribe to Manila News &amp; Updates
+              Subscribe to News, Compliance &amp; Stories
             </h2>
             <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
-              Get anonymized crew availability snapshots, DMW rule changes, and MARINA renewal alerts by email.
+              Receive MARINA &amp; DMW regulatory updates, compliance advisories, crew availability highlights, and maritime stories directly from our Manila desk.
             </p>
           </div>
 
@@ -205,7 +328,7 @@ const breadcrumbs = [
                   class="mt-0.5 w-4 h-4 accent-sssiRed shrink-0 cursor-pointer"
                 />
                 <label for="nl-consent" class="text-[11px] text-muted leading-relaxed cursor-pointer">
-                  I agree to receive news and updates under the
+                  I agree to receive news, compliance updates, and stories under the
                   <a href="/legal/#privacy-policy" class="text-sssiRed font-semibold underline">RA 10173 &amp; GDPR Privacy Policy</a>
                   and can unsubscribe or request data deletion anytime via
                   <span class="font-mono text-[10px] text-ink">{credentials.contacts.emails.dpo}</span>.
@@ -224,154 +347,1017 @@ const breadcrumbs = [
       </section>
     </div>
   </section>
+
+  <!-- =========================================================
+       QUICK-READ ARTICLE MODAL (Native <dialog>)
+  ========================================================== -->
+  <dialog
+    id="article-quickread-modal"
+    closedby="any"
+    aria-labelledby="qr-modal-title"
+    class="w-[94vw] max-w-3xl"
+  >
+    <div class="bg-white rounded-2xl border border-hairline max-h-[90dvh] flex flex-col shadow-2xl overflow-hidden text-left">
+      <!-- Sticky Header -->
+      <div class="px-5 sm:px-6 py-4 bg-offwhite border-b border-hairline flex items-center justify-between gap-3">
+        <div id="qr-header-badges" class="flex flex-wrap items-center gap-2 min-w-0"></div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a
+            id="qr-launch-full-top"
+            href="/insights/"
+            class="min-h-[36px] px-3 py-1.5 rounded-lg bg-white hover:bg-stone border border-hairline text-ink font-semibold text-[11px] inline-flex items-center gap-1.5 transition-colors"
+            title="Open as full-page article"
+          >
+            <span class="hidden sm:inline">Full Page</span>
+            <Icon name="arrow-up-right" class="w-3.5 h-3.5 text-sssiRed" />
+          </a>
+          <button
+            type="button"
+            id="qr-copy-link"
+            class="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone border border-hairline text-ink font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+            aria-label="Copy article link"
+            title="Copy article link"
+          >
+            <Icon name="copy" class="w-3.5 h-3.5 text-muted" />
+          </button>
+          <form method="dialog">
+            <button
+              type="submit"
+              class="min-w-[36px] min-h-[36px] rounded-lg text-muted hover:text-ink hover:bg-stone flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Close article reader"
+            >
+              <Icon name="x" class="w-5 h-5" />
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div id="qr-modal-body" class="p-5 sm:p-8 overflow-y-auto custom-scroll space-y-5"></div>
+
+      <!-- Sticky Footer -->
+      <div class="px-5 sm:px-6 py-4 bg-offwhite border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+        <a
+          id="qr-launch-full-bottom"
+          href="/insights/"
+          class="min-h-[42px] px-4 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center gap-2 transition-colors shadow-2xs"
+        >
+          <span>Launch Full Page Article</span>
+          <Icon name="arrow-right" class="w-3.5 h-3.5" />
+        </a>
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            id="qr-audience-cta"
+            href="/principals/"
+            class="min-h-[42px] px-4 py-2.5 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-1.5 transition-colors"
+          >
+            <span>Explore SSSI</span>
+          </a>
+          <form method="dialog">
+            <button
+              type="submit"
+              class="min-h-[42px] px-4 py-2.5 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Icon name="x" class="w-3.5 h-3.5" />
+              <span>Close</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </BaseLayout>
 
 <script>
-  function initInsightsPage() {
-    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-insight-tab]'));
+  type PostTag = { slug: string; label: string; count?: number };
+  type InsightPost = {
+    id: string;
+    slug: string;
+    title: string;
+    audience: 'All' | 'Principals' | 'Seafarers';
+    category: string;
+    circularCode?: string;
+    refCode?: string;
+    summary?: string;
+    excerpt?: string;
+    bodyHtml?: string;
+    tags?: PostTag[];
+    authorName?: string;
+    coverImageUrl?: string;
+    coverImageAlt?: string;
+    isFeatured?: boolean;
+    readingTimeMin?: number;
+    metaDescription?: string;
+    sourceUrl?: string;
+    videoUrl?: string;
+    publishedAt?: string;
+    badgeDate?: string;
+  };
+
+  function initInsightsBlog() {
+    const heroEl = document.getElementById('insights-hero');
+    const indexView = document.getElementById('insights-index-view');
+    const fullView = document.getElementById('article-fullpage-view');
+    const fullContent = document.getElementById('article-fullpage-content');
+
+    const audienceTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-audience-tab]'));
+    const categoryTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-category-tab]'));
+    const searchInput = document.getElementById('insights-search') as HTMLInputElement | null;
+    const searchClearBtn = document.getElementById('insights-search-clear');
+    const tagRibbonWrap = document.getElementById('insights-tag-ribbon-wrap');
+    const tagRibbon = document.getElementById('insights-tag-ribbon');
+    const resultsBar = document.getElementById('insights-results-bar');
+    const resultsText = document.getElementById('insights-results-text');
+    const activeFiltersEl = document.getElementById('insights-active-filters');
+    const clearFiltersBtn = document.getElementById('insights-clear-filters');
+    const skeleton = document.getElementById('insights-skeleton');
     const grid = document.getElementById('insights-grid');
     const emptyCard = document.getElementById('insights-empty');
     const emptyTitle = document.getElementById('insights-empty-title');
     const emptyBody = document.getElementById('insights-empty-body');
-    let activeAudience = 'All';
+    const emptyResetBtn = document.getElementById('insights-empty-reset');
+    const paginationEl = document.getElementById('insights-pagination');
 
-    const applyAudienceFilter = (audience: string) => {
-      activeAudience = audience;
-      const cards = Array.from(document.querySelectorAll<HTMLElement>('.insight-card'));
-      tabs.forEach((btn) => {
-        const active = (btn.dataset.insightTab ?? 'All') === audience;
+    const modal = document.getElementById('article-quickread-modal') as HTMLDialogElement | null;
+    const qrBadges = document.getElementById('qr-header-badges');
+    const qrBody = document.getElementById('qr-modal-body');
+    const qrLaunchTop = document.getElementById('qr-launch-full-top') as HTMLAnchorElement | null;
+    const qrLaunchBottom = document.getElementById('qr-launch-full-bottom') as HTMLAnchorElement | null;
+    const qrAudienceCta = document.getElementById('qr-audience-cta') as HTMLAnchorElement | null;
+    const qrCopyBtn = document.getElementById('qr-copy-link');
+
+    const defaultTitle = document.title;
+    const state = {
+      audience: 'All',
+      category: 'All',
+      tag: '',
+      q: '',
+      page: 1,
+      perPage: 9,
+      articleSlug: '',
+      postsBySlug: new Map<string, InsightPost>(),
+      activeModalSlug: '',
+      tagLabelsBySlug: new Map<string, string>(),
+    };
+
+    const esc = (s: unknown) =>
+      String(s ?? '').replace(/[&<>"']/g, (ch) =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] ?? ch)
+      );
+
+    const safeCoverUrl = (raw: unknown): string => {
+      const s = String(raw ?? '').trim();
+      return /^\/api\/cms-media\.php\?f=[a-f0-9]{32}\.(jpg|jpeg|png|webp)$/.test(s) ? s : '';
+    };
+
+    const formatDisplayDate = (dateStr?: string): string => {
+      if (!dateStr) return '';
+      const clean = dateStr.slice(0, 10);
+      const parsed = new Date(`${clean}T00:00:00Z`);
+      if (Number.isNaN(parsed.getTime())) return clean;
+      return new Intl.DateTimeFormat('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }).format(parsed);
+    };
+
+    const categoryBadgeClass = (cat: string): string => {
+      switch (cat) {
+        case 'Compliance':
+          return 'bg-emerald-50 text-emeraldLive border border-emerald-200';
+        case 'Regulation':
+          return 'bg-sssiRedTint text-sssiRed border border-sssiRedBorder';
+        case 'Story':
+          return 'bg-amber-50 text-amber-800 border border-amber-200';
+        case 'Update':
+          return 'bg-slate-100 text-ink border border-slate-300';
+        default:
+          return 'bg-stone text-ink border border-hairline';
+      }
+    };
+
+    const audienceBadgeClass = (aud: string): string =>
+      aud === 'All'
+        ? 'bg-emerald-50 text-emeraldLive border border-emerald-200'
+        : aud === 'Principals'
+          ? 'bg-sssiRedTint text-sssiRed border border-sssiRedBorder'
+          : 'bg-stone text-ink border border-hairline';
+
+    const audienceLabel = (aud: string): string =>
+      aud === 'All' ? 'All Audiences' : `For ${aud}`;
+
+    const audienceCta = (aud: string) =>
+      aud === 'All'
+        ? { href: '/about/', label: 'About Sea Sunshine' }
+        : aud === 'Principals'
+          ? { href: '/principals/', label: 'Start Principal Onboarding' }
+          : { href: '/seafarers/apply/', label: 'Apply in 2 Minutes' };
+
+    const citedSourceBlock = (rawSource?: string): string => {
+      const trimmed = String(rawSource || '').trim();
+      if (!/^https?:\/\//i.test(trimmed)) return '';
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+        const host = parsed.hostname.replace(/^www\./, '') || 'View Source Article';
+        return `
+          <div class="mt-6 px-4 py-3 rounded-xl bg-offwhite border border-hairline flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-subtle">Cited Official Source</span>
+            <a href="${esc(parsed.href)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sssiRed hover:text-sssiRedHover hover:underline inline-flex items-center gap-1 min-w-0">
+              <span class="truncate">${esc(host)}</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        `;
+      } catch {
+        return '';
+      }
+    };
+
+    const copyArticleShareUrl = (slug: string) => {
+      const url = `${window.location.origin}/insights/?article=${encodeURIComponent(slug)}`;
+      const w = window as unknown as { sssiCopyText?: (t: string, l: string) => void; sssiShowToast?: (m: string) => void };
+      if (typeof w.sssiCopyText === 'function') {
+        w.sssiCopyText(url, 'Article Link');
+      } else if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+        w.sssiShowToast?.('Copied Article Link');
+      }
+    };
+
+    const setDynamicJsonLd = (post: InsightPost | null) => {
+      const existing = document.getElementById('dynamic-article-jsonld');
+      if (existing) existing.remove();
+      if (!post) return;
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.id = 'dynamic-article-jsonld';
+      script.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: post.title,
+        description: post.metaDescription || post.summary || post.excerpt || '',
+        datePublished: post.publishedAt || post.badgeDate || undefined,
+        author: {
+          '@type': 'Organization',
+          name: post.authorName || 'Sea Sunshine Shipping, Inc.',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Sea Sunshine Shipping, Inc.',
+          url: window.location.origin,
+        },
+        mainEntityOfPage: `${window.location.origin}/insights/?article=${encodeURIComponent(post.slug)}`,
+        keywords: (post.tags || []).map((t) => t.label).join(', ') || undefined,
+      });
+      document.head.appendChild(script);
+    };
+
+    const syncUrl = (replace = false) => {
+      const params = new URLSearchParams();
+      if (state.articleSlug) {
+        params.set('article', state.articleSlug);
+      } else {
+        if (state.audience !== 'All') params.set('audience', state.audience);
+        if (state.category !== 'All') params.set('category', state.category);
+        if (state.tag) params.set('tag', state.tag);
+        if (state.q) params.set('q', state.q);
+        if (state.page > 1) params.set('page', String(state.page));
+      }
+      const qs = params.toString();
+      const target = qs ? `/insights/?${qs}` : '/insights/';
+      if (replace) {
+        window.history.replaceState({}, '', target);
+      } else {
+        window.history.pushState({}, '', target);
+      }
+    };
+
+    const readUrlIntoState = () => {
+      const params = new URLSearchParams(window.location.search);
+      state.articleSlug = (params.get('article') || '').trim();
+      state.audience = ['All', 'Principals', 'Seafarers'].includes(params.get('audience') || '')
+        ? String(params.get('audience'))
+        : 'All';
+      state.category = ['All', 'News', 'Update', 'Compliance', 'Regulation', 'Story'].includes(params.get('category') || '')
+        ? String(params.get('category'))
+        : 'All';
+      state.tag = (params.get('tag') || '').trim().toLowerCase();
+      state.q = (params.get('q') || '').trim();
+      state.page = Math.max(1, parseInt(params.get('page') || '1', 10) || 1);
+      if (searchInput) searchInput.value = state.q;
+      if (searchClearBtn) {
+        searchClearBtn.classList.toggle('hidden', !state.q);
+        searchClearBtn.classList.toggle('inline-flex', Boolean(state.q));
+      }
+    };
+
+    const updateTabUI = (counts?: { all?: number; principals?: number; seafarers?: number; categories?: Record<string, number> }) => {
+      audienceTabs.forEach((btn) => {
+        const key = btn.dataset.audienceTab || 'All';
+        const active = key === state.audience;
         btn.setAttribute('aria-selected', String(active));
         btn.classList.toggle('bg-white', active);
         btn.classList.toggle('text-sssiRed', active);
         btn.classList.toggle('shadow-2xs', active);
         btn.classList.toggle('text-muted', !active);
-      });
-      let visibleCount = 0;
-      cards.forEach((card) => {
-        const match = audience === 'All' || card.dataset.audience === 'All' || card.dataset.audience === audience;
-        card.classList.toggle('hidden', !match);
-        if (match) visibleCount += 1;
-      });
-      if (emptyCard) {
-        if (cards.length === 0) {
-          emptyCard.classList.remove('hidden');
-          if (emptyTitle) emptyTitle.textContent = 'No published news or updates yet.';
-          if (emptyBody) {
-            emptyBody.textContent =
-              'New company announcements, fleet updates, and MARINA/DMW advisories from our Manila team will appear here. Subscribe below for email updates.';
-          }
-        } else if (visibleCount === 0) {
-          emptyCard.classList.remove('hidden');
-          if (emptyTitle) emptyTitle.textContent = 'No briefings published for this audience yet.';
-          if (emptyBody) {
-            emptyBody.textContent =
-              'Switch tabs to view other regulatory advisories or subscribe below for email updates.';
-          }
-        } else {
-          emptyCard.classList.add('hidden');
+        if (counts) {
+          if (key === 'All') btn.textContent = counts.all ? `All (${counts.all})` : 'All';
+          if (key === 'Principals') btn.textContent = counts.principals ? `Principals (${counts.principals})` : 'Principals';
+          if (key === 'Seafarers') btn.textContent = counts.seafarers ? `Seafarers (${counts.seafarers})` : 'Seafarers';
         }
+      });
+
+      categoryTabs.forEach((btn) => {
+        const key = btn.dataset.categoryTab || 'All';
+        const active = key === state.category;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-sssiRedTint text-sssiRed border-sssiRedBorder'
+          : 'min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-offwhite text-muted border-hairline hover:text-ink hover:bg-stone';
+        if (counts && key !== 'All' && counts.categories) {
+          const c = counts.categories[key] ?? 0;
+          btn.textContent = c > 0 ? `${key} (${c})` : key;
+        }
+      });
+    };
+
+    const renderTagRibbon = (tags: PostTag[]) => {
+      if (!tagRibbonWrap || !tagRibbon) return;
+      tags.forEach((t) => state.tagLabelsBySlug.set(t.slug, t.label));
+      if (tags.length === 0) {
+        tagRibbonWrap.classList.add('hidden');
+        return;
+      }
+      tagRibbonWrap.classList.remove('hidden');
+      tagRibbon.innerHTML = tags
+        .slice(0, 14)
+        .map((t) => {
+          const active = state.tag === t.slug;
+          const cls = active
+            ? 'bg-sssiRed text-white border-sssiRed'
+            : 'bg-offwhite text-ink border-hairline hover:border-sssiRedBorder hover:text-sssiRed';
+          return `<button type="button" data-filter-tag="${esc(t.slug)}" class="px-2.5 py-1 rounded-full border font-mono text-[10px] font-semibold transition-colors cursor-pointer ${cls}">#${esc(t.label)}${t.count ? ` <span class="opacity-70">${t.count}</span>` : ''}</button>`;
+        })
+        .join('');
+    };
+
+    const renderCardHtml = (post: InsightPost, compact = false): string => {
+      const cat = post.category || 'News';
+      const aud = post.audience || 'All';
+      const ref = post.circularCode || post.refCode || '';
+      const cover = safeCoverUrl(post.coverImageUrl);
+      const excerpt = post.excerpt || post.summary || '';
+      const readMin = post.readingTimeMin || 1;
+      const dateLbl = formatDisplayDate(post.badgeDate || post.publishedAt);
+      const tags = Array.isArray(post.tags) ? post.tags : [];
+      const shownTags = tags.slice(0, compact ? 2 : 4);
+      const extraTags = tags.length - shownTags.length;
+
+      return `
+        <article class="bg-white rounded-2xl border border-hairline ${post.isFeatured ? 'border-t-2 border-t-sssiRed' : ''} overflow-hidden shadow-2xs hover:shadow-md hover:border-sssiRedBorder transition-all flex flex-col">
+          ${cover ? `
+            <button type="button" data-open-quickread="${esc(post.slug)}" class="block w-full aspect-[16/9] overflow-hidden bg-stone cursor-pointer text-left">
+              <img src="${esc(cover)}" alt="${esc(post.coverImageAlt || post.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300" />
+            </button>
+          ` : ''}
+          <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded ${categoryBadgeClass(cat)}">${esc(cat)}</span>
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded ${audienceBadgeClass(aud)}">${esc(audienceLabel(aud))}</span>
+                ${post.isFeatured ? `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-sssiRed text-white">Featured</span>` : ''}
+              </div>
+              <div class="font-mono text-[10px] text-subtle mb-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                ${ref ? `<span>${esc(ref)}</span><span aria-hidden="true">&bull;</span>` : ''}
+                ${dateLbl ? `<span>${esc(dateLbl)}</span><span aria-hidden="true">&bull;</span>` : ''}
+                <span>${readMin} min read</span>
+              </div>
+              <h2 class="font-display font-bold text-lg text-ink leading-snug line-clamp-2">
+                <button type="button" data-open-quickread="${esc(post.slug)}" class="text-left hover:text-sssiRed transition-colors cursor-pointer">
+                  ${esc(post.title)}
+                </button>
+              </h2>
+              ${excerpt ? `<p class="text-xs sm:text-[13px] text-muted mt-2.5 leading-relaxed line-clamp-3">${esc(excerpt)}</p>` : ''}
+              ${shownTags.length > 0 ? `
+                <div class="mt-3.5 flex flex-wrap items-center gap-1.5">
+                  ${shownTags.map((t) => `<button type="button" data-filter-tag="${esc(t.slug)}" class="px-2 py-0.5 rounded-full bg-stone hover:bg-sssiRedTint border border-hairline hover:border-sssiRedBorder font-mono text-[10px] font-medium text-muted hover:text-sssiRed transition-colors cursor-pointer">#${esc(t.label)}</button>`).join('')}
+                  ${extraTags > 0 ? `<span class="font-mono text-[10px] text-subtle">+${extraTags}</span>` : ''}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-hairline flex items-center justify-between gap-2">
+              <button
+                type="button"
+                data-open-quickread="${esc(post.slug)}"
+                class="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <span>Read More</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <a
+                href="/insights/?article=${encodeURIComponent(post.slug)}"
+                data-open-fullpage="${esc(post.slug)}"
+                class="min-h-[36px] px-2.5 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-sssiRed hover:bg-offwhite inline-flex items-center gap-1 transition-colors"
+              >
+                <span>Full Page</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    };
+
+    const renderPagination = (page: number, totalPages: number) => {
+      if (!paginationEl) return;
+      if (totalPages <= 1) {
+        paginationEl.classList.add('hidden');
+        paginationEl.classList.remove('flex');
+        paginationEl.innerHTML = '';
+        return;
+      }
+      paginationEl.classList.remove('hidden');
+      paginationEl.classList.add('flex');
+
+      const btns: string[] = [];
+      btns.push(
+        `<button type="button" data-page="${page - 1}" ${page <= 1 ? 'disabled' : ''} class="min-h-[40px] px-3.5 py-2 rounded-xl border border-hairline bg-white text-xs font-semibold text-ink hover:bg-stone disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">&larr; Previous</button>`
+      );
+
+      for (let i = 1; i <= totalPages; i++) {
+        if (totalPages > 7 && i !== 1 && i !== totalPages && Math.abs(i - page) > 1) {
+          if (i === 2 || i === totalPages - 1) {
+            btns.push(`<span class="px-1 font-mono text-xs text-subtle">&hellip;</span>`);
+          }
+          continue;
+        }
+        const active = i === page;
+        btns.push(
+          `<button type="button" data-page="${i}" aria-current="${active ? 'page' : 'false'}" class="min-w-[40px] min-h-[40px] px-3 py-2 rounded-xl border text-xs font-mono font-bold transition-colors cursor-pointer ${active ? 'bg-sssiRed text-white border-sssiRed' : 'bg-white text-ink border-hairline hover:bg-stone'}">${i}</button>`
+        );
+      }
+
+      btns.push(
+        `<button type="button" data-page="${page + 1}" ${page >= totalPages ? 'disabled' : ''} class="min-h-[40px] px-3.5 py-2 rounded-xl border border-hairline bg-white text-xs font-semibold text-ink hover:bg-stone disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">Next &rarr;</button>`
+      );
+      paginationEl.innerHTML = btns.join('');
+    };
+
+    const showIndexView = (skipFetch = false) => {
+      state.articleSlug = '';
+      document.title = defaultTitle;
+      setDynamicJsonLd(null);
+      heroEl?.classList.remove('hidden');
+      indexView?.classList.remove('hidden');
+      fullView?.classList.add('hidden');
+      syncUrl(true);
+      if (!skipFetch) {
+        void loadFeed();
       }
     };
 
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        applyAudienceFilter(tab.dataset.insightTab ?? 'All');
+    const loadFeed = async () => {
+      if (!grid || !skeleton || !emptyCard) return;
+      updateTabUI();
+
+      skeleton.classList.remove('hidden');
+      grid.classList.add('hidden');
+      emptyCard.classList.add('hidden');
+
+      const params = new URLSearchParams({
+        page: String(state.page),
+        per_page: String(state.perPage),
+      });
+      if (state.audience !== 'All') params.set('audience', state.audience);
+      if (state.category !== 'All') params.set('category', state.category);
+      if (state.tag) params.set('tag', state.tag);
+      if (state.q) params.set('q', state.q);
+
+      try {
+        const res = await fetch(`/api/insights.php?${params.toString()}`, {
+          headers: { Accept: 'application/json' },
+        });
+        const data = res.ok ? await res.json().catch(() => null) : null;
+        skeleton.classList.add('hidden');
+
+        if (!data?.ok || !Array.isArray(data.posts)) {
+          emptyCard.classList.remove('hidden');
+          return;
+        }
+
+        updateTabUI(data.counts);
+        renderTagRibbon(Array.isArray(data.tags) ? data.tags : []);
+
+        const hasFilters = state.audience !== 'All' || state.category !== 'All' || Boolean(state.tag) || Boolean(state.q);
+        const total = Number(data.total ?? data.posts.length);
+        const page = Number(data.page ?? 1);
+        const perPage = Number(data.perPage ?? state.perPage);
+        const totalPages = Number(data.totalPages ?? 1);
+        state.page = page;
+
+        if (resultsBar && resultsText && activeFiltersEl && clearFiltersBtn) {
+          if (total > 0 || hasFilters) {
+            resultsBar.classList.remove('hidden');
+            resultsBar.classList.add('flex');
+            const start = total > 0 ? (page - 1) * perPage + 1 : 0;
+            const end = Math.min(total, page * perPage);
+            resultsText.textContent = total > 0 ? `Showing ${start}–${end} of ${total} ${total === 1 ? 'article' : 'articles'}` : '0 matching articles';
+
+            const chips: string[] = [];
+            if (state.category !== 'All') chips.push(`<span class="px-2 py-0.5 rounded bg-sssiRedTint border border-sssiRedBorder font-mono text-[10px] font-bold text-sssiRed">${esc(state.category)}</span>`);
+            if (state.tag) chips.push(`<span class="px-2 py-0.5 rounded bg-ink text-white font-mono text-[10px] font-bold">#${esc(state.tagLabelsBySlug.get(state.tag) || state.tag)}</span>`);
+            if (state.q) chips.push(`<span class="px-2 py-0.5 rounded bg-stone border border-hairline font-mono text-[10px] font-semibold text-ink">&ldquo;${esc(state.q)}&rdquo;</span>`);
+            activeFiltersEl.innerHTML = chips.join('');
+            clearFiltersBtn.classList.toggle('hidden', !hasFilters);
+            clearFiltersBtn.classList.toggle('inline-flex', hasFilters);
+          } else {
+            resultsBar.classList.add('hidden');
+          }
+        }
+
+        if (data.posts.length === 0) {
+          grid.innerHTML = '';
+          grid.classList.add('hidden');
+          emptyCard.classList.remove('hidden');
+          if (emptyTitle) {
+            emptyTitle.textContent = hasFilters ? 'No articles match these filters.' : 'No published articles yet.';
+          }
+          if (emptyBody) {
+            emptyBody.textContent = hasFilters
+              ? 'Try clearing a keyword tag, switching categories, or searching with a broader term.'
+              : 'New company announcements, fleet updates, MARINA & DMW regulations, compliance briefs, and stories from our Manila editorial desk will appear here.';
+          }
+          if (emptyResetBtn) {
+            emptyResetBtn.classList.toggle('hidden', !hasFilters);
+            emptyResetBtn.classList.toggle('inline-flex', hasFilters);
+          }
+          renderPagination(1, 1);
+          return;
+        }
+
+        (data.posts as InsightPost[]).forEach((p) => state.postsBySlug.set(p.slug, p));
+        grid.innerHTML = (data.posts as InsightPost[]).map((p) => renderCardHtml(p)).join('');
+        grid.classList.remove('hidden');
+        emptyCard.classList.add('hidden');
+        renderPagination(page, totalPages);
+      } catch {
+        skeleton.classList.add('hidden');
+        emptyCard.classList.remove('hidden');
+      }
+    };
+
+    const populateQuickReadModal = (post: InsightPost) => {
+      if (!modal || !qrBadges || !qrBody) return;
+      state.activeModalSlug = post.slug;
+      const cat = post.category || 'News';
+      const aud = post.audience || 'All';
+      const ref = post.circularCode || post.refCode || '';
+      const fullHref = `/insights/?article=${encodeURIComponent(post.slug)}`;
+      const cover = safeCoverUrl(post.coverImageUrl);
+      const cta = audienceCta(aud);
+
+      qrBadges.innerHTML = `
+        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded ${categoryBadgeClass(cat)}">${esc(cat)}</span>
+        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded ${audienceBadgeClass(aud)}">${esc(audienceLabel(aud))}</span>
+        ${ref ? `<span class="font-mono text-[10px] text-subtle">${esc(ref)}</span>` : ''}
+        <span class="font-mono text-[10px] text-subtle">&bull; ${post.readingTimeMin || 1} min read</span>
+      `;
+      if (qrLaunchTop) qrLaunchTop.href = fullHref;
+      if (qrLaunchBottom) qrLaunchBottom.href = fullHref;
+      if (qrAudienceCta) {
+        qrAudienceCta.href = cta.href;
+        qrAudienceCta.innerHTML = `<span>${esc(cta.label)}</span>`;
+      }
+
+      const tagsHtml = (post.tags || [])
+        .map(
+          (t) =>
+            `<button type="button" data-modal-tag="${esc(t.slug)}" class="px-2.5 py-1 rounded-full bg-stone hover:bg-sssiRedTint border border-hairline hover:border-sssiRedBorder font-mono text-[10px] font-semibold text-ink hover:text-sssiRed transition-colors cursor-pointer">#${esc(t.label)}</button>`
+        )
+        .join('');
+
+      qrBody.innerHTML = `
+        ${cover ? `<img src="${esc(cover)}" alt="${esc(post.coverImageAlt || post.title)}" class="w-full max-h-72 object-cover rounded-xl border border-hairline" />` : ''}
+        <div>
+          <h2 id="qr-modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-ink leading-tight tracking-tight">${esc(post.title)}</h2>
+          <div class="mt-2.5 font-mono text-[11px] text-subtle flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-ink font-semibold">By ${esc(post.authorName || 'Manila Editorial Desk')}</span>
+            <span aria-hidden="true">&bull;</span>
+            <span>${esc(formatDisplayDate(post.badgeDate || post.publishedAt))}</span>
+            <span aria-hidden="true">&bull;</span>
+            <span>${post.readingTimeMin || 1} min read</span>
+          </div>
+        </div>
+        ${post.summary ? `<p class="border-l-4 border-l-sssiRed bg-offwhite px-4 py-3 rounded-r-xl text-sm text-muted leading-relaxed">${esc(post.summary)}</p>` : ''}
+        <div class="sssi-prose pt-2 border-t border-hairline">${String(post.bodyHtml ?? '')}</div>
+        ${tagsHtml ? `<div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-1.5"><span class="font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mr-1">Keywords:</span>${tagsHtml}</div>` : ''}
+        ${citedSourceBlock(post.sourceUrl || post.videoUrl)}
+      `;
+
+      if (!modal.open) modal.showModal();
+      qrBody.scrollTop = 0;
+    };
+
+    const openQuickRead = async (slug: string) => {
+      const cached = state.postsBySlug.get(slug);
+      if (cached && cached.bodyHtml !== undefined) {
+        populateQuickReadModal(cached);
+        return;
+      }
+      try {
+        const res = await fetch(`/api/insights.php?slug=${encodeURIComponent(slug)}`, {
+          headers: { Accept: 'application/json' },
+        });
+        const data = res.ok ? await res.json().catch(() => null) : null;
+        if (data?.ok && data.post) {
+          state.postsBySlug.set(data.post.slug, data.post);
+          populateQuickReadModal(data.post);
+        }
+      } catch {}
+    };
+
+    const renderFullPageArticle = async (slug: string, pushHistory = true) => {
+      if (!fullView || !fullContent || !indexView || !heroEl) return;
+      if (modal?.open) modal.close();
+
+      state.articleSlug = slug;
+      heroEl.classList.add('hidden');
+      indexView.classList.add('hidden');
+      fullView.classList.remove('hidden');
+      if (pushHistory) syncUrl(false);
+
+      fullContent.innerHTML = `
+        <div class="bg-white rounded-2xl border border-hairline p-8 sm:p-12 animate-pulse space-y-4">
+          <div class="h-4 w-40 rounded bg-stone"></div>
+          <div class="h-8 w-5/6 rounded bg-stone"></div>
+          <div class="h-4 w-1/3 rounded bg-stone"></div>
+          <div class="pt-6 space-y-3">
+            <div class="h-3.5 w-full rounded bg-stone"></div>
+            <div class="h-3.5 w-11/12 rounded bg-stone"></div>
+            <div class="h-3.5 w-4/5 rounded bg-stone"></div>
+          </div>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      try {
+        const res = await fetch(`/api/insights.php?slug=${encodeURIComponent(slug)}`, {
+          headers: { Accept: 'application/json' },
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok || !data.post) {
+          document.title = 'Article Not Found | Sea Sunshine Shipping';
+          setDynamicJsonLd(null);
+          fullContent.innerHTML = `
+            <div class="bg-white rounded-2xl border border-hairline p-10 text-center space-y-4 shadow-xs">
+              <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-sssiRed">404 &bull; Not Found</div>
+              <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-ink">This article is unavailable.</h1>
+              <p class="text-sm text-muted max-w-md mx-auto">It may have been archived, renamed, or unpublished by our Manila editorial desk.</p>
+              <button type="button" data-back-to-index class="min-h-[44px] px-5 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center gap-2 cursor-pointer">
+                &larr; Back to All Articles
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        const post: InsightPost = data.post;
+        const related: InsightPost[] = Array.isArray(data.related) ? data.related : [];
+        state.postsBySlug.set(post.slug, post);
+        document.title = `${post.title} | Sea Sunshine Shipping`;
+        setDynamicJsonLd(post);
+
+        const cat = post.category || 'News';
+        const aud = post.audience || 'All';
+        const ref = post.circularCode || post.refCode || '';
+        const cover = safeCoverUrl(post.coverImageUrl);
+        const tagsHtml = (post.tags || [])
+          .map(
+            (t) =>
+              `<button type="button" data-fullpage-tag="${esc(t.slug)}" class="px-3 py-1 rounded-full bg-stone hover:bg-sssiRedTint border border-hairline hover:border-sssiRedBorder font-mono text-[11px] font-semibold text-ink hover:text-sssiRed transition-colors cursor-pointer">#${esc(t.label)}</button>`
+          )
+          .join('');
+
+        const ctaBlock =
+          aud === 'Principals'
+            ? `<div class="bg-ink text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                 <div>
+                   <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRedTint mb-1">For Ship Principals</div>
+                   <h3 class="font-display font-bold text-xl">Need Pre-Vetted Filipino Crews?</h3>
+                   <p class="text-xs sm:text-sm text-offwhite/80 mt-1">Start a 2026 DMW 150-day provisional onboarding dossier or browse our live anonymized standby crew list.</p>
+                 </div>
+                 <div class="flex flex-wrap gap-2.5 shrink-0">
+                   <a href="/principals/crew-matrix/" class="min-h-[42px] px-4 py-2 rounded-xl bg-white text-ink hover:bg-stone font-semibold text-xs inline-flex items-center">View Standby Matrix</a>
+                   <a href="/principal-portal/" class="min-h-[42px] px-4 py-2 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center">Start Onboarding &rarr;</a>
+                 </div>
+               </div>`
+            : aud === 'Seafarers'
+              ? `<div class="bg-sssiRedTint border border-sssiRedBorder rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                   <div>
+                     <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed mb-1">RA 12021 Sec. 31 &bull; Zero Placement Fee</div>
+                     <h3 class="font-display font-bold text-xl text-ink">Ready for Your Next Contract?</h3>
+                     <p class="text-xs sm:text-sm text-muted mt-1">Join the Sea Sunshine standby pool from your phone in under 2 minutes. No placement fee shall be charged to any Filipino seafarer.</p>
+                   </div>
+                   <a href="/seafarers/apply/" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center shrink-0">Apply in 2 Minutes &rarr;</a>
+                 </div>`
+              : `<div class="bg-stone border border-hairline rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                   <div>
+                     <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed mb-1">Sea Sunshine Shipping, Inc.</div>
+                     <h3 class="font-display font-bold text-xl text-ink">Connect with Our Manila Crewing Desk</h3>
+                     <p class="text-xs sm:text-sm text-muted mt-1">Explore B2B fleet crewing services or join our ISO 9001-certified Filipino seafarer standby pool.</p>
+                   </div>
+                   <div class="flex flex-wrap gap-2.5 shrink-0">
+                     <a href="/principals/" class="min-h-[42px] px-4 py-2 rounded-xl bg-white hover:bg-offwhite border border-hairline text-ink font-semibold text-xs inline-flex items-center">For Principals</a>
+                     <a href="/seafarers/apply/" class="min-h-[42px] px-4 py-2 rounded-xl bg-sssiRed hover:bg-sssiRedHover text-white font-semibold text-xs inline-flex items-center">For Seafarers &rarr;</a>
+                   </div>
+                 </div>`;
+
+        fullContent.innerHTML = `
+          <div class="sssi-no-print flex flex-wrap items-center justify-between gap-3 mb-6">
+            <button type="button" data-back-to-index class="min-h-[40px] px-4 py-2 rounded-xl bg-white hover:bg-stone border border-hairline text-xs font-semibold text-ink inline-flex items-center gap-1.5 cursor-pointer">
+              &larr; Back to All Articles
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" data-copy-fullpage="${esc(post.slug)}" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-stone border border-hairline text-xs font-semibold text-ink inline-flex items-center gap-1.5 cursor-pointer">
+                Copy Link
+              </button>
+              <button type="button" data-print-article class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-stone border border-hairline text-xs font-semibold text-ink inline-flex items-center gap-1.5 cursor-pointer">
+                Print
+              </button>
+            </div>
+          </div>
+
+          <article class="bg-white rounded-2xl border border-hairline p-6 sm:p-10 shadow-xs space-y-6">
+            <nav aria-label="Breadcrumb" class="font-mono text-[11px] text-subtle flex flex-wrap items-center gap-2">
+              <a href="/" class="hover:text-sssiRed">Home</a>
+              <span aria-hidden="true">/</span>
+              <button type="button" data-back-to-index class="hover:text-sssiRed cursor-pointer">News &amp; Insights</button>
+              <span aria-hidden="true">/</span>
+              <span class="text-ink font-semibold">${esc(cat)}</span>
+            </nav>
+
+            <header class="space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded ${categoryBadgeClass(cat)}">${esc(cat)}</span>
+                <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded ${audienceBadgeClass(aud)}">${esc(audienceLabel(aud))}</span>
+                ${post.isFeatured ? `<span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-sssiRed text-white">Featured</span>` : ''}
+                ${ref ? `<span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-offwhite border border-hairline text-subtle">${esc(ref)}</span>` : ''}
+              </div>
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-ink leading-[1.15] tracking-tight">${esc(post.title)}</h1>
+              ${post.summary ? `<p class="text-base sm:text-lg text-muted leading-relaxed">${esc(post.summary)}</p>` : ''}
+              <div class="pt-3 border-t border-hairline font-mono text-[11px] text-subtle flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <span class="text-ink font-semibold">By ${esc(post.authorName || 'Manila Editorial Desk')}</span>
+                <span aria-hidden="true">&bull;</span>
+                <span>Published ${esc(formatDisplayDate(post.badgeDate || post.publishedAt))}</span>
+                <span aria-hidden="true">&bull;</span>
+                <span>${post.readingTimeMin || 1} min read</span>
+              </div>
+            </header>
+
+            ${cover ? `<figure><img src="${esc(cover)}" alt="${esc(post.coverImageAlt || post.title)}" class="w-full max-h-[460px] object-cover rounded-2xl border border-hairline" /></figure>` : ''}
+
+            <div class="sssi-prose pt-2">${String(post.bodyHtml ?? '')}</div>
+
+            ${citedSourceBlock(post.sourceUrl || post.videoUrl)}
+
+            ${tagsHtml ? `<div class="pt-6 border-t border-hairline flex flex-wrap items-center gap-2"><span class="font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mr-1">Tagged Keywords:</span>${tagsHtml}</div>` : ''}
+          </article>
+
+          <div class="sssi-no-print mt-8">${ctaBlock}</div>
+
+          ${related.length > 0 ? `
+            <section class="sssi-no-print mt-12">
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <h2 class="font-display font-bold text-xl text-ink">Related Articles</h2>
+                <button type="button" data-back-to-index class="text-xs font-semibold text-sssiRed hover:underline cursor-pointer">View all &rarr;</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                ${related.map((rp) => renderCardHtml(rp, true)).join('')}
+              </div>
+            </section>
+          ` : ''}
+        `;
+      } catch {
+        fullContent.innerHTML = `
+          <div class="bg-white rounded-2xl border border-hairline p-10 text-center space-y-4">
+            <h1 class="font-display font-bold text-xl text-ink">Unable to load article right now.</h1>
+            <button type="button" data-back-to-index class="min-h-[40px] px-4 py-2 rounded-xl bg-sssiRed text-white text-xs font-semibold cursor-pointer">&larr; Back to All Articles</button>
+          </div>
+        `;
+      }
+    };
+
+    const resetAllFilters = () => {
+      state.audience = 'All';
+      state.category = 'All';
+      state.tag = '';
+      state.q = '';
+      state.page = 1;
+      if (searchInput) searchInput.value = '';
+      if (searchClearBtn) {
+        searchClearBtn.classList.add('hidden');
+        searchClearBtn.classList.remove('inline-flex');
+      }
+      syncUrl(true);
+      void loadFeed();
+    };
+
+    // Modal backdrop fallback for browsers without closedBy
+    if (modal && !('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e: PointerEvent) => {
+        const r = modal.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      modal.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      modal.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) modal.close();
+      });
+    }
+
+    qrCopyBtn?.addEventListener('click', () => {
+      if (state.activeModalSlug) copyArticleShareUrl(state.activeModalSlug);
+    });
+
+    const handleLaunchFullClick = (event: MouseEvent, el: HTMLAnchorElement | null) => {
+      if (!el || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      if (!state.activeModalSlug) return;
+      event.preventDefault();
+      void renderFullPageArticle(state.activeModalSlug, true);
+    };
+    qrLaunchTop?.addEventListener('click', (e) => handleLaunchFullClick(e, qrLaunchTop));
+    qrLaunchBottom?.addEventListener('click', (e) => handleLaunchFullClick(e, qrLaunchBottom));
+
+    audienceTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.audience = btn.dataset.audienceTab || 'All';
+        state.page = 1;
+        syncUrl(true);
+        void loadFeed();
       });
     });
 
-    // Live hydration from Mission Control Light CMS (/api/insights.php)
-    if (grid) {
-      fetch('/api/insights.php', { headers: { Accept: 'application/json' } })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (!data?.ok || !Array.isArray(data.posts)) {
-            return;
-          }
-          const esc = (s: unknown) =>
-            String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] ?? ch));
+    categoryTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.category = btn.dataset.categoryTab || 'All';
+        state.page = 1;
+        syncUrl(true);
+        void loadFeed();
+      });
+    });
 
-          const allTab = tabs.find((t) => t.dataset.insightTab === 'All');
-          if (allTab) allTab.textContent = `All (${data.posts.length})`;
+    let searchTimer: ReturnType<typeof setTimeout> | null = null;
+    searchInput?.addEventListener('input', () => {
+      const val = searchInput.value.trim();
+      if (searchClearBtn) {
+        searchClearBtn.classList.toggle('hidden', !val);
+        searchClearBtn.classList.toggle('inline-flex', Boolean(val));
+      }
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.q = val;
+        state.page = 1;
+        syncUrl(true);
+        void loadFeed();
+      }, 250);
+    });
 
-          if (data.posts.length === 0) {
-            grid.innerHTML = '';
-            grid.classList.remove('mb-14');
-            grid.classList.add('mb-6');
-            applyAudienceFilter(activeAudience);
-            return;
-          }
+    searchClearBtn?.addEventListener('click', () => {
+      if (!searchInput) return;
+      searchInput.value = '';
+      searchClearBtn.classList.add('hidden');
+      searchClearBtn.classList.remove('inline-flex');
+      state.q = '';
+      state.page = 1;
+      syncUrl(true);
+      void loadFeed();
+    });
 
-          grid.classList.remove('mb-6');
-          grid.classList.add('mb-14');
-          grid.innerHTML = data.posts
-            .map((post: Record<string, unknown>) => {
-              const aud =
-                post.audience === 'All'
-                  ? 'All'
-                  : post.audience === 'Principals'
-                    ? 'Principals'
-                    : 'Seafarers';
-              const audLabel = aud === 'All' ? 'All Audiences' : `For ${aud}`;
-              const badgeCls =
-                aud === 'All'
-                  ? 'bg-emerald-50 text-emeraldLive border border-emerald-200'
-                  : aud === 'Principals'
-                    ? 'bg-sssiRedTint text-sssiRed border border-sssiRedBorder'
-                    : 'bg-stone text-ink border border-hairline';
-              const ctaHref =
-                aud === 'All' ? '/about/' : aud === 'Principals' ? '/principals/' : '/seafarers/apply/';
-              const ctaLabel =
-                aud === 'All' ? 'About SSSI' : aud === 'Principals' ? 'Start Onboarding' : 'Apply Now';
-              const rawSource = String(post.sourceUrl || post.videoUrl || '').trim();
-              let citedSourceHtml = '';
-              if (/^https?:\/\//i.test(rawSource)) {
-                let sourceLabel = 'View Source Article';
-                try {
-                  const parsed = new URL(rawSource);
-                  if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-                    sourceLabel = parsed.hostname.replace(/^www\./, '') || sourceLabel;
-                    citedSourceHtml = `
-                      <div class="mt-4 px-3 py-2 rounded-xl bg-offwhite border border-hairline flex items-center justify-between gap-2 text-[11px]">
-                        <span class="font-mono text-[10px] uppercase tracking-wider text-subtle shrink-0">Cited Source</span>
-                        <a href="${esc(parsed.href)}" target="_blank" rel="noopener noreferrer" class="font-medium text-sssiRed hover:text-sssiRedHover hover:underline truncate inline-flex items-center gap-1 min-w-0">
-                          <span class="truncate">${esc(sourceLabel)}</span>
-                          <span aria-hidden="true" class="shrink-0">&nearr;</span>
-                        </a>
-                      </div>
-                    `;
-                  }
-                } catch {}
-              }
-              return `
-                <article id="${esc(post.id)}" data-audience="${aud}" class="insight-card bg-white rounded-2xl border border-hairline p-6 flex flex-col justify-between shadow-2xs">
-                  <div>
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                      <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded ${badgeCls}">${audLabel}</span>
-                      <span class="font-mono text-[10px] text-subtle">${esc(post.category)}</span>
-                    </div>
-                    <h2 class="font-display font-bold text-lg text-ink leading-snug">${esc(post.title)}</h2>
-                    ${post.summary ? `<p class="text-xs text-muted mt-2.5 leading-relaxed">${esc(post.summary)}</p>` : ''}
-                    <div class="mt-3 text-xs text-muted leading-relaxed space-y-1.5">${String(post.bodyHtml ?? '')}</div>
-                  </div>
-                  <div>
-                    ${citedSourceHtml}
-                    <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between font-mono text-[10px]">
-                      <span class="text-sssiRed font-semibold">${esc(post.badgeDate)}</span>
-                      <a href="${ctaHref}" class="text-ink hover:text-sssiRed font-semibold inline-flex items-center gap-1">
-                        <span>${ctaLabel} &rarr;</span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              `;
-            })
-            .join('');
+    clearFiltersBtn?.addEventListener('click', resetAllFilters);
+    emptyResetBtn?.addEventListener('click', resetAllFilters);
 
-          applyAudienceFilter(activeAudience);
-        })
-        .catch(() => {});
+    // Event delegation for dynamically rendered cards, tags, pagination & full-page actions
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      const qrBtn = target.closest<HTMLElement>('[data-open-quickread]');
+      if (qrBtn) {
+        event.preventDefault();
+        const slug = qrBtn.dataset.openQuickread;
+        if (slug) void openQuickRead(slug);
+        return;
+      }
+
+      const fullLink = target.closest<HTMLAnchorElement>('[data-open-fullpage]');
+      if (fullLink) {
+        const me = event as MouseEvent;
+        if (me.metaKey || me.ctrlKey || me.shiftKey || me.altKey || me.button !== 0) return;
+        event.preventDefault();
+        const slug = fullLink.dataset.openFullpage;
+        if (slug) void renderFullPageArticle(slug, true);
+        return;
+      }
+
+      const tagBtn = target.closest<HTMLElement>('[data-filter-tag]');
+      if (tagBtn) {
+        event.preventDefault();
+        const slug = tagBtn.dataset.filterTag || '';
+        state.tag = state.tag === slug ? '' : slug;
+        state.page = 1;
+        syncUrl(true);
+        void loadFeed();
+        return;
+      }
+
+      const modalTagBtn = target.closest<HTMLElement>('[data-modal-tag]');
+      if (modalTagBtn) {
+        event.preventDefault();
+        const slug = modalTagBtn.dataset.modalTag || '';
+        modal?.close();
+        state.tag = slug;
+        state.page = 1;
+        if (state.articleSlug) {
+          showIndexView(true);
+        } else {
+          syncUrl(true);
+        }
+        void loadFeed();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const fullTagBtn = target.closest<HTMLElement>('[data-fullpage-tag]');
+      if (fullTagBtn) {
+        event.preventDefault();
+        state.tag = fullTagBtn.dataset.fullpageTag || '';
+        state.page = 1;
+        showIndexView(true);
+        void loadFeed();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const pageBtn = target.closest<HTMLButtonElement>('[data-page]');
+      if (pageBtn && !pageBtn.disabled) {
+        event.preventDefault();
+        const p = parseInt(pageBtn.dataset.page || '1', 10);
+        if (p > 0 && p !== state.page) {
+          state.page = p;
+          syncUrl(true);
+          void loadFeed();
+          grid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+      }
+
+      if (target.closest('[data-back-to-index]')) {
+        event.preventDefault();
+        showIndexView(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const copyFullBtn = target.closest<HTMLElement>('[data-copy-fullpage]');
+      if (copyFullBtn) {
+        event.preventDefault();
+        const slug = copyFullBtn.dataset.copyFullpage || '';
+        if (slug) copyArticleShareUrl(slug);
+        return;
+      }
+
+      if (target.closest('[data-print-article]')) {
+        event.preventDefault();
+        document.body.classList.add('sssi-printing-article');
+        window.print();
+        setTimeout(() => document.body.classList.remove('sssi-printing-article'), 300);
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      readUrlIntoState();
+      if (state.articleSlug) {
+        void renderFullPageArticle(state.articleSlug, false);
+      } else {
+        showIndexView(false);
+      }
+    });
+
+    // Initial boot
+    readUrlIntoState();
+    if (state.articleSlug) {
+      void renderFullPageArticle(state.articleSlug, false);
+    } else {
+      void loadFeed();
     }
 
+    // Newsletter subscription (RA 10173 / GDPR consent-gated)
     const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
     const csrfInput = document.getElementById('nl-csrf') as HTMLInputElement | null;
     const consentInput = document.getElementById('nl-consent') as HTMLInputElement | null;
@@ -421,7 +1407,7 @@ const breadcrumbs = [
         if (res.ok && data?.ok) {
           statusEl.className =
             'rounded-xl px-4 py-2.5 text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
-          statusEl.textContent = 'Subscribed to the Manila Crewing & MARINA Brief.';
+          statusEl.textContent = 'Subscribed to Sea Sunshine News, Compliance & Stories.';
           form.reset();
           const w = window as unknown as {
             sssiTrack?: (name: string, params?: Record<string, unknown>) => void;
@@ -445,8 +1431,8 @@ const breadcrumbs = [
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initInsightsPage, { once: true });
+    document.addEventListener('DOMContentLoaded', initInsightsBlog, { once: true });
   } else {
-    initInsightsPage();
+    initInsightsBlog();
   }
 </script>

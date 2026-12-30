@@ -81,8 +81,8 @@ function mc_render_header(
         [
             'id' => 'cms',
             'href' => 'cms.php',
-            'label' => 'News & Updates',
-            'sub' => 'Articles & Briefs',
+            'label' => 'News & Blog CMS',
+            'sub' => 'News, Compliance & Stories',
             'allowed' => $can('cms.publish'),
             'badge' => null,
         ],
