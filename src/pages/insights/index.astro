@@ -442,7 +442,6 @@ const categories = ['All', 'News', 'Update', 'Compliance', 'Regulation', 'Story'
     excerpt?: string;
     bodyHtml?: string;
     tags?: PostTag[];
-    authorName?: string;
     coverImageUrl?: string;
     coverImageAlt?: string;
     isFeatured?: boolean;
@@ -635,7 +634,7 @@ const categories = ['All', 'News', 'Update', 'Compliance', 'Regulation', 'Story'
         datePublished: post.publishedAt || post.badgeDate || undefined,
         author: {
           '@type': 'Organization',
-          name: post.authorName || 'Sea Sunshine Shipping, Inc.',
+          name: 'Sea Sunshine Shipping, Inc.',
         },
         publisher: {
           '@type': 'Organization',
@@ -978,8 +977,6 @@ const categories = ['All', 'News', 'Update', 'Compliance', 'Regulation', 'Story'
         <div>
           <h2 id="qr-modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-ink leading-tight tracking-tight">${esc(post.title)}</h2>
           <div class="mt-2.5 font-mono text-[11px] text-subtle flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span class="text-ink font-semibold">By ${esc(post.authorName || 'Manila Editorial Desk')}</span>
-            <span aria-hidden="true">&bull;</span>
             <span>${esc(formatDisplayDate(post.badgeDate || post.publishedAt))}</span>
             <span aria-hidden="true">&bull;</span>
             <span>${post.readingTimeMin || 1} min read</span>
@@ -1143,8 +1140,6 @@ const categories = ['All', 'News', 'Update', 'Compliance', 'Regulation', 'Story'
               <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-ink leading-[1.15] tracking-tight">${esc(post.title)}</h1>
               ${post.summary ? `<p class="text-base sm:text-lg text-muted leading-relaxed">${esc(post.summary)}</p>` : ''}
               <div class="pt-3 border-t border-hairline font-mono text-[11px] text-subtle flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span class="text-ink font-semibold">By ${esc(post.authorName || 'Manila Editorial Desk')}</span>
-                <span aria-hidden="true">&bull;</span>
                 <span>Published ${esc(formatDisplayDate(post.badgeDate || post.publishedAt))}</span>
                 <span aria-hidden="true">&bull;</span>
                 <span>${post.readingTimeMin || 1} min read</span>
