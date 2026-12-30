@@ -127,6 +127,7 @@ function sssi_format_public_post(array $r, bool $includeBody = true): array
         'isFeatured' => (bool) ((int) ($r['is_featured'] ?? 0)),
         'readingTimeMin' => $readingTime,
         'metaDescription' => (string) ($r['meta_description'] ?? ''),
+        'resourceUrl' => (string) ($r['video_url'] ?? ''),
         'sourceUrl' => (string) ($r['video_url'] ?? ''),
         'videoUrl' => (string) ($r['video_url'] ?? ''),
         'publishedAt' => $pubAt,

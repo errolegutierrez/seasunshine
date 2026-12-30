@@ -88,6 +88,19 @@
 .ql-editor ul { list-style-type: disc; }
 .ql-editor ol { list-style-type: decimal; }
 .ql-editor li { margin-bottom: 0.25rem; }
+.ql-editor strong, .ql-editor b { font-weight: 700; color: #0F1C26; }
+.ql-editor em, .ql-editor i { font-style: italic; }
+.ql-editor u { text-decoration: underline; text-underline-offset: 2px; }
+.ql-snow .ql-toolbar-btn[data-ql-tidy="true"] {
+  background: #FAF9F6;
+  color: #0F766E;
+  border-color: #A7F3D0;
+}
+.ql-snow .ql-toolbar-btn[data-ql-tidy="true"]:hover {
+  background: #ECFDF5;
+  color: #0F766E;
+  border-color: #0F766E;
+}
 .ql-editor blockquote {
   margin: 0.85rem 0;
   padding: 10px 14px;

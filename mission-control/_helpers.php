@@ -1054,6 +1054,12 @@ function mc_ensure_cms_blog_schema(PDO $pdo): void
             $alters[] = "MODIFY COLUMN `status` ENUM('draft','scheduled','published','archived') NOT NULL DEFAULT 'draft'";
         }
     }
+    if (isset($existingCols['video_url'])) {
+        $type = strtolower((string) ($existingCols['video_url']['Type'] ?? ''));
+        if (preg_match('/varchar\((\d+)\)/', $type, $vm) === 1 && (int) $vm[1] < 500) {
+            $alters[] = 'MODIFY COLUMN `video_url` VARCHAR(500) DEFAULT NULL';
+        }
+    }
 
     $addMap = [
         'category' => "ADD COLUMN `category` VARCHAR(48) NOT NULL DEFAULT 'News' AFTER `title`",

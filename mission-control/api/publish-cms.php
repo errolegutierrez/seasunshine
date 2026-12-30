@@ -96,7 +96,25 @@ function mc_sanitize_cms_html(string $dirtyHtml): string
     foreach ($root->childNodes as $child) {
         $clean .= $dom->saveHTML($child);
     }
-    return trim($clean) !== '' ? trim($clean) : '<p></p>';
+    // Clean empty spacer paragraphs left over from pasted rich text
+    $clean = preg_replace('/<p>(?:\s|&nbsp;|\x{00A0}|<br\s*\/?>)*<\/p>/iu', '', $clean) ?? $clean;
+    $clean = trim($clean);
+    return $clean !== '' ? $clean : '<p></p>';
+}
+
+function mc_normalize_source_article_url(string $url): string
+{
+    $trimmed = trim($url);
+    if ($trimmed === '') {
+        return '';
+    }
+    if (preg_match('/^(?:javascript|data|vbscript):/i', $trimmed) === 1) {
+        return $trimmed; // Let validator reject explicitly
+    }
+    if (preg_match('/^https?:\/\//i', $trimmed) !== 1 && preg_match('/^(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:[\/?#].*)?$/i', $trimmed) === 1) {
+        return 'https://' . $trimmed;
+    }
+    return $trimmed;
 }
 
 function mc_is_valid_source_article_url(string $url): bool
@@ -465,7 +483,8 @@ if ($authorName === '') {
 $coverImageUrl = trim((string) ($input['cover_image_url'] ?? ''));
 $coverImageAlt = sssi_sanitize_text($input['cover_image_alt'] ?? '', 200);
 $isFeatured = !empty($input['is_featured']) && (string) $input['is_featured'] !== '0' && (string) $input['is_featured'] !== 'false' ? 1 : 0;
-$sourceUrl = sssi_sanitize_text($input['source_url'] ?? ($input['video_url'] ?? ''), 255);
+$rawSourceInput = sssi_sanitize_text($input['source_url'] ?? ($input['resource_url'] ?? ($input['video_url'] ?? '')), 500);
+$sourceUrl = mc_normalize_source_article_url($rawSourceInput);
 $rawBody = (string) ($input['body_html'] ?? '');
 $status = trim((string) ($input['status'] ?? 'draft'));
 $rawPublishedAt = isset($input['published_at']) ? (string) $input['published_at'] : null;
