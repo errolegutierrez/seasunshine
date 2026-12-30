@@ -237,12 +237,15 @@ mc_render_header($user, 'cms', 'News & Blog CMS', $pendingOpsCount);
           <textarea id="cms-summary" class="mc-textarea" rows="2" maxlength="500" placeholder="Concise teaser shown on the 3x3 preview grid. Leave blank to auto-excerpt from the article body." oninput="updateCmsCounters(); markCmsDirty();"></textarea>
         </div>
 
-        <!-- Cited Source URL -->
+        <!-- Resource / Source Article URL -->
         <div>
-          <label class="mc-label" for="cms-source-url">Cited Source Article URL (optional)</label>
-          <input id="cms-source-url" type="url" class="mc-input font-mono-data" placeholder="https://dmw.gov.ph/... or https://marina.gov.ph/..." oninput="checkCmsSourceUrl(); markCmsDirty();" />
+          <label class="mc-label" for="cms-source-url">Resource / Source Article URL (optional)</label>
+          <input id="cms-source-url" type="url" maxlength="500" class="mc-input font-mono-data" placeholder="https://dmw.gov.ph/... or https://marina.gov.ph/..." oninput="checkCmsSourceUrl(); markCmsDirty();" />
+          <div style="font-size:10px;color:var(--subtle);margin-top:4px;">
+            Displayed as a clickable <strong>Resource</strong> link at the bottom of the full article and quick-read modal.
+          </div>
           <div id="cms-source-warn" style="display:none;font-size:11px;color:var(--crimson);font-weight:700;margin-top:4px;">
-            Enter a valid http:// or https:// source article URL.
+            Enter a valid http:// or https:// Resource URL (e.g., https://dmw.gov.ph/news).
           </div>
         </div>
 
@@ -725,8 +728,19 @@ function newCmsPost() {
   loadSelectedPostIntoForm();
 }
 
+function normalizeCmsResourceUrl(raw) {
+  const val = String(raw || '').trim();
+  if (!val) return '';
+  if (/^(javascript|data|vbscript):/i.test(val)) return val;
+  if (!/^https?:\/\//i.test(val) && /^(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:[\/?#].*)?$/i.test(val)) {
+    return `https://${val}`;
+  }
+  return val;
+}
+
 function checkCmsSourceUrl() {
-  const val = (document.getElementById('cms-source-url').value || '').trim();
+  const raw = (document.getElementById('cms-source-url').value || '').trim();
+  const val = normalizeCmsResourceUrl(raw);
   let ok = val === '';
   if (!ok) {
     try {
@@ -792,11 +806,20 @@ function renderCmsPreviewContent() {
   }
 
   let sourceBlock = '';
-  if (sourceUrl) {
+  const normalizedSource = normalizeCmsResourceUrl(sourceUrl);
+  if (normalizedSource) {
     try {
-      const parsed = new URL(sourceUrl);
+      const parsed = new URL(normalizedSource);
       if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-        sourceBlock = `<div style="margin-top:16px;padding:11px 14px;border:1px solid var(--hairline);border-radius:10px;background:var(--canvas);font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;"><span class="font-mono-data" style="text-transform:uppercase;color:var(--muted);font-weight:700;">Cited Source</span><a href="${mcEscapeHtml(parsed.href)}" target="_blank" rel="noopener noreferrer" style="color:var(--crimson);font-weight:700;text-decoration:none;">${mcEscapeHtml(parsed.hostname.replace(/^www\./, ''))} &nearr;</a></div>`;
+        const host = parsed.hostname.replace(/^www\./, '');
+        sourceBlock = `<div style="margin-top:18px;padding:14px 16px;border:1px solid var(--hairline);border-left:3px solid var(--crimson);border-radius:10px;background:var(--canvas);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="min-width:0;flex:1;">
+            <div class="font-mono-data" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--crimson);font-weight:700;">Resource Link &bull; Original Source</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Reference source where this article was taken from</div>
+            <div class="font-mono-data" style="font-size:11px;color:var(--ink);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${mcEscapeHtml(host)} &mdash; ${mcEscapeHtml(parsed.href)}</div>
+          </div>
+          <a href="${mcEscapeHtml(parsed.href)}" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-primary mc-btn-sm">Open Resource &nearr;</a>
+        </div>`;
       }
     } catch {}
   }
@@ -839,7 +862,7 @@ function toggleCmsPreview() {
 
 async function saveCms(status) {
   if (!checkCmsSourceUrl()) {
-    mcShowToast('Enter a valid http:// or https:// Source Article URL.', 'error');
+    mcShowToast('Enter a valid http:// or https:// Resource URL.', 'error');
     return;
   }
   // Flush any tag text left in input box
@@ -898,8 +921,9 @@ async function saveCms(status) {
       cover_image_alt: document.getElementById('cms-cover-alt').value.trim(),
       summary: document.getElementById('cms-summary').value.trim(),
       meta_description: document.getElementById('cms-meta-desc').value.trim(),
-      source_url: document.getElementById('cms-source-url').value.trim(),
-      video_url: document.getElementById('cms-source-url').value.trim(),
+      source_url: normalizeCmsResourceUrl(document.getElementById('cms-source-url').value.trim()),
+      resource_url: normalizeCmsResourceUrl(document.getElementById('cms-source-url').value.trim()),
+      video_url: normalizeCmsResourceUrl(document.getElementById('cms-source-url').value.trim()),
       body_html: quill.root.innerHTML,
       status
     })

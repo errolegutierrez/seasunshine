@@ -408,10 +408,10 @@ const categories = ['All', 'News', 'Update', 'Compliance', 'Regulation', 'Story'
         <div class="flex flex-wrap items-center gap-2">
           <a
             id="qr-audience-cta"
-            href="/principals/"
+            href="/principals/crew-matrix/"
             class="min-h-[42px] px-4 py-2.5 rounded-xl bg-white hover:bg-stone border border-hairline text-ink font-semibold text-xs inline-flex items-center gap-1.5 transition-colors"
           >
-            <span>Explore SSSI</span>
+            <span>Request Crew Matrix</span>
           </a>
           <form method="dialog">
             <button
@@ -448,6 +448,7 @@ const categories = ['All', 'News', 'Update', 'Compliance', 'Regulation', 'Story'
     isFeatured?: boolean;
     readingTimeMin?: number;
     metaDescription?: string;
+    resourceUrl?: string;
     sourceUrl?: string;
     videoUrl?: string;
     publishedAt?: string;
@@ -552,21 +553,53 @@ const categories = ['All', 'News', 'Update', 'Compliance', 'Regulation', 'Story'
       aud === 'All'
         ? { href: '/about/', label: 'About Sea Sunshine' }
         : aud === 'Principals'
-          ? { href: '/principals/', label: 'Start Principal Onboarding' }
+          ? { href: '/principals/crew-matrix/', label: 'Request Crew Matrix' }
           : { href: '/seafarers/apply/', label: 'Apply in 2 Minutes' };
 
-    const citedSourceBlock = (rawSource?: string): string => {
-      const trimmed = String(rawSource || '').trim();
-      if (!/^https?:\/\//i.test(trimmed)) return '';
+    const normalizeResourceUrl = (raw?: string): string => {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) return '';
+      if (/^(javascript|data|vbscript):/i.test(trimmed)) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      if (/^(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:[\/?#].*)?$/i.test(trimmed)) {
+        return `https://${trimmed}`;
+      }
+      return '';
+    };
+
+    const resourceLinkBlock = (rawSource?: string): string => {
+      const normalized = normalizeResourceUrl(rawSource);
+      if (!normalized) return '';
       try {
-        const parsed = new URL(trimmed);
+        const parsed = new URL(normalized);
         if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
-        const host = parsed.hostname.replace(/^www\./, '') || 'View Source Article';
+        const host = parsed.hostname.replace(/^www\./, '') || 'Original Source';
         return `
-          <div class="mt-6 px-4 py-3 rounded-xl bg-offwhite border border-hairline flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-subtle">Cited Official Source</span>
-            <a href="${esc(parsed.href)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sssiRed hover:text-sssiRedHover hover:underline inline-flex items-center gap-1 min-w-0">
-              <span class="truncate">${esc(host)}</span>
+          <div class="mt-7 p-4 sm:p-5 rounded-2xl bg-offwhite border border-hairline border-l-4 border-l-sssiRed flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="min-w-0">
+              <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-sssiRed">
+                Resource Link &bull; Original Source
+              </div>
+              <p class="text-xs text-muted mt-1">
+                Reference source where this article was taken from
+              </p>
+              <a
+                href="${esc(parsed.href)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-ink hover:text-sssiRed transition-colors break-all"
+              >
+                <span class="underline underline-offset-2 decoration-hairline hover:decoration-sssiRed">${esc(host)}</span>
+                <span class="text-subtle font-normal truncate max-w-[260px] sm:max-w-[380px]">${esc(parsed.pathname !== '/' ? parsed.pathname + parsed.search : '')}</span>
+              </a>
+            </div>
+            <a
+              href="${esc(parsed.href)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 min-h-[40px] px-4 py-2 rounded-xl bg-white hover:bg-sssiRed border border-hairline hover:border-sssiRed text-ink hover:text-white font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-all shadow-2xs"
+            >
+              <span>Open Resource</span>
               <span aria-hidden="true">&nearr;</span>
             </a>
           </div>
@@ -955,7 +988,7 @@ const categories = ['All', 'News', 'Update', 'Compliance', 'Regulation', 'Story'
         ${post.summary ? `<p class="border-l-4 border-l-sssiRed bg-offwhite px-4 py-3 rounded-r-xl text-sm text-muted leading-relaxed">${esc(post.summary)}</p>` : ''}
         <div class="sssi-prose pt-2 border-t border-hairline">${String(post.bodyHtml ?? '')}</div>
         ${tagsHtml ? `<div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-1.5"><span class="font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mr-1">Keywords:</span>${tagsHtml}</div>` : ''}
-        ${citedSourceBlock(post.sourceUrl || post.videoUrl)}
+        ${resourceLinkBlock(post.resourceUrl || post.sourceUrl || post.videoUrl)}
       `;
 
       if (!modal.open) modal.showModal();
@@ -1122,9 +1155,9 @@ const categories = ['All', 'News', 'Update', 'Compliance', 'Regulation', 'Story'
 
             <div class="sssi-prose pt-2">${String(post.bodyHtml ?? '')}</div>
 
-            ${citedSourceBlock(post.sourceUrl || post.videoUrl)}
-
             ${tagsHtml ? `<div class="pt-6 border-t border-hairline flex flex-wrap items-center gap-2"><span class="font-mono text-[10px] font-bold uppercase tracking-wider text-subtle mr-1">Tagged Keywords:</span>${tagsHtml}</div>` : ''}
+
+            ${resourceLinkBlock(post.resourceUrl || post.sourceUrl || post.videoUrl)}
           </article>
 
           <div class="sssi-no-print mt-8">${ctaBlock}</div>

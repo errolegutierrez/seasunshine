@@ -9,6 +9,7 @@
 ALTER TABLE `cms_posts`
   MODIFY COLUMN `audience` ENUM('All','For Principals','For Seafarers') NOT NULL,
   MODIFY COLUMN `status` ENUM('draft','scheduled','published','archived') NOT NULL DEFAULT 'draft',
+  MODIFY COLUMN `video_url` VARCHAR(500) DEFAULT NULL,
   ADD COLUMN `category` VARCHAR(48) NOT NULL DEFAULT 'News' AFTER `title`,
   ADD COLUMN `tags_json` TEXT DEFAULT NULL AFTER `circular_code`,
   ADD COLUMN `tags_search` VARCHAR(500) NOT NULL DEFAULT '' AFTER `tags_json`,

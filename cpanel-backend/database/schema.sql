@@ -231,7 +231,7 @@ CREATE TABLE IF NOT EXISTS `cms_posts` (
   `meta_description` VARCHAR(300) DEFAULT NULL,
   `summary` VARCHAR(500) NOT NULL,
   `body_html` MEDIUMTEXT NOT NULL,
-  `video_url` VARCHAR(255) DEFAULT NULL,
+  `video_url` VARCHAR(500) DEFAULT NULL,
   `status` ENUM('draft','scheduled','published','archived') NOT NULL DEFAULT 'draft',
   `author_id` INT UNSIGNED DEFAULT NULL,
   `published_at` DATETIME DEFAULT NULL,
