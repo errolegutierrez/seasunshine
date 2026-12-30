@@ -181,7 +181,7 @@ function loadSelectedPostIntoForm() {
   const post = CMS_STATE.posts.find((p) => Number(p.id) === Number(CMS_STATE.selectedId));
   document.getElementById('cms-err-box').style.display = 'none';
   if (!post) {
-    document.getElementById('cms-form-heading').textContent = 'New Regulatory Brief';
+    document.getElementById('cms-form-heading').textContent = 'Create New Content';
     document.getElementById('cms-status-badge').textContent = 'NEW DRAFT';
     document.getElementById('cms-status-badge').className = 'mc-badge';
     document.getElementById('cms-delete-btn').style.display = 'none';
