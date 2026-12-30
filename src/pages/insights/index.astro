@@ -322,6 +322,26 @@ const breadcrumbs = [
                 aud === 'All' ? '/about/' : aud === 'Principals' ? '/principals/' : '/seafarers/apply/';
               const ctaLabel =
                 aud === 'All' ? 'About SSSI' : aud === 'Principals' ? 'Start Onboarding' : 'Apply Now';
+              const rawSource = String(post.sourceUrl || post.videoUrl || '').trim();
+              let citedSourceHtml = '';
+              if (/^https?:\/\//i.test(rawSource)) {
+                let sourceLabel = 'View Source Article';
+                try {
+                  const parsed = new URL(rawSource);
+                  if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                    sourceLabel = parsed.hostname.replace(/^www\./, '') || sourceLabel;
+                    citedSourceHtml = `
+                      <div class="mt-4 px-3 py-2 rounded-xl bg-offwhite border border-hairline flex items-center justify-between gap-2 text-[11px]">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-subtle shrink-0">Cited Source</span>
+                        <a href="${esc(parsed.href)}" target="_blank" rel="noopener noreferrer" class="font-medium text-sssiRed hover:text-sssiRedHover hover:underline truncate inline-flex items-center gap-1 min-w-0">
+                          <span class="truncate">${esc(sourceLabel)}</span>
+                          <span aria-hidden="true" class="shrink-0">&nearr;</span>
+                        </a>
+                      </div>
+                    `;
+                  }
+                } catch {}
+              }
               return `
                 <article id="${esc(post.id)}" data-audience="${aud}" class="insight-card bg-white rounded-2xl border border-hairline p-6 flex flex-col justify-between shadow-2xs">
                   <div>
@@ -333,11 +353,14 @@ const breadcrumbs = [
                     ${post.summary ? `<p class="text-xs text-muted mt-2.5 leading-relaxed">${esc(post.summary)}</p>` : ''}
                     <div class="mt-3 text-xs text-muted leading-relaxed space-y-1.5">${String(post.bodyHtml ?? '')}</div>
                   </div>
-                  <div class="mt-5 pt-3 border-t border-hairline flex items-center justify-between font-mono text-[10px]">
-                    <span class="text-sssiRed font-semibold">${esc(post.badgeDate)}</span>
-                    <a href="${ctaHref}" class="text-ink hover:text-sssiRed font-semibold inline-flex items-center gap-1">
-                      <span>${ctaLabel} &rarr;</span>
-                    </a>
+                  <div>
+                    ${citedSourceHtml}
+                    <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between font-mono text-[10px]">
+                      <span class="text-sssiRed font-semibold">${esc(post.badgeDate)}</span>
+                      <a href="${ctaHref}" class="text-ink hover:text-sssiRed font-semibold inline-flex items-center gap-1">
+                        <span>${ctaLabel} &rarr;</span>
+                      </a>
+                    </div>
                   </div>
                 </article>
               `;

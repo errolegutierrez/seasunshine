@@ -33,6 +33,7 @@ try {
             'category' => (string) $r['circular_code'],
             'summary' => (string) $r['summary'],
             'bodyHtml' => (string) $r['body_html'],
+            'sourceUrl' => (string) ($r['video_url'] ?? ''),
             'videoUrl' => (string) ($r['video_url'] ?? ''),
             'badgeDate' => substr((string) ($r['published_at'] ?: $r['updated_at']), 0, 10),
         ];

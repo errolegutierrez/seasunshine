@@ -67,10 +67,10 @@ mc_render_header($user, 'cms', 'News & Updates', $pendingOpsCount);
           <input id="cms-summary" class="mc-input" placeholder="Short excerpt shown on News &amp; Updates (/insights/)..." />
         </div>
         <div>
-          <label class="mc-label" for="cms-video">Official SSSI Video URL</label>
-          <input id="cms-video" class="mc-input font-mono-data" placeholder="https://www.youtube.com/@seasunshineshipping/..." oninput="checkCmsVideoUrl()" />
-          <div id="cms-video-warn" style="display:none;font-size:11px;color:var(--crimson);font-weight:700;margin-top:4px;">
-            Only official https://youtube.com/@seasunshineshipping or https://tiktok.com/@seasunshineshipping URLs are allowed.
+          <label class="mc-label" for="cms-source-url">Source Article</label>
+          <input id="cms-source-url" type="url" class="mc-input font-mono-data" placeholder="https://dmw.gov.ph/... or official source article URL" oninput="checkCmsSourceUrl()" />
+          <div id="cms-source-warn" style="display:none;font-size:11px;color:var(--crimson);font-weight:700;margin-top:4px;">
+            Enter a valid http:// or https:// source article URL.
           </div>
         </div>
         <div>
@@ -189,7 +189,8 @@ function loadSelectedPostIntoForm() {
     document.getElementById('cms-audience').value = 'All';
     document.getElementById('cms-code').value = generateCmsReferenceCode('All');
     document.getElementById('cms-summary').value = '';
-    document.getElementById('cms-video').value = '';
+    document.getElementById('cms-source-url').value = '';
+    document.getElementById('cms-source-warn').style.display = 'none';
     quill.clipboard.dangerouslyPasteHTML('<p></p>');
     return;
   }
@@ -202,9 +203,9 @@ function loadSelectedPostIntoForm() {
   document.getElementById('cms-audience').value = post.audience || 'All';
   document.getElementById('cms-code').value = post.circular_code || generateCmsReferenceCode(post.audience || 'All', post.created_at);
   document.getElementById('cms-summary').value = post.summary || '';
-  document.getElementById('cms-video').value = post.video_url || '';
+  document.getElementById('cms-source-url').value = post.video_url || '';
   quill.clipboard.dangerouslyPasteHTML(post.body_html || '<p></p>');
-  checkCmsVideoUrl();
+  checkCmsSourceUrl();
 }
 
 function selectCmsPost(id) {
@@ -225,10 +226,18 @@ function newCmsPost() {
   loadSelectedPostIntoForm();
 }
 
-function checkCmsVideoUrl() {
-  const val = (document.getElementById('cms-video').value || '').trim().toLowerCase();
-  const ok = val === '' || val.startsWith('https://www.youtube.com/@seasunshineshipping') || val.startsWith('https://youtube.com/@seasunshineshipping') || val.startsWith('https://www.tiktok.com/@seasunshineshipping') || val.startsWith('https://tiktok.com/@seasunshineshipping');
-  document.getElementById('cms-video-warn').style.display = ok ? 'none' : 'block';
+function checkCmsSourceUrl() {
+  const val = (document.getElementById('cms-source-url').value || '').trim();
+  let ok = val === '';
+  if (!ok) {
+    try {
+      const parsed = new URL(val);
+      ok = (parsed.protocol === 'http:' || parsed.protocol === 'https:') && Boolean(parsed.hostname);
+    } catch {
+      ok = false;
+    }
+  }
+  document.getElementById('cms-source-warn').style.display = ok ? 'none' : 'block';
   return ok;
 }
 
@@ -244,6 +253,17 @@ function toggleCmsPreview() {
   ed.style.display = 'none';
   pv.style.display = 'block';
   const previewSummary = document.getElementById('cms-summary').value.trim();
+  const previewSource = document.getElementById('cms-source-url').value.trim();
+  let sourceBlock = '';
+  if (previewSource) {
+    try {
+      const parsed = new URL(previewSource);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        const host = parsed.hostname.replace(/^www\./, '');
+        sourceBlock = `<div style="margin-top:12px;padding:10px 12px;border:1px solid var(--hairline);border-radius:8px;background:var(--canvas);font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;"><span class="font-mono-data" style="text-transform:uppercase;color:var(--muted);font-weight:700;">Cited Source</span><a href="${mcEscapeHtml(parsed.href)}" target="_blank" rel="noopener noreferrer" style="color:var(--crimson);font-weight:600;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${mcEscapeHtml(host)} &nearr;</a></div>`;
+      }
+    } catch {}
+  }
   pv.innerHTML = `
     <div style="display:flex;gap:8px;margin-bottom:8px;">
       <span class="mc-badge mc-badge-red">${mcEscapeHtml(document.getElementById('cms-audience').value)}</span>
@@ -252,12 +272,13 @@ function toggleCmsPreview() {
     <h2 style="margin:0 0 8px;font-size:20px;">${mcEscapeHtml(document.getElementById('cms-title').value)}</h2>
     ${previewSummary ? `<p style="border-left:3px solid var(--crimson);padding-left:12px;color:var(--muted);font-size:13px;">${mcEscapeHtml(previewSummary)}</p>` : ''}
     <div class="ql-editor" style="padding:12px 0 0;min-height:auto;border-top:1px solid var(--hairline);">${quill.root.innerHTML}</div>
+    ${sourceBlock}
   `;
 }
 
 async function saveCms(status) {
-  if (!checkCmsVideoUrl()) {
-    mcShowToast('Blocked: Official @seasunshineshipping URLs only.', 'error');
+  if (!checkCmsSourceUrl()) {
+    mcShowToast('Enter a valid http:// or https:// Source Article URL.', 'error');
     return;
   }
   const errBox = document.getElementById('cms-err-box');
@@ -291,7 +312,8 @@ async function saveCms(status) {
       audience: audienceVal,
       circular_code: codeVal,
       summary: document.getElementById('cms-summary').value.trim(),
-      video_url: document.getElementById('cms-video').value.trim(),
+      source_url: document.getElementById('cms-source-url').value.trim(),
+      video_url: document.getElementById('cms-source-url').value.trim(),
       body_html: quill.root.innerHTML,
       status
     })

@@ -100,29 +100,21 @@ function mc_sanitize_cms_html(string $dirtyHtml): string
     return trim($clean) !== '' ? trim($clean) : '<p></p>';
 }
 
-function mc_is_official_sssi_video_url(string $url): bool
+function mc_is_valid_source_article_url(string $url): bool
 {
     $trimmed = trim($url);
     if ($trimmed === '') {
         return true;
     }
+    if (filter_var($trimmed, FILTER_VALIDATE_URL) === false) {
+        return false;
+    }
     $parsed = parse_url($trimmed);
     if (!is_array($parsed) || !isset($parsed['scheme'], $parsed['host'])) {
         return false;
     }
-    if (strtolower((string) $parsed['scheme']) !== 'https') {
-        return false;
-    }
-    $host = strtolower((string) $parsed['host']);
-    $path = strtolower((string) ($parsed['path'] ?? ''));
-
-    if (in_array($host, ['www.youtube.com', 'youtube.com'], true)) {
-        return str_starts_with($path, '/@seasunshineshipping');
-    }
-    if (in_array($host, ['www.tiktok.com', 'tiktok.com'], true)) {
-        return str_starts_with($path, '/@seasunshineshipping');
-    }
-    return false;
+    $scheme = strtolower((string) $parsed['scheme']);
+    return ($scheme === 'http' || $scheme === 'https') && trim((string) $parsed['host']) !== '';
 }
 
 function mc_slugify_post(string $title): string
@@ -205,7 +197,7 @@ $title = sssi_sanitize_text($input['title'] ?? '', 220);
 $audience = trim((string) ($input['audience'] ?? 'All'));
 $circularCode = sssi_sanitize_text($input['circular_code'] ?? '', 80);
 $summary = sssi_sanitize_text($input['summary'] ?? '', 500);
-$videoUrl = sssi_sanitize_text($input['video_url'] ?? '', 255);
+$sourceUrl = sssi_sanitize_text($input['source_url'] ?? ($input['video_url'] ?? ''), 255);
 $rawBody = (string) ($input['body_html'] ?? '');
 $status = trim((string) ($input['status'] ?? 'draft'));
 
@@ -235,19 +227,19 @@ if ($missing !== []) {
         'error' => implode(', ', $missing) . (count($missing) === 1 ? ' is required.' : ' are required.'),
     ]);
 }
-if (mc_contains_prohibited_fleet_term($title . ' ' . $circularCode . ' ' . $summary . ' ' . $rawBody)) {
+if (mc_contains_prohibited_fleet_term($title . ' ' . $circularCode . ' ' . $summary . ' ' . $sourceUrl . ' ' . $rawBody)) {
     sssi_json_response(422, ['ok' => false, 'error' => 'Fleet policy block: prohibited term detected in CMS brief.']);
 }
-if (!mc_is_official_sssi_video_url($videoUrl)) {
+if (!mc_is_valid_source_article_url($sourceUrl)) {
     sssi_json_response(422, [
         'ok' => false,
-        'error' => '2026 DMW In-House Media Rule: Video URL must be under https://youtube.com/@seasunshineshipping or https://tiktok.com/@seasunshineshipping.',
+        'error' => 'Source Article must be a valid http:// or https:// URL.',
     ]);
 }
 
 $nowUtc = gmdate('Y-m-d H:i:s');
 
-$writePost = static function () use ($pdo, $postId, $status, $nowUtc, $title, $audience, &$circularCode, $summary, $cleanHtml, $videoUrl, $user): int {
+$writePost = static function () use ($pdo, $postId, $status, $nowUtc, $title, $audience, &$circularCode, $summary, $cleanHtml, $sourceUrl, $user): int {
     if ($postId > 0) {
         $stmt = $pdo->prepare('SELECT id, slug, published_at, created_at FROM cms_posts WHERE id = :id LIMIT 1');
         $stmt->execute([':id' => $postId]);
@@ -277,7 +269,7 @@ $writePost = static function () use ($pdo, $postId, $status, $nowUtc, $title, $a
             ':circular_code' => $circularCode,
             ':summary' => $summary,
             ':body_html' => $cleanHtml,
-            ':video_url' => $videoUrl !== '' ? $videoUrl : null,
+            ':video_url' => $sourceUrl !== '' ? $sourceUrl : null,
             ':status' => $status,
             ':author_id' => (int) $user['id'],
             ':published_at' => $publishedAt,
@@ -313,7 +305,7 @@ $writePost = static function () use ($pdo, $postId, $status, $nowUtc, $title, $a
         ':circular_code' => $circularCode,
         ':summary' => $summary,
         ':body_html' => $cleanHtml,
-        ':video_url' => $videoUrl !== '' ? $videoUrl : null,
+        ':video_url' => $sourceUrl !== '' ? $sourceUrl : null,
         ':status' => $status,
         ':author_id' => (int) $user['id'],
         ':published_at' => $status === 'published' ? $nowUtc : null,
